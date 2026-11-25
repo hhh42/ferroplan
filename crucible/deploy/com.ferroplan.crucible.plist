@@ -2,25 +2,53 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
   "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  crucible as an always-on LaunchAgent (0.28).
+  The cut sweep as a LaunchAgent (0.28; reshaped 0.32 Phase 0.2).
 
   WHY THIS EXISTS. Every sweep this project has run was a hand-typed `nohup`,
   which means every sweep died for good the moment anything killed it. On
   2026-09-07 a disk cleanup deleted target/ and the cut27 sweep sat dead for
-  eleven hours; on 2026-09-09 a reboot ended the next one. Neither lost a row
-  -- the database is durable and resume works -- but both lost the box, which
-  is the scarce thing.
+  eleven hours; on 2026-09-09 a reboot ended the next one; cut31 was ended by
+  a reboot three times (2026-11-09, -10, -11 -- the last a macOS auto-update)
+  and sat dead ~30 h and ~48 h. None lost a row -- the database is durable
+  and resume works -- but all lost the box, which is the scarce thing.
+
+  The executable is ~/.crucible/bin/sweep-agent (deploy/sweep-agent-launcher.c),
+  a launcher that runs the wrapper under bash and holds the job's Full Disk
+  Access grant -- macOS privacy charges a job's file access to its own
+  executable, and granting /bin/bash would grant every script on the box.
+  The program is deploy/sweep-agent.sh, not crucible: the repo lives on a USB
+  volume that is not mounted when launchd fires, and the 0.28 form of this
+  file (crucible directly) died at spawn with EX_CONFIG and stayed dead. The
+  wrapper waits for the volume, stands down if a sweep is already running,
+  and gives up after five instant failures. WHAT it sweeps is
+  ~/.crucible/agent.conf (see the wrapper's header), so this file never has
+  to change between cuts.
 
   INSTALL (deliberately not automatic; this starts sweeping by itself):
+      mkdir -p ~/.crucible/bin
+      cp deploy/sweep-agent.sh ~/.crucible/bin/
+      cc -O2 -o ~/.crucible/bin/sweep-agent deploy/sweep-agent-launcher.c
+      codesign -f -s - -i com.ferroplan.sweep-agent ~/.crucible/bin/sweep-agent
+      $EDITOR ~/.crucible/agent.conf          # REPO, CRUCIBLE, SET, VERSION
       cp deploy/com.ferroplan.crucible.plist ~/Library/LaunchAgents/
-      launchctl load -w ~/Library/LaunchAgents/com.ferroplan.crucible.plist
+      launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ferroplan.crucible.plist
+      # then answer the dialog "sweep-agent would like to access files on a
+      # removable volume" with Allow (the agent waits on it). Missed or
+      # denied: System Settings > Privacy & Security > Files & Folders >
+      # sweep-agent > Removable Volumes on, or Full Disk Access > + and
+      # ~/.crucible/bin/sweep-agent. Without it macOS refuses every write to
+      # the USB volume; the agent log says so.
   STOP:
-      launchctl unload -w ~/Library/LaunchAgents/com.ferroplan.crucible.plist
+      touch ~/.crucible/agent.off             # idle from the next start on
+      launchctl bootout gui/$(id -u)/com.ferroplan.crucible   # and now
+
+  A LaunchAgent runs after LOGIN, not after boot. With FileVault on there is
+  no auto-login, so a reboot nobody logs in after is still a dead sweep; the
+  agent turns "until somebody notices" into "until somebody logs in".
 
   KeepAlive is SuccessfulExit=false on purpose: a crash restarts, a clean exit
-  does not. So ^C still means stop, and "the set is complete" still means
-  done. Only failure is retried, and resident's own backoff (doubling to an
-  hour) keeps a broken tree from driving cargo every five minutes.
+  does not. So a stop still means stop, and "the set is complete" still means
+  done.
 -->
 <plist version="1.0">
 <dict>
@@ -29,21 +57,16 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/harold/ferroplan-r2/crucible/target/release/crucible</string>
-        <string>--repo</string>
-        <string>/Users/harold/ferroplan</string>
-        <string>resident</string>
-        <string>--set</string>
-        <string>cut27</string>
-        <string>--candidate</string>
+        <string>/Users/harold/.crucible/bin/sweep-agent</string>
+        <string>/Users/harold/.crucible/bin/sweep-agent.sh</string>
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/Users/harold/ferroplan</string>
+    <string>/Users/harold/.crucible</string>
 
-    <!-- A LaunchAgent gets a minimal PATH, and resident now BUILDS the
-         candidate when it is missing. Without cargo on this PATH the one
-         self-healing step it has would fail with "No such file". -->
+    <!-- A LaunchAgent gets a minimal PATH; the sweep builds a missing
+         candidate, and without cargo on this PATH that step fails with
+         "No such file". -->
     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
@@ -65,9 +88,9 @@
     <integer>60</integer>
 
     <key>StandardOutPath</key>
-    <string>/Users/harold/ferroplan/benchmarks/crucible-resident.log</string>
+    <string>/Users/harold/.crucible/agent.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/harold/ferroplan/benchmarks/crucible-resident.log</string>
+    <string>/Users/harold/.crucible/agent.log</string>
 
     <!-- DELIBERATELY NO ProcessType AND NO Nice.
          The obvious "be a good citizen" keys are exactly wrong here.
