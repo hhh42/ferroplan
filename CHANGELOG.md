@@ -4,6 +4,102 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-02 — The rungs side by side, and BFWS the winners' way
+
+0.30.0 left the row estimators disagreeing in sign and a ladder nobody had
+measured rung by rung. This cycle built that instrument first — every
+rung alone with the whole wall, on 936 cells — and it closed the lane the
+cycle was named for: the banked ladder already sits at 94 % of its own
+rungs' ceiling (662 of an oracle's 706), and a learned slice table reads
+−8 held out. What the matrix opened instead is what shipped: the cells
+between the ladder and the oracle are reachable only by running rungs
+side by side, and a second signal in the LAMA slot and the driver. Two
+lanes changed the default; four were recorded negative by their own
+bands and stay opt-in.
+
+### Measured
+
+**67% coverage across 32 IPC boards** (5,698/8,444), **685 certified
+optima** -- 8,444 of 8,444 instances banked on the fixed engine
+(`ff 0.31.0 [41fdc5f16d38]`, 2026-11-16 to 11-29, across one reboot and
+one hung run), then 122 rows re-opened by the re-check (107 cells 0.30.0
+solved, 6 slow-box, 1 unpriced, 8 still owed) and all 122 re-measured.
+Full record:
+[`STANDINGS.md`](https://github.com/hhh42/ferroplan/blob/main/STANDINGS.md),
+[`docs/roadmap-0.31.md`](https://github.com/hhh42/ferroplan/blob/main/docs/roadmap-0.31.md).
+
+**Rows, against 0.30.0:**
+
+| estimator | 0.30.0 | 0.31.0 | delta | 95 % CI |
+|---|---:|---:|---:|---|
+| first attempt | 5,404 | 5,421 | +17 | [−25, +59] |
+| equal-N | 5,505 | 5,475 | −30 | [−74, +15] |
+| per-run | 5,473.1 | 5,535.7 | +62.5 | [+27, +96] |
+| clean-only | 196.3 | 240.7 | +44.3 | [+27, +62] |
+| banked -- what the boards show | 5,568 | 5,698 | +130 | [+98, +163] |
+
+**The estimators disagree in sign; no row delta is claimed.** The boards
+show +130, and the first attempt alone +17 with a band across zero. Two
+things sit under that, both on the record. First, the cut was swept
+twice: the first sweep (engine 9df84587d93c, 2026-11-07 to 11-16) read
+**+198 first attempt [+159, +238]** with every estimator agreeing, and
+then two of its rows came back as plans VAL rejects (see Fixed). The
+fix re-sweep is the published read; the pre-fix stage is kept in
+`benchmarks/air31-9df8/`. Second, the box moved between the two sweeps:
+the frozen canary's daily minimum sat at 0.505 s every day from 11-04 to
+11-24 and read 0.55–0.76 s after, on a quantised ladder, and only 13 %
+of the re-sweep's runs were clean against 24 % of 0.30.0's. A
+back-to-back A/B of the pre-fix and fixed engines on 59 lost cells and
+60 controls reads the fix's speed cost at a median ratio of **1.004**
+(IQR 0.996–1.124, 100 both-solved pairs): the fix costs nothing
+measurable, and what the two sweeps disagree by is the box.
+
+Where the boards moved: the six multi-core boards **+58** (ipc2014-mco
+t2 / t4 / t8 +7 / +21 / +15, ipc7-mco −1 / +10 / +6), the classical
+satisficing boards **+61** (ipc5-prop +17, ipc2018-sat +15, ipc2014-agile
++13, ipc2014-sat +11, ipc67-results +5), complex preferences **+16**,
+2014 temporal +5. Down: ipc2023-sat −4, ipc2023-agile −4 and its 300 s
+twin −3 (the same cells on each: ricochet-robots 6 / 9 / 10, slitherlink
+10, recharging-robots 3), and four opt boards.
+
+Cells both engines banked: **210 gained, 80 lost** after the re-check
+(`benchmarks/probes-0.31/cut31/lost-final.rows` names every one). The
+losses repeat the two subset reads: workers grinding side by side past
+the memory one did alone (woodworking 15 / 16, child-snack 6 / 7,
+no-mystery 15 / 16, openstacks 12–14 / 19 / 20 on the mco boards), the
+cells Lane B's record gave owners (termes 5, thoughtful 9, sokoban 20,
+pipesworld 28 / 45, the 2023 five), and opt cells at the budget edge.
+
+**Proofs, the third measure: −9.** 685 certified optima against 694:
+seq-opt 2008-11 −5 (barman 7 / 8, openstacks 12 / 15 / 16), 2018 −2,
+2026 numeric-opt −1, 2023 numeric-opt −1, the rest level. The default
+optimal A* is 0.30.0's (Lane C.1 is a hatch); the only change on its
+path is the complement fix, which the A/B prices at nothing, so these
+read as cells at the wall on a loud box -- not claimed either way.
+
+**Points, the second measure: not moved.** Lane E's probe was recorded
+negative and the default branch-and-bound is unchanged; IPC quality
+against SGPlan5 reads 95.8 / 62.8 / 58.9 (simple / qualitative /
+complex) over SGPlan5's 114.7 / 91.8 / 100.3, against 0.30.0's 96.4 /
+62.4 / 54.1 -- complex up with its 16 new rows.
+
+### The slice table — out, and what the matrix found
+
+The cycle's headline lane was a ladder that learns its slices (Fast
+Downward Stone Soup's allocator over a per-rung matrix). The matrix ran
+36.7 h — 1,008 cells × 5 rungs, 936 carrying every rung — and the table
+it learned reads **505 held out against 513, −8**: the kill clause, the
+hand-set fractions stay (`FF_LADDER_TABLE` loads a table, opt-in). The
+finding is in the rows, not the table: one rung with the whole wall
+solves 266 / 362 / 547 / 503 / 555 (EHC / novelty-light / LAMA / driver /
+best-first), the banked ladder **662**, any rung inside the wall **706**.
+The fastest rung varies within 72 of the 78 domain variants, so nothing
+keyed on the domain generalises — a 48-feature rung predictor reads 536
+leave-one-family-out, under the best constant rung — and every "give
+rung X more of the wall" lane is priced at zero by measurement. The 44
+cells between the ladder and the oracle are what the portfolio below was
+built to reach.
+
 ### Changed
 
 - **`--threads N ≥ 2` runs the ladder's rungs side by side** (0.31
@@ -117,6 +213,66 @@ All notable changes to this project are documented here.
   3 s probe — the orbit search already runs on the cells that have one,
   so the symmetry lane stays closed this cycle.
 
+### Fixed
+
+- **A delete and an add of one fact leave it true, and its `(not p)`
+  complement false.** The negative-precondition compile mirrored
+  Metric-FF's blind toggles, so an action that both adds and deletes `p`
+  left `p` and `(not p)` true together; tidybot 12 on ipc7-mco t4 / t8
+  came back from the novelty rungs as a 58-step plan VAL rejects (the
+  first cut31 sweep's two val-false rows; 0.30.0 had none). Same-scope
+  pairs are resolved in the grounder, an operator's effect against a
+  firing conditional one in `PackedTask::apply`. This is PDDL's
+  add-wins semantics and drops Metric-FF fidelity on purpose (the
+  `adl.rs` pin is now `complement_fact_semantics_are_pddl_add_wins`;
+  fixture `tests/add_del_complement.rs`).
+- **The grounder's wall holds** through the MCV path's survivor sort,
+  the post-trip splice and the monitor block's DNF: folding 5 257 s →
+  74–80 s under a 60 s wall, organic-synthesis 6 1,362 s → 109 s,
+  storage-complex 19 past 240 s → 79 s. What is left is a grounding far
+  past the box's memory -- 0.32's.
+- Harness: `crucible compare`'s estimators no longer count a
+  VAL-rejected plan as a solve, and `promote-air31.sh` takes the cycle's
+  own crucible and tells a parity check that did not run from a
+  mismatch.
+
+### The instrument (Phase 0)
+
+- **One rung, the whole wall** (`FF_RUNG_ONLY=<rung>`, `crucible sweep
+  --env K=V --name <subset>`): the engine runs a single rung and returns
+  its verdict, never the next rung's; the env is part of a board's
+  identity, so a rung's rows land on their own board row and the real
+  board is never touched. A candidate rung is now judged in 2–10 h on the
+  sample by its unique solves, not in a 36 h sweep.
+- **The canary can be pinned to a fixed binary** (`[referee]
+  canary_engine`), so the box's per-width line carries across engines
+  instead of being re-learned by each. One inconsistency found at the
+  cut and owed: the pin labels its history by content hash, the engine
+  rows by raw blake3, so a pin does not find its own history without
+  help.
+- **The hold, by day**: while the operator is at the keyboard a solo row
+  the predecessor failed waits instead of being demoted to an E-core and
+  re-run; it lifts the moment the box idles (`hold_failed_by_day = false`
+  restores 0.30).
+- Classic text mode (`ff` without `--json`) arms the wall at entry, before
+  grounding and the partition-first attempt (owed from 0.30).
+- The grounder's bytes-per-op receipt (`FF_GROUND_DEBUG=1`): caldera 3–6
+  ground at 0.6–1.0 MB resident per op against 6.4 KB on the one cheap
+  cell; the wall it did not hold there is fixed (see Fixed).
+
+### Owed to 0.32
+
+The grounder: the fat per-op field (a heap profile of caldera 3 first)
+and groundings far past the box's memory. The portfolio's memory — workers side by
+side past the line one worker holds alone. The five ipc2023 cells
+novelty-first LAMA and the refreshing driver lose. One hash scheme for
+the canary pin and the engine rows; a canary that drifts on a quantised
+ladder (0.505 s → 0.55–0.76 s from 11-25); a sweep that exits when its
+log write fails instead of spinning. The optimal half: iPDB under SCP
+came in at +14 against a band of +40–80, with its build at the
+quarter-wall cap in the top decile. The preference candidate generator,
+still.
+
 ## [0.30.0] - 2026-10-29 — Memory, and two defects the rung exposed
 
 0.29.0 moved rows and points together and left two things on the record:
@@ -225,205 +381,6 @@ before the wall is armed; the boards and every probe use `--json`. A rung
 that pays for itself must cost less than half the wall. The preference
 candidate generator. The grounding class.
 
-## [0.29.0] - 2026-10-15 — Points, and a relaxation that counts
-
-0.28.0 closed the ROW gap to SGPlan5 on the IPC-5 preference boards and left
-the POINT gap where it was, so this cycle declared two measures before any
-lane ran: rows, by the first-attempt estimator against 0.28.0, and points, by
-the IPC quality score on the preference boards. Four engine lanes and a
-harness phase came out of that; two lanes were recorded negative. A
-2026-09-30 read found that the first thing wrong with coins-2026 i18 was not
-the heuristic at all but a code-generation regression in 0.28.0 itself.
-
-### Measured
-
-**66% coverage across 32 IPC boards** (5,555/8,444), **691 certified optima**
--- 8,444 of 8,444 instances banked in seven passes, then 24 rows re-opened
-and re-measured by the re-check below. Full record:
-[`STANDINGS.md`](https://github.com/hhh42/ferroplan/blob/main/STANDINGS.md),
-[`docs/roadmap-0.29.md`](https://github.com/hhh42/ferroplan/blob/main/docs/roadmap-0.29.md).
-
-**Rows, against 0.28.0, on the estimator declared before the sweep** -- each
-instance's FIRST attempt against its first:
-
-| estimator | 0.28.0 | 0.29.0 | delta | 95 % CI |
-|---|---:|---:|---:|---|
-| **first attempt** (the claim) | 5,358 | 5,476 | **+118** | [+89, +149] |
-| equal-N | 5,397 | 5,522 | +125 | [+95, +155] |
-| banked -- what the boards show | 5,466 | 5,555 | +89 | [+67, +112] |
-
-Every estimator agrees in sign. Banked reads lower than first-attempt because
-the referee re-runs failures and 0.28.0's re-run rescued more of its failures
-than 0.29.0's did (net -28). Of the cells both engines banked, 110 were gained
-and 21 lost.
-
-**Where it moved (rows):** 2023 numeric +27 (289/400, now ahead of the vendored
-field's best, ENHSP at 267), metric-time +14 (119/200), 2014 seq-sat +7, the
-2014 multi-core boards +6 / +6 / +7, IPC-2011 seq-sat +5 and tempo-sat +3, 2014
-tempo-sat +2, 2014 agile +2, 2018 seq-sat +2, propositional +2. Down: 2023
-seq-sat -1, 2026 numeric-opt (full) -1. 
-
-**Points, the second declared measure** -- the IPC-5 quality score (best
-metric / ours, over the cells SGPlan5 solved), SGPlan5's own score beside:
-
-| track | rows | 0.28.0 | 0.29.0 | SGPlan5 |
-|---|---|---|---|---|
-| simple-preferences | 130/130 | 94.1 / 120.4 | **97.3 / 115.1** | 129/130 |
-| qualitative-preferences | 100/100 | 59.2 / 92.1 | **64.6 / 91.4** | 100/100 |
-| complex-preferences | 81/108 | 53.4 / 99.0 | 54.5 / 100.0 | 105/108 |
-
-The headline lane moved points in the right direction on all three boards and
-**landed under its pre-registered band** (simple 96 -> 105 of 120, qualitative
-63 -> 75 of 92): ferroplan is closer to SGPlan5 on quality, not level with it.
-Read the denominators: each cell's score is best-known over own, so a better
-plan from either planner moves the other's total.
-
-**The 21 cells 0.28.0 solved that 0.29.0 banked unsolved**, each re-run on
-both engines before being named (0.29.0 with up to eight attempts; 0.28.0
-rebuilt from tag `v0.28.0` under the crucible's own prefix, engine
-`bb07d50d2015`, which is not byte-identical to the baseline's `89cfdc5f06ed`).
-**Twelve reproduce**: the rebuilt 0.28.0 solves them and 0.29.0 does not in
-any attempt -- `rovers-metric-time/28`, `pipesworld-metric-time/36`,
-`settlers-snp-numeric-2026/5`, `ztalloc-sum-numeric-2026/9` and `/12`,
-`sugar-numeric-satisficing/17`, `driver-log-temporal-satisficing/6`, and five
-IPC-2011 multi-core cells (`elevator` 19 and 20 and `transport` 18 at two
-threads, `elevator` 19 and `transport` 18 at four).
-**Eight are noise**: the rebuilt 0.28.0 cannot re-solve them either
-(`driver-log-temporal-satisficing/5`, `tidybot` 19, `elevator` 20 at four
-threads, `labyrinth-satisficing/9`, `forestfire-numeric-2026/14`,
-`gear-car-numeric-2026/8`, and `pipesworld-propositional/50` and
-`counters-numeric-satisficing/16`, which 0.29.0 itself solved on a first
-attempt that the referee voided as thermal / swap and could not reproduce).
-**One is a wall coin**: `transport` 18 at eight threads is solved by the
-rebuilt 0.28.0 twice in two and by 0.29.0 on a first attempt the referee
-voided, then missed three times.
-
-**What the failure classes did.** Coverage is the claim; the unsolved rows'
-reasons moved with it. `mem-cap` fell on 2014 seq-sat (30 -> 4), 2018 seq-sat
-(35 -> 24), 2014 tempo-sat (6 -> 2) and 2014 agile (25 -> 1), and rose where
-the memory wall now ends a rung early: 2018 seq-opt (10 -> 21), 2023 numeric
-(33 -> 52), 2023 numeric-opt, 2026 numeric-opt full (4 -> 24), 2014 multi-core
-t8 (4 -> 11). On the optimal boards the same rows end unsolved either way.
-
-**Not met.** Metric-time +14 against a +15 to +30 band, short by one. The
-achiever index (Lane 4) did not move storage-complex (complex-preferences +1
-row, band +8 to +14).
-The classical memory lane (Lane 5) was measured, not built: a lazy frontier is
-named (6-15 KB per evaluated node against a 200 B model) and left for 0.30.
-Propositional stands at 386/450 against SGPlan5's 218/220.
-
-### Added
-
-- **`benchmarks/recheck29.py`** and **`benchmarks/promote-air29.sh`**: the
-  cut's re-check (every banked solve whose price is missing, every solve under
-  a slow canary near its wall, every cell the previous release solved) and
-  promotion, for the next cut to copy.
-
-### Changed
-
-- **Temporal: an end-side `?duration` over a dynamic read compiles** (0.29
-  Lane 2). A durative action whose duration reads a fluent some action assigns
-  and whose END uses `?duration` -- rovers' `recharge`, lasting
-  `(/ (- 80 (energy ?x)) (recharge-rate ?x))` and paying
-  `(* ?duration (recharge-rate ?x))` at its end -- was SKIPPED by the snap
-  compile ("never compiled wrong"), so the temporal search could never
-  recharge, and the compression rung's plans, which do, failed the validator
-  by the name of an action it never had. PDDL2.1 fixes `?duration` at the
-  START, so the compile does the same: a hidden per-action fluent is assigned
-  the duration expression by the start snap and stands in for `?duration` on
-  the end side. Fixture: `tests/dur_fluent.rs`.
-- **The relaxed plan pays for what it spends** (0.29 Lane 2). A `decrease` is
-  a delete on a number and the relaxation dropped it: a plan of five drives at
-  8 energy each read `energy >= 8` against a stock of 10 and was satisfied,
-  so every state with the same drives left had the same h whatever its
-  energy. Extraction now sums a selected plan's spend of each fluent its own
-  preconditions read from below, against the stock in hand plus what the plan
-  puts back, and prices a deficit through the best raiser. `FF_NO_CONSUME=1`
-  restores the blind h; byte-identical where a plan spends nothing it reads.
-- **One grounding per polish** (0.29 Lane 1). The preference polish grounded
-  the task twice per attempt -- once to search a candidate, once to price it
-  -- which on pathways (8 s a grounding) left it nothing to attempt. The
-  hard-goal task is grounded once and each candidate swaps its goal facts in;
-  the verifier is a prepared context (`verify::VerifyCtx`) that grounds once
-  and replays many; with the route's hard-goal seed task in hand -- a plain
-  grounding of the pair -- the polish grounds nothing at all. An `or` body is
-  one goal per disjunct; held `(not ...)` bodies forbid their achievers in a
-  candidate's search; an atom the grounder dropped reads from the init
-  instead of as false. Pinned by fixtures counting the groundings (two, and
-  zero with the seed task). The polish's candidate search prices the held
-  preferences a plan would break as per-op penalties and runs best-first
-  under them, so a candidate breaks the fewest it can. And the temporal
-  preference scorer prices a plan on a grounding of the plan's own steps
-  (`tcompress::specialise`) instead of the whole task -- 4.4 GB on
-  pipesworld-complex before; `FF_SCORE_FULL=1` keeps the old grounding --
-  pinned to it by a fixture scoring four plans both ways.
-- **The achiever index is no longer ops x monitors** (0.29 Lane 4). The
-  shared monitor block's adds belong to every monitored op, and the index
-  carried one entry per op per monitor add -- hundreds of millions of `u32`
-  on storage-complex, its `mem-cap` class. `add_by_fact` holds each op's own
-  adds; `PackedTask::achievers` merges in every monitored op for a fact the
-  block adds, ascending, each once.
-- **The preference polish runs first, on the seed's own task** (0.29 Lane 1).
-  It takes half the optimizer's wall share, clears its memory trip before the
-  compiled grounding, is skipped where the seed's grounding peaked past a
-  quarter of `FF_MEM_BUDGET_GB` or grounded slowly, and needs most preference
-  bodies expressible. Its candidate search prices the preferences a plan would
-  break as per-op penalties (`search::with_op_penalty`) instead of forbidding
-  their achievers. `FF_PREF_POLISH_FRAC` (0.4) sizes the share.
-- **Temporal node-cap refill** (0.29 Lane 3, `temporal::refill_ladder`) and
-  **EHC slice extension** (Lane W, `search::ehc`): built, fixtures green,
-  recorded negative on rows (constraints 28 -> 28 of 120; sat subsets 0 gained,
-  0 lost) and kept for short walls. `FF_NO_TNODE_REFILL`, `FF_NO_EHC_EXTEND`,
-  `FF_EHC_WALL_MAX_FRAC` (0.6).
-- **Streamed expansion of the constraints simplifier** (0.29 Lane 4,
-  `constraints::expand_simplified`): a member the static simplifier accepts is
-  never stored. Byte-identical; storage still peaks at 5-6 GB. `FF_PREF_NO_STATIC`.
-
-### Fixed
-
-- **A 0.28.0 code-generation regression.** `heuristic::widen`, which Lane N's
-  `needs` parameter had tipped LLVM into keeping an out-of-line call, cost the
-  relaxed-graph build 11.0 us per evaluation against v0.27.1's 7.7 (+43 %) on
-  the identical search trajectory. `#[inline(always)]` brings it to 8.5 us;
-  coins-2026 i18 solo at 60 s went from 0/3 to 3/3. The heuristic's nine
-  `FF_*` hatches are also read once per `Scratch` instead of up to six
-  `std::env::var` reads per evaluation.
-
-### Harness (the crucible; not part of any published crate)
-
-- **A solve can be SUSPECT** (0.29 Phase 0.1). The referee re-ran a row that
-  failed under bad conditions and never one that solved under them; a solve
-  that came back without its price, or spent half its budget or more, is now
-  judged by the signals about its own process and the box's clock (demoted,
-  canary, swap growth, clock jump). `[referee] solved_wall_frac` (1.0 restores
-  "a solve is a solve"). Pinned by the population the rule came from.
-- **`publish.sh` asks how old the crates.io token is** before spending the
-  pre-flight, and refuses a token file older than 80 days.
-- **crucible** (0.29 Phase 0.5): `--max-passes` is a cap on passes,
-  productive or not (it was consulted only after a pass that banked nothing,
-  so a subset banking a few owed rows a pass ran on past it); the canary's
-  factor is read against the box's own line at the width it ran at (schema
-  v10 records the width), since a chip that has been running nine planners is
-  throttled whether they are paused for the read or not, and against the solo
-  line until that width has readings.
-
-- **The README's standings block is a capability table.** The front page's
-  generated block now says what the planner is good at and against whom --
-  one row per capability (temporal, PDDL3 preferences, classical satisficing,
-  optimal with proofs, numeric), each board's coverage beside its rank in that
-  competition's field and the leader's count, and the preference boards' IPC
-  quality beside their rows -- in place of the best-five-by-coverage list,
-  every row of which read ~100 %. `benchmarks/manifest.toml` carries each
-  board's `capability` / `front_name` (generated from `standings.py`, as
-  `proof_track` is); `crucible standings --check` now covers the README block
-  as well as the two tables; the IPC-5 simple-preferences field is
-  archive-counted into `field-results.json`. The notes that still called the
-  timed constraint operators "rejected by name" (constraints and
-  complex-preferences rows; README Limitations; the book's standings intro)
-  are corrected: `within` / `always-within` have been enforced on
-  durative-action domains since 0.24, and only `hold-during` / `hold-after`
-  are rejected.
-
 ---
 
-Older releases: [`CHANGELOG-ARCHIVE.md`](CHANGELOG-ARCHIVE.md) (31 earlier releases, 0.1.0–0.28.0).
+Older releases: [`CHANGELOG-ARCHIVE.md`](CHANGELOG-ARCHIVE.md) (32 earlier releases, 0.1.0–0.29.0).

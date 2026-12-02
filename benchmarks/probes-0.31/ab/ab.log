@@ -1,0 +1,2068 @@
+=== ab31 arm A start 2026-11-29 12:17:15 ff=/Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-8183a22652d7
+engine  ff 0.31.0 [8183a22652d7]
+reap    552 child(ren) recorded by an earlier run
+        55623 already gone
+        58392 already gone
+        61110 already gone
+        63820 already gone
+        66536 already gone
+        69241 already gone
+        71961 already gone
+        74677 already gone
+        77478 already gone
+        80335 already gone
+        83055 already gone
+        85778 already gone
+        88498 already gone
+        91251 already gone
+        94058 already gone
+        96785 already gone
+        99499 already gone
+        10709 already gone
+        13452 already gone
+        16119 already gone
+        18797 already gone
+        21539 already gone
+        24287 already gone
+        27060 already gone
+        32526 already gone
+        35217 already gone
+        37947 already gone
+        40674 already gone
+        43495 already gone
+        46259 already gone
+        49001 already gone
+        51645 already gone
+        54365 already gone
+        57102 already gone
+        59864 already gone
+        62798 already gone
+        65518 already gone
+        68450 already gone
+        79499 already gone
+        82221 already gone
+        84939 already gone
+        87645 already gone
+        93002 already gone
+        95663 already gone
+        98376 already gone
+        1309 already gone
+        4002 already gone
+        6763 already gone
+        9484 already gone
+        12111 already gone
+        14778 already gone
+        17520 already gone
+        20175 already gone
+        22950 already gone
+        25730 already gone
+        28415 already gone
+        31092 already gone
+        33987 already gone
+        36705 already gone
+        39409 already gone
+        42042 already gone
+        44731 already gone
+        47371 already gone
+        50233 already gone
+        52952 already gone
+        55716 already gone
+        58456 already gone
+        61235 already gone
+        63994 already gone
+        66733 already gone
+        69487 already gone
+        72267 already gone
+        75018 already gone
+        77774 already gone
+        80552 already gone
+        83265 already gone
+        86007 already gone
+        88741 already gone
+        91478 already gone
+        94236 already gone
+        5525 already gone
+        16414 already gone
+        27309 already gone
+        38343 already gone
+        49284 already gone
+        60154 already gone
+        70935 already gone
+        81865 already gone
+        92714 already gone
+        3895 already gone
+        14766 already gone
+        25612 already gone
+        47466 already gone
+        50079 already gone
+        52749 already gone
+        55374 already gone
+        58038 already gone
+        60726 already gone
+        63403 already gone
+        66038 already gone
+        68639 already gone
+        71433 already gone
+        74148 already gone
+        76825 already gone
+        79542 already gone
+        82199 already gone
+        84872 already gone
+        87542 already gone
+        90207 already gone
+        92896 already gone
+        95560 already gone
+        98227 already gone
+        1181 already gone
+        3898 already gone
+        14521 already gone
+        25101 already gone
+        35746 already gone
+        46414 already gone
+        57085 already gone
+        67660 already gone
+        78311 already gone
+        91603 already gone
+        2513 already gone
+        13140 already gone
+        23791 already gone
+        34402 already gone
+        45093 already gone
+        55710 already gone
+        66333 already gone
+        77072 already gone
+        87699 already gone
+        98553 already gone
+        9763 already gone
+        20515 already gone
+        31484 already gone
+        42488 already gone
+        53404 already gone
+        75266 already gone
+        77979 already gone
+        80712 already gone
+        83443 already gone
+        86114 already gone
+        88824 already gone
+        91535 already gone
+        94277 already gone
+        96989 already gone
+        99803 already gone
+        2807 already gone
+        5529 already gone
+        8251 already gone
+        10959 already gone
+        13697 already gone
+        19144 already gone
+        21894 already gone
+        24620 already gone
+        27335 already gone
+        30057 already gone
+        32816 already gone
+        35554 already gone
+        38276 already gone
+        40989 already gone
+        43714 already gone
+        46381 already gone
+        49339 already gone
+        52100 already gone
+        54863 already gone
+        57669 already gone
+        60411 already gone
+        63135 already gone
+        65865 already gone
+        68600 already gone
+        71336 already gone
+        74068 already gone
+        76859 already gone
+        79620 already gone
+        82368 already gone
+        85117 already gone
+        87866 already gone
+        90591 already gone
+        93316 already gone
+        96041 already gone
+        98766 already gone
+        1803 already gone
+        4556 already gone
+        7283 already gone
+        10029 already gone
+        12754 already gone
+        15481 already gone
+        26334 already gone
+        37392 already gone
+        40151 already gone
+        42881 already gone
+        45655 already gone
+        48402 already gone
+        51281 already gone
+        54007 already gone
+        56829 already gone
+        59552 already gone
+        62273 already gone
+        64929 already gone
+        67658 already gone
+        70390 already gone
+        73107 already gone
+        75882 already gone
+        78547 already gone
+        81268 already gone
+        84008 already gone
+        86725 already gone
+        89392 already gone
+        92184 already gone
+        94920 already gone
+        97638 already gone
+        401 already gone
+        3292 already gone
+        6043 already gone
+        8778 already gone
+        11519 already gone
+        14266 already gone
+        17120 already gone
+        19828 already gone
+        22538 already gone
+        25370 already gone
+        28215 already gone
+        30952 already gone
+        33711 already gone
+        36544 already gone
+        42037 already gone
+        45032 already gone
+        47759 already gone
+        58420 already gone
+        61174 already gone
+        64111 already gone
+        66826 already gone
+        69548 already gone
+        72137 already gone
+        74820 already gone
+        77564 already gone
+        80487 already gone
+        91377 already gone
+        2744 already gone
+        13792 already gone
+        16575 already gone
+        19349 already gone
+        22082 already gone
+        32990 already gone
+        43899 already gone
+        54812 already gone
+        65688 already gone
+        76308 already gone
+        79080 already gone
+        90197 already gone
+        1339 already gone
+        12275 already gone
+        22968 already gone
+        33864 already gone
+        44611 already gone
+        55283 already gone
+        65921 already gone
+        76521 already gone
+        87125 already gone
+        97741 already gone
+        8792 already gone
+        19501 already gone
+        30116 already gone
+        40993 already gone
+        51676 already gone
+        62370 already gone
+        72941 already gone
+        83639 already gone
+        94241 already gone
+        5307 already gone
+        8048 already gone
+        18692 already gone
+        21379 already gone
+        24023 already gone
+        34863 already gone
+        45700 already gone
+        56337 already gone
+        67107 already gone
+        77875 already gone
+        80594 already gone
+        83301 already gone
+        86017 already gone
+        88702 already gone
+        91380 already gone
+        94075 already gone
+        96693 already gone
+        7815 already gone
+        18711 already gone
+        29606 already gone
+        40540 already gone
+        51480 already gone
+        62289 already gone
+        72927 already gone
+        75732 already gone
+        78668 already gone
+        89381 already gone
+        92426 already gone
+        95230 already gone
+        98204 already gone
+        1249 already gone
+        12464 already gone
+        23466 already gone
+        34473 already gone
+        37289 already gone
+        40088 already gone
+        42912 already gone
+        45664 already gone
+        48406 already gone
+        51175 already gone
+        53980 already gone
+        56672 already gone
+        59455 already gone
+        62237 already gone
+        65036 already gone
+        67738 already gone
+        70480 already gone
+        73238 already gone
+        75973 already gone
+        78697 already gone
+        81423 already gone
+        84143 already gone
+        86887 already gone
+        89677 already gone
+        92415 already gone
+        95149 already gone
+        97950 already gone
+        955 already gone
+        3754 already gone
+        6500 already gone
+        9174 already gone
+        11912 already gone
+        14729 already gone
+        17444 already gone
+        39277 already gone
+        42065 already gone
+        44879 already gone
+        47636 already gone
+        50374 already gone
+        53137 already gone
+        55870 already gone
+        58600 already gone
+        61404 already gone
+        64129 already gone
+        66817 already gone
+        69536 already gone
+        72266 already gone
+        75002 already gone
+        77721 already gone
+        80443 already gone
+        83185 already gone
+        85937 already gone
+        88676 already gone
+        91431 already gone
+        94169 already gone
+        96937 already gone
+        99693 already gone
+        2784 already gone
+        5546 already gone
+        8246 already gone
+        10997 already gone
+        13700 already gone
+        16459 already gone
+        19208 already gone
+        21905 already gone
+        24591 already gone
+        27298 already gone
+        30145 already gone
+        33102 already gone
+        35932 already gone
+        38808 already gone
+        41695 already gone
+        44522 already gone
+        47423 already gone
+        50324 already gone
+        53142 already gone
+        56036 already gone
+        58886 already gone
+        61626 already gone
+        72535 already gone
+        75265 already gone
+        77950 already gone
+        80728 already gone
+        83469 already gone
+        86268 already gone
+        88982 already gone
+        91753 already gone
+        94669 already gone
+        6765 already gone
+        10002 already gone
+        13424 already gone
+        16589 already gone
+        19611 already gone
+        22621 already gone
+        26177 already gone
+        29362 already gone
+        33089 already gone
+        35889 already gone
+        38908 already gone
+        42378 already gone
+        45482 already gone
+        48745 already gone
+        51883 already gone
+        55035 already gone
+        58002 already gone
+        71203 already gone
+        74852 already gone
+        78448 already gone
+        82239 already gone
+        85473 already gone
+        89162 already gone
+        92444 already gone
+        95925 already gone
+        99070 already gone
+        2522 already gone
+        5752 already gone
+        9016 already gone
+        12555 already gone
+        16036 already gone
+        19331 already gone
+        23671 already gone
+        27273 already gone
+        31546 already gone
+        35966 already gone
+        40673 already gone
+        45496 already gone
+        50254 already gone
+        54756 already gone
+        58913 already gone
+        62261 already gone
+        65654 already gone
+        69028 already gone
+        72420 already gone
+        75837 already gone
+        89275 already gone
+        92623 already gone
+        96043 already gone
+        99464 already gone
+        13351 already gone
+        26921 already gone
+        40539 already gone
+        43963 already gone
+        47417 already gone
+        50758 is somebody else's now (/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/Applications/Spotlight.app/Spotlight@1795983373 pg=50758, not /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415@1795939668 pg=50758) -- NOT signalled
+        54183 already gone
+        67927 already gone
+        81504 already gone
+        95129 already gone
+        8936 already gone
+        12248 already gone
+        15643 is somebody else's now (/Applications/Brave Browser.app/Contents/Frameworks/Brave Browser Framework.framework/Versions/158.1.100.59/Helpers/Brave Browser Helper (Aperitif Renderer).app/Contents/MacOS/Brave Browser Helper (Aperitif Renderer)@1795971704 pg=15164, not /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415@1795945381 pg=15643) -- NOT signalled
+        29295 already gone
+        32725 already gone
+        36101 already gone
+        39527 already gone
+        42977 already gone
+        46423 already gone
+        49846 already gone
+        63538 already gone
+        66937 already gone
+        70339 already gone
+        83922 already gone
+        87375 already gone
+        90788 already gone
+        94268 already gone
+        97672 already gone
+        1346 already gone
+        4747 already gone
+        8151 already gone
+        11567 already gone
+        25145 already gone
+        38713 already gone
+        42143 already gone
+        55735 already gone
+        69477 already gone
+        83026 already gone
+        86438 already gone
+        89875 already gone
+        93370 already gone
+        96874 already gone
+        583 already gone
+        4602 already gone
+        8022 already gone
+        11531 already gone
+        14867 already gone
+        18239 already gone
+        21630 already gone
+        25032 already gone
+        28387 already gone
+        31877 already gone
+        35226 already gone
+        38723 already gone
+        42126 already gone
+        45547 already gone
+        48979 already gone
+        52450 already gone
+        55897 already gone
+        59417 already gone
+        62852 already gone
+        66274 already gone
+        69724 already gone
+        73190 already gone
+        76600 already gone
+        80015 already gone
+        83404 already gone
+        86816 already gone
+        90301 already gone
+        93709 already gone
+        97091 already gone
+        768 already gone
+        4269 already gone
+        7714 already gone
+        11205 already gone
+        14662 already gone
+        18398 already gone
+        21887 already gone
+        25376 already gone
+        28860 already gone
+        32351 already gone
+        35887 already gone
+        39315 already gone
+        42783 already gone
+        46277 already gone
+        49774 already gone
+        53258 already gone
+        56814 already gone
+        60298 already gone
+        63915 already gone
+        67409 already gone
+        70929 already gone
+        74366 already gone
+        77913 already gone
+        81389 already gone
+        85029 already gone
+        88501 already gone
+        91821 already gone
+        95270 already gone
+        98677 already gone
+        2384 already gone
+        5845 already gone
+        9202 already gone
+        12588 already gone
+        16019 already gone
+        19416 already gone
+        22842 already gone
+        26289 already gone
+        29732 already gone
+        33312 already gone
+        36795 already gone
+        40326 already gone
+        43835 already gone
+        47317 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 76% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc-opt-2008-11,ipc2014-agile,ipc2014-opt,ipc2014-sat,ipc2014-tempo,ipc2018-opt,ipc2018-sat,ipc2023-agile,ipc2023-agile-300s,ipc2023-numeric,ipc2023-numeric-opt,ipc2023-opt,ipc2026-numeric,ipc2026-opt-full,ipc5-complex-pref,ipc5-metric-time,ipc5-prop,ipc5-qual-pref,ipc5-simple-pref,ipc67-netben,ipc67-results,ipc67-temporal; 87 listed row(s); env AB31=1 -- 111 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 22 board(s) outstanding
+   ipc5-metric-time       packed: 4 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width - -> 9 (full, idle 926s, foreign 99%)
+!! throttle full -> polite (Foreign(409.9))
+!! width 9 -> 5 (polite, idle 946s, foreign 410%)
+!! width 5 -> 4 (polite, idle 966s, foreign 577%)
+!! width 4 -> 6 (polite, idle 986s, foreign 340%)
+!! width 6 -> 7 (polite, idle 1006s, foreign 237%)
+!! width 7 -> 8 (polite, idle 1026s, foreign 158%)
+!! throttle polite -> suspended (Game { name: "Steam Helper", cpu: 34.8 })
+!! width 8 -> 0 (suspended, idle 1046s, foreign 274%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 1286s, foreign 58%)
+!! width 9 -> 6 (polite, idle 1306s, foreign 334%)
+   ipc5-metric-time       verdicts: packed 2, solved 3, suspect 1
+   ipc5-metric-time       banked    3   4 -> 1
+   ipc67-netben           packed: 8 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width 6 -> 2 (polite, idle 1326s, foreign 701%)
+   ipc67-netben           verdicts: solved 8
+   ipc67-netben           banked    8   8 -> 0
+   ipc5-prop              packed: 4 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width 2 -> 6 (polite, idle 1346s, foreign 393%)
+   ipc5-prop              verdicts: solved 4
+   ipc5-prop              banked    4   4 -> 0
+!! width 6 -> 8 (polite, idle 1386s, foreign 141%)
+   ipc2023-agile          verdicts: rho 1, solved 1
+   ipc2023-agile          banked    2   2 -> 0
+   ipc2014-tempo          packed: 3 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 8 -> 6 (polite, idle 1506s, foreign 311%)
+!! width 6 -> 7 (polite, idle 1526s, foreign 223%)
+!! width 7 -> 8 (polite, idle 1586s, foreign 194%)
+   ipc2014-tempo          verdicts: packed 1, solved 4
+   ipc2014-tempo          banked    4   4 -> 0
+   ipc2018-sat            packed: 4 wide x10 (14.5 GB budget), 1 narrow, 3 solo
+!! width 8 -> 6 (polite, idle 1606s, foreign 328%)
+!! width 6 -> 5 (polite, idle 1646s, foreign 414%)
+!! width 5 -> 8 (polite, idle 1666s, foreign 144%)
+!! width 8 -> 7 (polite, idle 1686s, foreign 242%)
+!! width 7 -> 6 (polite, idle 1726s, foreign 336%)
+!! width 6 -> 7 (polite, idle 1746s, foreign 224%)
+!! width 7 -> 8 (polite, idle 1766s, foreign 130%)
+!! width 8 -> 7 (polite, idle 1786s, foreign 253%)
+!! width 7 -> 8 (polite, idle 1846s, foreign 143%)
+!! width 8 -> 5 (polite, idle 1946s, foreign 498%)
+!! width 5 -> 3 (polite, idle 1966s, foreign 659%)
+!! width 3 -> 6 (polite, idle 1986s, foreign 385%)
+!! width 6 -> 2 (polite, idle 2006s, foreign 787%)
+!! width 2 -> 1 (polite, idle 2026s, foreign 804%)
+   ipc2018-sat            verdicts: packed 3, solved 4, suspect 4
+   ipc2018-sat            banked    4   8 -> 4
+   ipc2014-sat            packed: 2 wide x10 (14.5 GB budget), 0 narrow, 4 solo
+!! width 1 -> 4 (polite, idle 2086s, foreign 532%)
+!! width 4 -> 1 (polite, idle 2106s, foreign 804%)
+!! canary trucks-propositional/8@a18591444863 at 1.55x its baseline -- the box is slow
+!! width 1 -> 4 (polite, idle 2128s, foreign 572%)
+!! width 4 -> 2 (polite, idle 2146s, foreign 785%)
+!! width 2 -> 4 (polite, idle 2166s, foreign 572%)
+!! width 4 -> 3 (polite, idle 2186s, foreign 661%)
+!! width 3 -> 2 (polite, idle 2266s, foreign 781%)
+!! width 2 -> 3 (polite, idle 2286s, foreign 650%)
+!! width 3 -> 5 (polite, idle 2306s, foreign 499%)
+   ipc2014-sat            verdicts: solved 2, starved 1, suspect 2, swap 1
+   ipc2014-sat            banked    2   6 -> 4
+   ipc2014-agile          packed: 3 wide x10 (14.5 GB budget), 0 narrow, 2 solo
+!! width 5 -> 6 (polite, idle 2346s, foreign 307%)
+!! width 6 -> 7 (polite, idle 2366s, foreign 209%)
+!! width 7 -> 8 (polite, idle 2386s, foreign 138%)
+!! width 8 -> 7 (polite, idle 2406s, foreign 239%)
+!! width 7 -> 5 (polite, idle 2446s, foreign 454%)
+   ipc2014-agile          verdicts: solved 2, thermal 3
+   ipc2014-agile          banked    2   5 -> 3
+   ipc2014-opt            packed: 1 wide x10 (14.5 GB budget), 0 narrow, 3 solo
+!! width 5 -> 6 (polite, idle 2486s, foreign 311%)
+!! width 6 -> 4 (polite, idle 2526s, foreign 547%)
+!! width 4 -> 7 (polite, idle 2546s, foreign 239%)
+!! width 7 -> 8 (polite, idle 2566s, foreign 140%)
+!! width 8 -> 7 (polite, idle 2586s, foreign 257%)
+!! width 7 -> 8 (polite, idle 2606s, foreign 144%)
+   ipc2014-opt            verdicts: rho 3, solved 1
+   ipc2014-opt            banked    4   4 -> 0
+   ipc2026-numeric        packed: 3 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+   ipc2026-numeric        verdicts: solved 3
+   ipc2026-numeric        banked    3   3 -> 0
+   ipc2023-numeric        packed: 7 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+   ipc2023-numeric        verdicts: solved 7
+   ipc2023-numeric        banked    7   7 -> 0
+   ipc-opt-2008-11        packed: 3 wide x10 (14.5 GB budget), 6 narrow, 0 solo
+!! width 8 -> 6 (polite, idle 2726s, foreign 307%)
+!! width 6 -> 7 (polite, idle 2846s, foreign 243%)
+!! width 7 -> 8 (polite, idle 2906s, foreign 141%)
+!! width 8 -> 7 (polite, idle 3086s, foreign 212%)
+!! width 7 -> 8 (polite, idle 3206s, foreign 141%)
+   ipc-opt-2008-11        verdicts: packed 6, solved 4, suspect 5
+   ipc-opt-2008-11        banked    4   9 -> 5
+   ipc67-temporal         packed: 6 wide x10 (14.5 GB budget), 2 narrow, 0 solo
+!! width 8 -> 3 (polite, idle 3226s, foreign 612%)
+!! width 3 -> 6 (polite, idle 3246s, foreign 341%)
+!! width 6 -> 5 (polite, idle 3286s, foreign 408%)
+!! width 5 -> 7 (polite, idle 3306s, foreign 239%)
+!! width 7 -> 8 (polite, idle 3366s, foreign 146%)
+!! width 8 -> 7 (polite, idle 3386s, foreign 205%)
+!! width 7 -> 8 (polite, idle 3506s, foreign 194%)
+   ipc67-temporal         verdicts: packed 5, solved 5, suspect 3
+   ipc67-temporal         banked    5   8 -> 3
+   ipc67-results          packed: 7 wide x10 (14.5 GB budget), 2 narrow, 2 solo
+!! width 8 -> 4 (polite, idle 3586s, foreign 504%)
+!! width 4 -> 6 (polite, idle 3606s, foreign 363%)
+!! width 6 -> 8 (polite, idle 3626s, foreign 177%)
+!! width 8 -> 7 (polite, idle 3646s, foreign 221%)
+!! width 7 -> 6 (polite, idle 3666s, foreign 309%)
+!! width 6 -> 7 (polite, idle 3686s, foreign 220%)
+!! width 7 -> 8 (polite, idle 3706s, foreign 148%)
+!! width 8 -> 7 (polite, idle 3746s, foreign 209%)
+!! width 7 -> 6 (polite, idle 3766s, foreign 342%)
+!! width 6 -> 7 (polite, idle 3786s, foreign 254%)
+!! width 7 -> 6 (polite, idle 3806s, foreign 335%)
+   ipc67-results          verdicts: solved 9, suspect 1, swap 1
+   ipc67-results          banked    9   11 -> 2
+   ipc2023-agile-300s     packed: 1 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 6 -> 7 (polite, idle 3826s, foreign 281%)
+!! width 7 -> 6 (polite, idle 3986s, foreign 300%)
+!! width 6 -> 7 (polite, idle 4006s, foreign 291%)
+!! width 7 -> 6 (polite, idle 4026s, foreign 374%)
+!! width 6 -> 7 (polite, idle 4066s, foreign 296%)
+!! width 7 -> 8 (polite, idle 4086s, foreign 192%)
+!! width 8 -> 7 (polite, idle 4106s, foreign 221%)
+!! width 7 -> 6 (polite, idle 4146s, foreign 390%)
+!! width 6 -> 7 (polite, idle 4166s, foreign 273%)
+   ipc2023-agile-300s     verdicts: solved 1, suspect 1
+   ipc2023-agile-300s     banked    1   2 -> 1
+   ipc5-simple-pref       packed: 5 wide x10 (14.5 GB budget), 1 narrow, 0 solo
+!! width 7 -> 4 (polite, idle 4186s, foreign 591%)
+!! width 4 -> 6 (polite, idle 4206s, foreign 399%)
+   ipc5-simple-pref       verdicts: solved 6
+   ipc5-simple-pref       banked    6   6 -> 0
+   ipc5-qual-pref         packed: 1 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+   ipc5-qual-pref         verdicts: solved 1
+   ipc5-qual-pref         banked    1   1 -> 0
+   ipc2023-opt            packed: 1 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width 6 -> 7 (polite, idle 4346s, foreign 297%)
+   ipc2023-opt            verdicts: solved 1
+   ipc2023-opt            banked    1   1 -> 0
+   ipc2018-opt            packed: 2 wide x10 (14.5 GB budget), 2 narrow, 1 solo
+!! width 7 -> 6 (polite, idle 4366s, foreign 365%)
+!! width 6 -> 7 (polite, idle 4386s, foreign 237%)
+!! width 7 -> 6 (polite, idle 4406s, foreign 353%)
+!! width 6 -> 7 (polite, idle 4486s, foreign 293%)
+!! width 7 -> 6 (polite, idle 4506s, foreign 302%)
+!! width 6 -> 7 (polite, idle 4526s, foreign 294%)
+!! width 7 -> 6 (polite, idle 4566s, foreign 325%)
+!! width 6 -> 7 (polite, idle 4626s, foreign 215%)
+   ipc2018-opt            verdicts: packed 3, solved 4, suspect 1
+   ipc2018-opt            banked    4   5 -> 1
+   ipc2023-numeric-opt    packed: 3 wide x10 (14.5 GB budget), 0 narrow, 4 solo
+   ipc2023-numeric-opt    verdicts: rho 4, solved 3
+   ipc2023-numeric-opt    banked    7   7 -> 0
+   ipc2026-opt-full       packed: 1 wide x10 (14.5 GB budget), 0 narrow, 2 solo
+!! width 7 -> 8 (polite, idle 4946s, foreign 158%)
+!! width 8 -> 7 (polite, idle 4966s, foreign 207%)
+   ipc2026-opt-full       verdicts: rho 2, solved 1
+   ipc2026-opt-full       banked    3   3 -> 0
+!! width 7 -> 6 (polite, idle 5146s, foreign 300%)
+!! width 6 -> 7 (polite, idle 5166s, foreign 293%)
+   ipc5-complex-pref      verdicts: solved 3
+   ipc5-complex-pref      banked    3   3 -> 0
+== pass 2 -- 9 board(s) outstanding
+   ipc5-metric-time       verdicts: solved 1
+   ipc5-metric-time       banked    1   1 -> 0
+!! width 7 -> 6 (polite, idle 5226s, foreign 370%)
+!! width 6 -> 7 (polite, idle 5266s, foreign 292%)
+!! width 7 -> 4 (polite, idle 5386s, foreign 514%)
+!! width 4 -> 6 (polite, idle 5426s, foreign 327%)
+!! width 6 -> 7 (polite, idle 5446s, foreign 217%)
+   ipc2023-agile-300s     verdicts: rho 1
+   ipc2023-agile-300s     banked    1   1 -> 0
+!! width 7 -> 6 (polite, idle 5526s, foreign 302%)
+   ipc2018-opt            verdicts: rho 1
+   ipc2018-opt            banked    1   1 -> 0
+   ipc67-results          packed: 1 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 6 -> 7 (polite, idle 5606s, foreign 263%)
+   ipc67-results          verdicts: rho 1, solved 1
+   ipc67-results          banked    2   2 -> 0
+   ipc2014-agile          packed: 1 wide x10 (14.5 GB budget), 0 narrow, 2 solo
+   ipc2014-agile          verdicts: rho 1, solved 2
+   ipc2014-agile          banked    3   3 -> 0
+   ipc67-temporal         verdicts: rho 2, solved 1
+   ipc67-temporal         banked    3   3 -> 0
+!! width 7 -> 6 (polite, idle 6006s, foreign 302%)
+!! width 6 -> 7 (polite, idle 6046s, foreign 274%)
+!! width 7 -> 8 (polite, idle 6066s, foreign 194%)
+!! width 8 -> 7 (polite, idle 6086s, foreign 224%)
+   ipc2018-sat            verdicts: rho 2, solved 1, swap 1
+   ipc2018-sat            banked    3   4 -> 1
+!! width 7 -> 6 (polite, idle 6326s, foreign 381%)
+!! width 6 -> 7 (polite, idle 6346s, foreign 241%)
+   ipc2014-sat            verdicts: rho 3, solved 1
+   ipc2014-sat            banked    4   4 -> 0
+!! width 7 -> 6 (polite, idle 6446s, foreign 301%)
+!! width 6 -> 7 (polite, idle 6486s, foreign 291%)
+!! width 7 -> 5 (polite, operator active 0s ago, foreign 293%)
+!! throttle polite -> suspended (Game { name: "Timberborn", cpu: 99.1 })
+!! width 5 -> 0 (suspended, operator active 0s ago, foreign 426%)
+!! canary trucks-propositional/8@a18591444863 at 11.77x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 2.51x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 5.21x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 11.63x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 3.51x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 3.62x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 9.49x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 3.85x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 12.85x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 12.29x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 5.67x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 4.98x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 4.67x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 5.44x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 5.97x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 5.97x its baseline -- the box is slow
+!! canary trucks-propositional/8@a18591444863 at 6.94x its baseline -- the box is slow
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 1298s, foreign 48%)
+   ipc-opt-2008-11        verdicts: demoted 1, rho 2, solved 1, starved 1
+   ipc-opt-2008-11        banked    3   5 -> 2
+== pass 3 -- 2 board(s) outstanding
+!! width 9 -> 8 (polite, idle 1318s, foreign 152%)
+!! width 8 -> 7 (polite, idle 1338s, foreign 208%)
+!! width 7 -> 8 (polite, idle 1358s, foreign 134%)
+   ipc2018-sat            verdicts: thermal 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 8 -> 7 (polite, idle 1378s, foreign 237%)
+!! width 7 -> 8 (polite, idle 1398s, foreign 140%)
+   ipc-opt-2008-11        verdicts: solved 2
+   ipc-opt-2008-11        banked    2   2 -> 0
+== pass 4 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 1518s, foreign 216%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 1538s, foreign 119%)
+== pass 5 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: rho 1
+   ipc2018-sat            banked    1   1 -> 0
+SWEEP COMPLETE -- 111 banked in 5 pass(es)
+=== ab31 arm A rows-main.txt exit 0 2026-11-29 15:24:13
+engine  ff 0.31.0 [8183a22652d7]
+reap    33 child(ren) recorded by an earlier run
+        68188 already gone
+        71831 already gone
+        75814 already gone
+        79608 already gone
+        83436 already gone
+        87232 already gone
+        91032 already gone
+        94795 already gone
+        98581 already gone
+        2655 already gone
+        6413 already gone
+        10179 already gone
+        14036 already gone
+        17845 already gone
+        21561 already gone
+        25411 already gone
+        29207 already gone
+        32895 already gone
+        36605 already gone
+        40392 already gone
+        44156 already gone
+        47839 already gone
+        51585 already gone
+        55194 already gone
+        59108 already gone
+        62860 already gone
+        66582 already gone
+        70255 already gone
+        73841 already gone
+        77393 already gone
+        80790 already gone
+        84345 already gone
+        88068 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 51% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-mco-t2; 5 listed row(s); env AB31=1 -- 5 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 9 (full, idle 1636s, foreign 45%)
+!! throttle full -> polite (Foreign(243.39999999999998))
+!! width 9 -> 7 (polite, idle 1656s, foreign 243%)
+!! width 7 -> 9 (polite, idle 1676s, foreign 57%)
+!! width 9 -> 7 (polite, idle 1716s, foreign 244%)
+!! width 7 -> 8 (polite, idle 1756s, foreign 152%)
+!! width 8 -> 6 (polite, idle 1776s, foreign 302%)
+!! width 6 -> 7 (polite, idle 1896s, foreign 242%)
+   ipc2014-mco-t2         verdicts: solved 1, suspect 4
+   ipc2014-mco-t2         banked    1   5 -> 4
+== pass 2 -- 1 board(s) outstanding
+!! width 7 -> 6 (polite, idle 2056s, foreign 379%)
+!! width 6 -> 7 (polite, idle 2076s, foreign 238%)
+!! width 7 -> 6 (polite, idle 2156s, foreign 312%)
+!! width 6 -> 7 (polite, idle 2176s, foreign 285%)
+   ipc2014-mco-t2         verdicts: contended 4
+   ipc2014-mco-t2         banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 2196s, foreign 123%)
+== pass 3 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 2256s, foreign 248%)
+!! width 7 -> 9 (polite, idle 2276s, foreign 56%)
+!! width 9 -> 7 (polite, idle 2316s, foreign 251%)
+!! width 7 -> 6 (polite, idle 2376s, foreign 327%)
+!! width 6 -> 7 (polite, idle 2396s, foreign 242%)
+!! width 7 -> 6 (polite, idle 2416s, foreign 302%)
+!! width 6 -> 7 (polite, idle 2436s, foreign 241%)
+   ipc2014-mco-t2         verdicts: contended 2, solved 2
+   ipc2014-mco-t2         banked    2   4 -> 2
+== pass 4 -- 1 board(s) outstanding
+!! width 7 -> 6 (polite, idle 2516s, foreign 310%)
+   ipc2014-mco-t2         verdicts: contended 2
+   ipc2014-mco-t2         banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, idle 2616s, foreign 160%)
+!! width 8 -> 9 (polite, idle 2636s, foreign 59%)
+== pass 5 -- 1 board(s) outstanding
+!! width 9 -> 7 (polite, idle 2676s, foreign 248%)
+!! width 7 -> 6 (polite, idle 2736s, foreign 315%)
+!! width 6 -> 7 (polite, idle 2756s, foreign 247%)
+   ipc2014-mco-t2         verdicts: solved 2
+   ipc2014-mco-t2         banked    2   2 -> 0
+SWEEP COMPLETE -- 5 banked in 5 pass(es)
+=== ab31 arm A rows-ipc2014-mco-t2.txt exit 0 2026-11-29 15:43:20
+engine  ff 0.31.0 [8183a22652d7]
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 113% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-mco-t4; 5 listed row(s); env AB31=1 -- 5 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 2783s, foreign 108%)
+!! throttle full -> polite (Foreign(516.2))
+!! width 8 -> 4 (polite, idle 2803s, foreign 516%)
+!! width 4 -> 5 (polite, idle 2823s, foreign 468%)
+!! width 5 -> 9 (polite, idle 2843s, foreign 45%)
+!! width 9 -> 5 (polite, idle 2863s, foreign 431%)
+!! width 5 -> 9 (polite, idle 2903s, foreign 55%)
+!! width 9 -> 5 (polite, idle 2923s, foreign 447%)
+!! width 5 -> 4 (polite, idle 2943s, foreign 516%)
+!! width 4 -> 5 (polite, idle 2963s, foreign 413%)
+!! width 5 -> 6 (polite, idle 3003s, foreign 369%)
+!! width 6 -> 5 (polite, idle 3043s, foreign 432%)
+!! width 5 -> 6 (polite, idle 3063s, foreign 378%)
+!! width 6 -> 7 (polite, idle 3083s, foreign 234%)
+   ipc2014-mco-t4         verdicts: solved 2, suspect 3
+   ipc2014-mco-t4         banked    2   5 -> 3
+== pass 2 -- 1 board(s) outstanding
+!! width 7 -> 5 (polite, idle 3103s, foreign 445%)
+!! width 5 -> 4 (polite, idle 3123s, foreign 518%)
+!! width 4 -> 5 (polite, idle 3143s, foreign 414%)
+!! width 5 -> 4 (polite, idle 3163s, foreign 545%)
+!! width 4 -> 6 (polite, idle 3183s, foreign 389%)
+!! width 6 -> 7 (polite, idle 3203s, foreign 232%)
+!! width 7 -> 5 (polite, idle 3223s, foreign 441%)
+!! width 5 -> 6 (polite, idle 3243s, foreign 376%)
+!! width 6 -> 7 (polite, idle 3263s, foreign 240%)
+   ipc2014-mco-t4         verdicts: contended 3
+   ipc2014-mco-t4         banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 7 -> 9 (polite, idle 3283s, foreign 40%)
+!! width 9 -> 8 (polite, idle 3323s, foreign 119%)
+== pass 3 -- 1 board(s) outstanding
+!! width 8 -> 4 (polite, idle 3343s, foreign 505%)
+!! width 4 -> 5 (polite, idle 3363s, foreign 423%)
+!! width 5 -> 7 (polite, idle 3383s, foreign 203%)
+!! width 7 -> 4 (polite, idle 3403s, foreign 547%)
+!! width 4 -> 7 (polite, idle 3423s, foreign 263%)
+!! width 7 -> 5 (polite, idle 3463s, foreign 429%)
+!! width 5 -> 6 (polite, idle 3483s, foreign 374%)
+!! width 6 -> 7 (polite, idle 3503s, foreign 300%)
+   ipc2014-mco-t4         verdicts: contended 1, solved 2
+   ipc2014-mco-t4         banked    2   3 -> 1
+== pass 4 -- 1 board(s) outstanding
+!! width 7 -> 5 (polite, idle 3523s, foreign 428%)
+!! width 5 -> 6 (polite, idle 3543s, foreign 374%)
+!! width 6 -> 7 (polite, idle 3563s, foreign 235%)
+   ipc2014-mco-t4         verdicts: contended 1
+   ipc2014-mco-t4         banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 3583s, foreign 125%)
+== pass 5 -- 1 board(s) outstanding
+!! width 8 -> 5 (polite, idle 3643s, foreign 409%)
+!! width 5 -> 9 (polite, idle 3683s, foreign 65%)
+   ipc2014-mco-t4         verdicts: solved 1
+   ipc2014-mco-t4         banked    1   1 -> 0
+SWEEP COMPLETE -- 5 banked in 5 pass(es)
+=== ab31 arm A rows-ipc2014-mco-t4.txt exit 0 2026-11-29 15:58:25
+engine  ff 0.31.0 [8183a22652d7]
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 161% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-mco-t8; 8 listed row(s); env AB31=1 -- 8 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 3688s, foreign 161%)
+!! throttle full -> polite (Foreign(778.0))
+!! width 8 -> 2 (polite, idle 3708s, foreign 778%)
+!! width 2 -> 8 (polite, idle 3748s, foreign 104%)
+!! width 8 -> 2 (polite, idle 3768s, foreign 795%)
+!! width 2 -> 1 (polite, idle 3808s, foreign 860%)
+!! width 1 -> 2 (polite, idle 3868s, foreign 798%)
+!! width 2 -> 1 (polite, idle 3888s, foreign 921%)
+!! width 1 -> 2 (polite, idle 3968s, foreign 793%)
+!! width 2 -> 7 (polite, idle 3988s, foreign 212%)
+!! width 7 -> 1 (polite, idle 4008s, foreign 915%)
+   ipc2014-mco-t8         verdicts: solved 2, suspect 6
+   ipc2014-mco-t8         banked    2   8 -> 6
+== pass 2 -- 1 board(s) outstanding
+!! width 1 -> 3 (polite, idle 4248s, foreign 696%)
+!! width 3 -> 2 (polite, idle 4268s, foreign 783%)
+!! width 2 -> 1 (polite, idle 4308s, foreign 811%)
+!! width 1 -> 2 (polite, idle 4328s, foreign 787%)
+!! width 2 -> 1 (polite, idle 4368s, foreign 802%)
+!! width 1 -> 3 (polite, idle 4388s, foreign 699%)
+!! width 3 -> 2 (polite, idle 4408s, foreign 755%)
+!! width 2 -> 1 (polite, idle 4428s, foreign 919%)
+!! width 1 -> 2 (polite, idle 4448s, foreign 707%)
+!! width 2 -> 10 (polite, idle 4468s, foreign -0%)
+!! width 10 -> 2 (polite, idle 4488s, foreign 706%)
+!! width 2 -> 3 (polite, idle 4508s, foreign 697%)
+!! width 3 -> 4 (polite, idle 4528s, foreign 596%)
+   ipc2014-mco-t8         verdicts: contended 4, solved 2
+   ipc2014-mco-t8         banked    2   6 -> 4
+== pass 3 -- 1 board(s) outstanding
+!! width 4 -> 2 (polite, idle 4548s, foreign 719%)
+!! width 2 -> 1 (polite, idle 4568s, foreign 860%)
+!! width 1 -> 2 (polite, idle 4588s, foreign 790%)
+!! width 2 -> 1 (polite, idle 4608s, foreign 882%)
+!! width 1 -> 2 (polite, idle 4628s, foreign 797%)
+!! width 2 -> 1 (polite, idle 4668s, foreign 867%)
+!! width 1 -> 2 (polite, idle 4688s, foreign 703%)
+!! width 2 -> 1 (polite, idle 4708s, foreign 845%)
+!! width 1 -> 2 (polite, idle 4728s, foreign 706%)
+!! width 2 -> 1 (polite, idle 4748s, foreign 865%)
+!! width 1 -> 2 (polite, idle 4768s, foreign 711%)
+   ipc2014-mco-t8         verdicts: contended 4
+   ipc2014-mco-t8         banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 2 -> 9 (polite, idle 4788s, foreign 38%)
+== pass 4 -- 1 board(s) outstanding
+!! width 9 -> 2 (polite, idle 4848s, foreign 712%)
+!! width 2 -> 8 (polite, idle 4889s, foreign 160%)
+!! width 8 -> 2 (polite, idle 4908s, foreign 792%)
+!! width 2 -> 3 (polite, idle 4928s, foreign 670%)
+!! width 3 -> 1 (polite, idle 4948s, foreign 836%)
+!! width 1 -> 2 (polite, idle 5068s, foreign 723%)
+   ipc2014-mco-t8         verdicts: contended 3, solved 1
+   ipc2014-mco-t8         banked    1   4 -> 3
+== pass 5 -- 1 board(s) outstanding
+!! width 2 -> 1 (polite, idle 5108s, foreign 801%)
+!! width 1 -> 2 (polite, idle 5148s, foreign 794%)
+!! width 2 -> 1 (polite, idle 5188s, foreign 810%)
+!! width 1 -> 2 (polite, idle 5208s, foreign 796%)
+!! width 2 -> 3 (polite, idle 5228s, foreign 700%)
+!! width 3 -> 4 (polite, idle 5248s, foreign 600%)
+   ipc2014-mco-t8         verdicts: contended 3
+   ipc2014-mco-t8         banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 4 -> 9 (polite, idle 5268s, foreign 9%)
+== pass 6 -- 1 board(s) outstanding
+!! width 9 -> 2 (polite, idle 5328s, foreign 704%)
+!! width 2 -> 3 (polite, idle 5348s, foreign 694%)
+!! width 3 -> 2 (polite, idle 5388s, foreign 730%)
+!! width 2 -> 1 (polite, idle 5408s, foreign 816%)
+!! width 1 -> 2 (polite, idle 5428s, foreign 796%)
+!! width 2 -> 1 (polite, idle 5448s, foreign 805%)
+!! width 1 -> 3 (polite, idle 5468s, foreign 694%)
+   ipc2014-mco-t8         verdicts: contended 2, solved 1
+   ipc2014-mco-t8         banked    1   3 -> 2
+== pass 7 -- 1 board(s) outstanding
+!! width 3 -> 2 (polite, idle 5548s, foreign 706%)
+!! width 2 -> 1 (polite, idle 5568s, foreign 890%)
+!! width 1 -> 2 (polite, idle 5588s, foreign 799%)
+!! width 2 -> 3 (polite, idle 5608s, foreign 697%)
+   ipc2014-mco-t8         verdicts: contended 2
+   ipc2014-mco-t8         banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 3 -> 8 (polite, idle 5628s, foreign 116%)
+!! width 8 -> 9 (polite, idle 5648s, foreign 77%)
+== pass 8 -- 1 board(s) outstanding
+!! width 9 -> 3 (polite, idle 5688s, foreign 692%)
+!! width 3 -> 4 (polite, idle 5728s, foreign 593%)
+!! width 4 -> 2 (polite, idle 5748s, foreign 797%)
+!! width 2 -> 3 (polite, idle 5768s, foreign 693%)
+!! width 3 -> 2 (polite, idle 5788s, foreign 760%)
+   ipc2014-mco-t8         verdicts: solved 2
+   ipc2014-mco-t8         banked    2   2 -> 0
+SWEEP COMPLETE -- 8 banked in 8 pass(es)
+=== ab31 arm A rows-ipc2014-mco-t8.txt exit 0 2026-11-29 16:33:43
+engine  ff 0.31.0 [8183a22652d7]
+reap    4 child(ren) recorded by an earlier run
+        32512 already gone
+        36546 already gone
+        40240 already gone
+        44001 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 101% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc7-mco-t2; 7 listed row(s); env AB31=1 -- 7 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 5805s, foreign 101%)
+!! throttle full -> polite (Foreign(308.90000000000003))
+!! width 8 -> 6 (polite, idle 5825s, foreign 309%)
+!! width 6 -> 9 (polite, idle 5865s, foreign 62%)
+!! width 9 -> 7 (polite, idle 5885s, foreign 209%)
+!! width 7 -> 8 (polite, idle 5925s, foreign 120%)
+!! width 8 -> 7 (polite, idle 5945s, foreign 209%)
+!! width 7 -> 6 (polite, idle 6005s, foreign 398%)
+!! width 6 -> 7 (polite, idle 6025s, foreign 209%)
+!! width 7 -> 8 (polite, idle 6085s, foreign 198%)
+!! width 8 -> 7 (polite, idle 6105s, foreign 208%)
+!! width 7 -> 8 (polite, idle 6205s, foreign 165%)
+   ipc7-mco-t2            verdicts: solved 4, suspect 3
+   ipc7-mco-t2            banked    4   7 -> 3
+== pass 2 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 6225s, foreign 228%)
+!! width 7 -> 6 (polite, idle 6265s, foreign 390%)
+!! width 6 -> 7 (polite, idle 6285s, foreign 299%)
+!! width 7 -> 5 (polite, idle 6305s, foreign 460%)
+!! width 5 -> 7 (polite, idle 6325s, foreign 252%)
+   ipc7-mco-t2            verdicts: contended 3
+   ipc7-mco-t2            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 7 -> 9 (polite, idle 6405s, foreign 37%)
+== pass 3 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 6465s, foreign 194%)
+!! width 8 -> 7 (polite, idle 6485s, foreign 214%)
+!! width 7 -> 8 (polite, idle 6525s, foreign 140%)
+!! width 8 -> 7 (polite, idle 6545s, foreign 219%)
+!! width 7 -> 8 (polite, idle 6565s, foreign 168%)
+!! width 8 -> 7 (polite, idle 6585s, foreign 208%)
+   ipc7-mco-t2            verdicts: contended 1, solved 2
+   ipc7-mco-t2            banked    2   3 -> 1
+== pass 4 -- 1 board(s) outstanding
+!! width 7 -> 8 (polite, idle 6645s, foreign 200%)
+!! width 8 -> 7 (polite, idle 6665s, foreign 293%)
+!! width 7 -> 6 (polite, idle 6685s, foreign 313%)
+   ipc7-mco-t2            verdicts: contended 1
+   ipc7-mco-t2            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, idle 6705s, foreign 111%)
+== pass 5 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 6785s, foreign 236%)
+   ipc7-mco-t2            verdicts: contended 1
+   ipc7-mco-t2            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 9 (polite, idle 6825s, foreign 17%)
+!! width 9 -> 7 (polite, idle 6865s, foreign 234%)
+== pass 6 -- 1 board(s) outstanding
+!! width 7 -> 9 (polite, idle 6885s, foreign 96%)
+!! width 9 -> 7 (polite, idle 6905s, foreign 227%)
+   ipc7-mco-t2            verdicts: contended 1
+   ipc7-mco-t2            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 1 owed
+!! width 7 -> 8 (polite, idle 6965s, foreign 132%)
+!! width 8 -> 9 (polite, idle 6985s, foreign 15%)
+== pass 7 -- 1 board(s) outstanding
+!! width 9 -> 7 (polite, idle 7025s, foreign 222%)
+!! width 7 -> 6 (polite, idle 7045s, foreign 303%)
+!! width 6 -> 7 (polite, idle 7065s, foreign 223%)
+   ipc7-mco-t2            verdicts: contended 1
+   ipc7-mco-t2            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 1 owed
+!! width 7 -> 9 (polite, idle 7085s, foreign 100%)
+!! width 9 -> 8 (polite, idle 7105s, foreign 103%)
+== pass 8 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 7145s, foreign 283%)
+!! width 7 -> 5 (polite, idle 7165s, foreign 444%)
+!! width 5 -> 8 (polite, idle 7185s, foreign 131%)
+   ipc7-mco-t2            verdicts: contended 1
+   ipc7-mco-t2            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 1 owed
+!! width 8 -> 9 (polite, idle 7205s, foreign 9%)
+   (--max-passes 8 reached; 1 still owed)
+stopped after 8 pass(es); 1 still owed -- the next run picks them up
+1 instance(s) still owed -- rows are written, nothing is lost
+=== ab31 arm A rows-ipc7-mco-t2.txt exit 0 2026-11-29 16:57:46
+engine  ff 0.31.0 [8183a22652d7]
+reap    1 child(ren) recorded by an earlier run
+        59607 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 119% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc7-mco-t4; 4 listed row(s); env AB31=1 -- 4 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 7248s, foreign 119%)
+!! throttle full -> polite (Foreign(433.0))
+!! width 8 -> 5 (polite, idle 7268s, foreign 433%)
+!! width 5 -> 6 (polite, idle 7288s, foreign 306%)
+!! width 6 -> 4 (polite, idle 7308s, foreign 505%)
+!! width 4 -> 5 (polite, idle 7328s, foreign 416%)
+!! width 5 -> 9 (polite, idle 7348s, foreign 8%)
+!! width 9 -> 7 (polite, idle 7368s, foreign 262%)
+!! width 7 -> 6 (polite, idle 7428s, foreign 305%)
+   ipc7-mco-t4            verdicts: solved 4
+   ipc7-mco-t4            banked    4   4 -> 0
+SWEEP COMPLETE -- 4 banked in 1 pass(es)
+=== ab31 arm A rows-ipc7-mco-t4.txt exit 0 2026-11-29 17:01:34
+engine  ff 0.31.0 [8183a22652d7]
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  trucks-propositional/8@a18591444863 baseline 0.761 s (p25 of the last 100 readings is 0.761 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc7-mco-t8; 3 listed row(s); env AB31=1 -- 3 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-8183a22652d7
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 9 (full, idle 7480s, foreign 64%)
+!! throttle full -> polite (Foreign(598.9))
+!! width 9 -> 4 (polite, idle 7500s, foreign 599%)
+!! width 4 -> 3 (polite, idle 7520s, foreign 645%)
+!! width 3 -> 7 (polite, idle 7540s, foreign 272%)
+!! width 7 -> 1 (polite, idle 7560s, foreign 896%)
+!! width 1 -> 7 (polite, idle 7600s, foreign 207%)
+!! width 7 -> 2 (polite, idle 7620s, foreign 756%)
+!! width 2 -> 1 (polite, idle 7640s, foreign 802%)
+   ipc7-mco-t8            verdicts: suspect 3
+   ipc7-mco-t8            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 1 -> 9 (polite, idle 7660s, foreign 33%)
+== pass 2 -- 1 board(s) outstanding
+!! width 9 -> 4 (polite, idle 7720s, foreign 526%)
+!! width 4 -> 3 (polite, idle 7740s, foreign 684%)
+!! width 3 -> 6 (polite, idle 7760s, foreign 306%)
+!! width 6 -> 2 (polite, idle 7780s, foreign 718%)
+!! width 2 -> 1 (polite, idle 7820s, foreign 813%)
+!! width 1 -> 2 (polite, idle 7840s, foreign 745%)
+!! width 2 -> 3 (polite, idle 7860s, foreign 700%)
+   ipc7-mco-t8            verdicts: contended 1, solved 2
+   ipc7-mco-t8            banked    2   3 -> 1
+== pass 3 -- 1 board(s) outstanding
+!! width 3 -> 8 (polite, idle 7900s, foreign 123%)
+!! width 8 -> 2 (polite, idle 7920s, foreign 717%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 2 -> 8 (polite, idle 7960s, foreign 127%)
+!! width 8 -> 7 (polite, idle 7980s, foreign 207%)
+!! width 7 -> 8 (polite, idle 8000s, foreign 193%)
+== pass 4 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 8020s, foreign 209%)
+!! width 7 -> 2 (polite, idle 8040s, foreign 752%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 2 -> 7 (polite, idle 8080s, foreign 204%)
+!! width 7 -> 8 (polite, idle 8100s, foreign 106%)
+== pass 5 -- 1 board(s) outstanding
+!! width 8 -> 1 (polite, idle 8160s, foreign 835%)
+!! width 1 -> 9 (polite, idle 8200s, foreign 68%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 1 owed
+!! width 9 -> 8 (polite, idle 8220s, foreign 105%)
+== pass 6 -- 1 board(s) outstanding
+!! width 8 -> 2 (polite, idle 8280s, foreign 750%)
+!! width 2 -> 3 (polite, idle 8320s, foreign 641%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 1 owed
+!! width 3 -> 7 (polite, idle 8340s, foreign 204%)
+!! width 7 -> 8 (polite, idle 8360s, foreign 129%)
+!! width 8 -> 7 (polite, idle 8380s, foreign 280%)
+== pass 7 -- 1 board(s) outstanding
+!! width 7 -> 2 (polite, idle 8400s, foreign 751%)
+!! width 2 -> 3 (polite, idle 8440s, foreign 640%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 1 owed
+!! width 3 -> 8 (polite, idle 8460s, foreign 169%)
+== pass 8 -- 1 board(s) outstanding
+!! width 8 -> 2 (polite, idle 8520s, foreign 753%)
+!! width 2 -> 4 (polite, idle 8560s, foreign 553%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 6 passes; backing off 480s, 1 owed
+!! width 4 -> 8 (polite, idle 8580s, foreign 110%)
+   (--max-passes 8 reached; 1 still owed)
+stopped after 8 pass(es); 1 still owed -- the next run picks them up
+1 instance(s) still owed -- rows are written, nothing is lost
+=== ab31 arm A rows-ipc7-mco-t8.txt exit 0 2026-11-29 17:20:41
+=== ab31 arm B start 2026-11-29 17:20:41 ff=/Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-41fdc5f16d38
+engine  ff 0.31.0 [41fdc5f16d38]
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 111% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+!! width - -> 8 (full, idle 8623s, foreign 105%)
+subset  boards ipc-opt-2008-11,ipc2014-agile,ipc2014-opt,ipc2014-sat,ipc2014-tempo,ipc2018-opt,ipc2018-sat,ipc2023-agile,ipc2023-agile-300s,ipc2023-numeric,ipc2023-numeric-opt,ipc2023-opt,ipc2026-numeric,ipc2026-opt-full,ipc5-complex-pref,ipc5-metric-time,ipc5-prop,ipc5-qual-pref,ipc5-simple-pref,ipc67-netben,ipc67-results,ipc67-temporal; 87 listed row(s); env AB31=1 -- 111 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 22 board(s) outstanding
+   ipc5-metric-time       packed: 4 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! throttle full -> polite (Foreign(372.3))
+!! width 8 -> 6 (polite, idle 8644s, foreign 372%)
+!! width 6 -> 4 (polite, operator active 19s ago, foreign 388%)
+   ipc5-metric-time       verdicts: solved 4
+   ipc5-metric-time       banked    4   4 -> 0
+   ipc67-netben           packed: 8 wide x10 (13.0 GB budget), 0 narrow, 0 solo
+!! width 4 -> 3 (polite, operator active 59s ago, foreign 435%)
+   ipc67-netben           verdicts: demoted 6, solved 2
+   ipc67-netben           banked    2   8 -> 6
+   ipc5-prop              packed: 4 wide x10 (13.0 GB budget), 0 narrow, 0 solo
+!! width 3 -> 5 (polite, operator active 139s ago, foreign 265%)
+!! width 5 -> 6 (polite, operator active 159s ago, foreign 165%)
+!! width 6 -> 7 (polite, operator active 179s ago, foreign 99%)
+!! width 7 -> 6 (polite, operator active 199s ago, foreign 168%)
+   ipc5-prop              verdicts: demoted 1, packed 1, solved 2, suspect 1
+   ipc5-prop              banked    2   4 -> 2
+!! width 6 -> 5 (polite, operator active 239s ago, foreign 210%)
+   hold: 1 predecessor-failed row(s) wait for the keyboard to go idle (a demoted timeout is owed, not banked)
+!! width 5 -> 9 (polite, idle 319s, foreign 75%)
+!! width 9 -> 8 (polite, idle 339s, foreign 164%)
+   ipc2023-agile          verdicts: rho 1, suspect 1
+   ipc2023-agile          banked    1   2 -> 1
+   ipc2014-tempo          packed: 3 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 8 -> 6 (polite, idle 399s, foreign 393%)
+!! width 6 -> 7 (polite, idle 419s, foreign 261%)
+!! width 7 -> 8 (polite, idle 439s, foreign 173%)
+!! width 8 -> 7 (polite, idle 459s, foreign 288%)
+!! width 7 -> 8 (polite, idle 479s, foreign 196%)
+!! width 8 -> 6 (polite, idle 499s, foreign 358%)
+!! width 6 -> 1 (polite, idle 539s, foreign 923%)
+   ipc2014-tempo          verdicts: packed 1, solved 3, suspect 1
+   ipc2014-tempo          banked    3   4 -> 1
+   ipc2018-sat            packed: 4 wide x10 (14.5 GB budget), 1 narrow, 3 solo
+!! width 1 -> 2 (polite, idle 659s, foreign 794%)
+!! width 2 -> 1 (polite, idle 699s, foreign 813%)
+!! width 1 -> 2 (polite, idle 779s, foreign 706%)
+!! width 2 -> 6 (polite, idle 819s, foreign 374%)
+!! width 6 -> 7 (polite, idle 839s, foreign 276%)
+!! width 7 -> 5 (polite, idle 859s, foreign 405%)
+!! width 5 -> 3 (polite, idle 879s, foreign 680%)
+!! width 3 -> 5 (polite, idle 899s, foreign 435%)
+!! width 5 -> 3 (polite, idle 919s, foreign 655%)
+!! width 3 -> 4 (polite, idle 939s, foreign 572%)
+!! width 4 -> 1 (polite, idle 979s, foreign 801%)
+!! width 1 -> 3 (polite, idle 999s, foreign 634%)
+!! width 3 -> 2 (polite, idle 1019s, foreign 772%)
+!! width 2 -> 1 (polite, idle 1039s, foreign 853%)
+!! width 1 -> 2 (polite, idle 1059s, foreign 714%)
+!! width 2 -> 3 (polite, idle 1079s, foreign 627%)
+!! width 3 -> 4 (polite, idle 1140s, foreign 530%)
+   ipc2018-sat            verdicts: packed 3, solved 2, suspect 6
+   ipc2018-sat            banked    2   8 -> 6
+   ipc2014-sat            packed: 2 wide x10 (14.5 GB budget), 0 narrow, 4 solo
+!! width 4 -> 2 (polite, idle 1159s, foreign 704%)
+!! canary trucks-propositional/8@a18591444863 at 2.24x its baseline -- the box is slow
+!! width 2 -> 3 (polite, idle 1182s, foreign 653%)
+!! width 3 -> 2 (polite, idle 1199s, foreign 722%)
+!! width 2 -> 4 (polite, idle 1219s, foreign 516%)
+!! width 4 -> 5 (polite, idle 1239s, foreign 444%)
+!! width 5 -> 6 (polite, idle 1259s, foreign 316%)
+!! width 6 -> 7 (polite, idle 1279s, foreign 245%)
+!! width 7 -> 8 (polite, idle 1299s, foreign 166%)
+!! width 8 -> 7 (polite, idle 1339s, foreign 262%)
+   ipc2014-sat            verdicts: hot 2, solved 2, suspect 2
+   ipc2014-sat            banked    4   6 -> 2
+   ipc2014-agile          packed: 3 wide x10 (14.5 GB budget), 0 narrow, 2 solo
+!! width 7 -> 5 (polite, idle 1419s, foreign 414%)
+!! width 5 -> 6 (polite, idle 1439s, foreign 332%)
+!! width 6 -> 7 (polite, idle 1459s, foreign 205%)
+!! width 7 -> 8 (polite, idle 1479s, foreign 189%)
+!! width 8 -> 7 (polite, idle 1499s, foreign 236%)
+   ipc2014-agile          verdicts: solved 3, suspect 1, thermal 1
+   ipc2014-agile          banked    3   5 -> 2
+   ipc2014-opt            packed: 1 wide x10 (14.5 GB budget), 0 narrow, 3 solo
+!! width 7 -> 8 (polite, idle 1579s, foreign 188%)
+!! width 8 -> 7 (polite, idle 1599s, foreign 227%)
+!! width 7 -> 6 (polite, idle 1619s, foreign 394%)
+!! width 6 -> 8 (polite, idle 1639s, foreign 184%)
+!! width 8 -> 6 (polite, idle 1699s, foreign 337%)
+!! width 6 -> 8 (polite, idle 1719s, foreign 172%)
+   ipc2014-opt            verdicts: rho 3, solved 1
+   ipc2014-opt            banked    4   4 -> 0
+   ipc2026-numeric        packed: 3 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width 8 -> 7 (polite, idle 1759s, foreign 225%)
+   ipc2026-numeric        verdicts: solved 3
+   ipc2026-numeric        banked    3   3 -> 0
+   ipc2023-numeric        packed: 7 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width 7 -> 6 (polite, idle 1779s, foreign 387%)
+!! width 6 -> 7 (polite, idle 1799s, foreign 218%)
+   ipc2023-numeric        verdicts: solved 7
+   ipc2023-numeric        banked    7   7 -> 0
+   ipc-opt-2008-11        packed: 3 wide x10 (14.5 GB budget), 6 narrow, 0 solo
+!! width 7 -> 8 (polite, idle 1819s, foreign 158%)
+!! width 8 -> 7 (polite, idle 1839s, foreign 276%)
+!! width 7 -> 6 (polite, idle 1879s, foreign 364%)
+!! width 6 -> 7 (polite, idle 1899s, foreign 291%)
+!! width 7 -> 5 (polite, idle 1919s, foreign 454%)
+!! width 5 -> 7 (polite, idle 1939s, foreign 226%)
+!! width 7 -> 6 (polite, idle 1959s, foreign 398%)
+!! width 6 -> 7 (polite, idle 1999s, foreign 241%)
+!! width 7 -> 8 (polite, idle 2039s, foreign 184%)
+!! width 8 -> 7 (polite, idle 2059s, foreign 232%)
+!! width 7 -> 8 (polite, idle 2079s, foreign 189%)
+!! width 8 -> 7 (polite, idle 2099s, foreign 221%)
+!! width 7 -> 8 (polite, idle 2119s, foreign 189%)
+!! width 8 -> 7 (polite, idle 2179s, foreign 288%)
+!! width 7 -> 6 (polite, idle 2199s, foreign 329%)
+!! width 6 -> 7 (polite, idle 2259s, foreign 297%)
+!! width 7 -> 6 (polite, idle 2299s, foreign 329%)
+!! width 6 -> 7 (polite, idle 2319s, foreign 273%)
+   ipc-opt-2008-11        verdicts: packed 6, solved 3, suspect 6
+   ipc-opt-2008-11        banked    3   9 -> 6
+   ipc67-temporal         packed: 6 wide x10 (14.5 GB budget), 2 narrow, 0 solo
+!! width 7 -> 2 (polite, idle 2359s, foreign 746%)
+!! width 2 -> 4 (polite, idle 2379s, foreign 561%)
+!! width 4 -> 6 (polite, idle 2399s, foreign 385%)
+!! width 6 -> 7 (polite, idle 2439s, foreign 285%)
+!! width 7 -> 5 (polite, idle 2539s, foreign 405%)
+!! width 5 -> 7 (polite, idle 2559s, foreign 245%)
+!! width 7 -> 8 (polite, idle 2619s, foreign 185%)
+   ipc67-temporal         verdicts: packed 5, solved 5, suspect 3
+   ipc67-temporal         banked    5   8 -> 3
+   ipc67-results          packed: 7 wide x10 (14.5 GB budget), 2 narrow, 2 solo
+!! width 8 -> 6 (polite, idle 2719s, foreign 384%)
+!! width 6 -> 7 (polite, idle 2759s, foreign 238%)
+!! width 7 -> 6 (polite, idle 2779s, foreign 316%)
+!! width 6 -> 7 (polite, idle 2819s, foreign 266%)
+!! width 7 -> 6 (polite, idle 2839s, foreign 326%)
+!! width 6 -> 7 (polite, idle 2859s, foreign 299%)
+!! width 7 -> 8 (polite, idle 2899s, foreign 190%)
+   ipc67-results          verdicts: solved 10, suspect 1
+   ipc67-results          banked   10   11 -> 1
+   ipc2023-agile-300s     packed: 1 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 8 -> 7 (polite, idle 2939s, foreign 205%)
+!! width 7 -> 8 (polite, idle 2959s, foreign 188%)
+!! width 8 -> 7 (polite, idle 3019s, foreign 230%)
+!! width 7 -> 8 (polite, idle 3079s, foreign 194%)
+!! width 8 -> 7 (polite, idle 3099s, foreign 214%)
+!! width 7 -> 6 (polite, idle 3119s, foreign 325%)
+!! width 6 -> 8 (polite, idle 3159s, foreign 189%)
+!! width 8 -> 7 (polite, idle 3199s, foreign 269%)
+!! width 7 -> 6 (polite, idle 3239s, foreign 305%)
+!! width 6 -> 7 (polite, idle 3279s, foreign 226%)
+   ipc2023-agile-300s     verdicts: solved 1, suspect 1
+   ipc2023-agile-300s     banked    1   2 -> 1
+   ipc5-simple-pref       packed: 5 wide x10 (14.5 GB budget), 1 narrow, 0 solo
+!! width 7 -> 5 (polite, idle 3299s, foreign 480%)
+!! width 5 -> 6 (polite, idle 3319s, foreign 318%)
+!! width 6 -> 7 (polite, idle 3339s, foreign 286%)
+!! width 7 -> 8 (polite, idle 3359s, foreign 196%)
+!! width 8 -> 7 (polite, idle 3379s, foreign 248%)
+!! width 7 -> 8 (polite, idle 3399s, foreign 198%)
+!! width 8 -> 6 (polite, idle 3419s, foreign 312%)
+   ipc5-simple-pref       verdicts: solved 6
+   ipc5-simple-pref       banked    6   6 -> 0
+   ipc5-qual-pref         packed: 1 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+   ipc5-qual-pref         verdicts: solved 1
+   ipc5-qual-pref         banked    1   1 -> 0
+   ipc2023-opt            packed: 1 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+   ipc2023-opt            verdicts: solved 1
+   ipc2023-opt            banked    1   1 -> 0
+   ipc2018-opt            packed: 2 wide x10 (14.5 GB budget), 2 narrow, 1 solo
+!! width 6 -> 7 (polite, idle 3479s, foreign 266%)
+!! width 7 -> 6 (polite, idle 3519s, foreign 368%)
+!! width 6 -> 7 (polite, idle 3559s, foreign 299%)
+!! width 7 -> 8 (polite, idle 3659s, foreign 189%)
+!! width 8 -> 7 (polite, idle 3679s, foreign 236%)
+!! width 7 -> 6 (polite, idle 3699s, foreign 306%)
+!! width 6 -> 8 (polite, idle 3719s, foreign 190%)
+!! width 8 -> 6 (polite, idle 3739s, foreign 316%)
+   ipc2018-opt            verdicts: packed 2, solved 2, suspect 3
+   ipc2018-opt            banked    2   5 -> 3
+   ipc2023-numeric-opt    packed: 3 wide x10 (14.5 GB budget), 0 narrow, 4 solo
+!! width 6 -> 8 (polite, idle 3759s, foreign 182%)
+!! width 8 -> 5 (polite, idle 3859s, foreign 435%)
+!! width 5 -> 7 (polite, idle 3879s, foreign 241%)
+!! width 7 -> 6 (polite, idle 3919s, foreign 326%)
+!! width 6 -> 7 (polite, idle 3939s, foreign 247%)
+!! width 7 -> 8 (polite, idle 3979s, foreign 185%)
+!! width 8 -> 6 (polite, idle 3999s, foreign 338%)
+!! width 6 -> 7 (polite, idle 4019s, foreign 243%)
+   ipc2023-numeric-opt    verdicts: packed 1, rho 4, solved 2, suspect 1
+   ipc2023-numeric-opt    banked    6   7 -> 1
+   ipc2026-opt-full       packed: 1 wide x10 (14.5 GB budget), 0 narrow, 2 solo
+!! width 7 -> 8 (polite, idle 4039s, foreign 200%)
+!! width 8 -> 7 (polite, idle 4059s, foreign 233%)
+!! width 7 -> 8 (polite, idle 4159s, foreign 191%)
+   ipc2026-opt-full       verdicts: rho 2, solved 1
+   ipc2026-opt-full       banked    3   3 -> 0
+!! width 8 -> 7 (polite, idle 4299s, foreign 230%)
+   ipc5-complex-pref      verdicts: solved 3
+   ipc5-complex-pref      banked    3   3 -> 0
+== pass 2 -- 13 board(s) outstanding
+!! width 7 -> 8 (polite, idle 4379s, foreign 165%)
+   ipc2023-agile          verdicts: solved 1
+   ipc2023-agile          banked    1   1 -> 0
+   ipc2014-tempo          verdicts: solved 1
+   ipc2014-tempo          banked    1   1 -> 0
+!! width 8 -> 7 (polite, idle 4419s, foreign 241%)
+!! width 7 -> 8 (polite, idle 4439s, foreign 162%)
+   ipc67-results          verdicts: rho 1
+   ipc67-results          banked    1   1 -> 0
+!! width 8 -> 7 (polite, idle 4539s, foreign 229%)
+!! width 7 -> 8 (polite, idle 4659s, foreign 192%)
+   ipc2023-agile-300s     verdicts: rho 1
+   ipc2023-agile-300s     banked    1   1 -> 0
+!! width 8 -> 7 (polite, idle 4779s, foreign 237%)
+   ipc2023-numeric-opt    verdicts: rho 1
+   ipc2023-numeric-opt    banked    1   1 -> 0
+   ipc5-prop              packed: 1 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 7 -> 8 (polite, idle 4859s, foreign 197%)
+   ipc5-prop              verdicts: solved 2
+   ipc5-prop              banked    2   2 -> 0
+!! width 8 -> 7 (polite, idle 4939s, foreign 203%)
+!! width 7 -> 8 (polite, idle 4959s, foreign 171%)
+   ipc2014-sat            verdicts: solved 2
+   ipc2014-sat            banked    2   2 -> 0
+   ipc2014-agile          packed: 1 wide x10 (14.5 GB budget), 0 narrow, 1 solo
+!! width 8 -> 6 (polite, idle 5039s, foreign 314%)
+!! width 6 -> 7 (polite, idle 5059s, foreign 227%)
+   ipc2014-agile          verdicts: solved 2
+   ipc2014-agile          banked    2   2 -> 0
+!! width 7 -> 8 (polite, idle 5099s, foreign 159%)
+!! width 8 -> 7 (polite, idle 5119s, foreign 241%)
+!! width 7 -> 8 (polite, idle 5139s, foreign 182%)
+   ipc67-temporal         verdicts: rho 3
+   ipc67-temporal         banked    3   3 -> 0
+!! width 8 -> 7 (polite, idle 5299s, foreign 251%)
+!! width 7 -> 6 (polite, idle 5339s, foreign 315%)
+!! width 6 -> 7 (polite, idle 5359s, foreign 264%)
+!! width 7 -> 8 (polite, idle 5379s, foreign 190%)
+!! width 8 -> 9 (polite, idle 5400s, foreign 99%)
+!! width 9 -> 8 (polite, idle 5419s, foreign 186%)
+   ipc2018-opt            verdicts: rho 2, solved 1
+   ipc2018-opt            banked    3   3 -> 0
+   ipc67-netben           packed: 6 wide x10 (14.5 GB budget), 0 narrow, 0 solo
+!! width 8 -> 3 (polite, idle 5439s, foreign 667%)
+   ipc67-netben           verdicts: solved 6
+   ipc67-netben           banked    6   6 -> 0
+!! width 3 -> 8 (polite, idle 5459s, foreign 157%)
+!! width 8 -> 7 (polite, idle 5539s, foreign 246%)
+!! width 7 -> 8 (polite, idle 5579s, foreign 196%)
+!! width 8 -> 7 (polite, idle 5599s, foreign 256%)
+!! width 7 -> 8 (polite, idle 5619s, foreign 188%)
+!! width 8 -> 6 (polite, idle 5639s, foreign 317%)
+!! width 6 -> 7 (polite, idle 5659s, foreign 203%)
+!! width 7 -> 8 (polite, idle 5699s, foreign 185%)
+   ipc2018-sat            verdicts: rho 4, solved 1, swap 1
+   ipc2018-sat            banked    5   6 -> 1
+!! width 8 -> 7 (polite, idle 5739s, foreign 201%)
+!! width 7 -> 6 (polite, idle 5819s, foreign 308%)
+!! width 6 -> 7 (polite, idle 5839s, foreign 280%)
+!! width 7 -> 8 (polite, idle 5879s, foreign 194%)
+!! width 8 -> 6 (polite, idle 5939s, foreign 328%)
+!! width 6 -> 8 (polite, idle 5959s, foreign 191%)
+!! width 8 -> 7 (polite, idle 6059s, foreign 232%)
+   ipc-opt-2008-11        verdicts: rho 5, solved 1
+   ipc-opt-2008-11        banked    6   6 -> 0
+== pass 3 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 6139s, foreign 101%)
+!! width 8 -> 9 (polite, idle 6159s, foreign 91%)
+== pass 4 -- 1 board(s) outstanding
+!! width 9 -> 7 (polite, idle 6199s, foreign 273%)
+!! width 7 -> 8 (polite, idle 6219s, foreign 167%)
+!! width 8 -> 6 (polite, idle 6239s, foreign 334%)
+   ipc2018-sat            verdicts: rho 1
+   ipc2018-sat            banked    1   1 -> 0
+SWEEP COMPLETE -- 111 banked in 4 pass(es)
+=== ab31 arm B rows-main.txt exit 0 2026-11-29 19:05:05
+engine  ff 0.31.0 [41fdc5f16d38]
+reap    17 child(ren) recorded by an earlier run
+        95975 already gone
+        99792 already gone
+        3854 already gone
+        7627 already gone
+        11449 already gone
+        15273 already gone
+        19053 already gone
+        22810 already gone
+        26617 already gone
+        30410 already gone
+        34202 already gone
+        37982 already gone
+        41731 already gone
+        45515 already gone
+        49276 already gone
+        53083 already gone
+        56917 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 123% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-mco-t2; 5 listed row(s); env AB31=1 -- 5 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 6243s, foreign 129%)
+!! throttle full -> polite (Foreign(286.5))
+!! width 8 -> 7 (polite, idle 6264s, foreign 286%)
+!! width 7 -> 8 (polite, idle 6303s, foreign 139%)
+!! width 8 -> 7 (polite, idle 6323s, foreign 274%)
+!! width 7 -> 6 (polite, idle 6344s, foreign 323%)
+!! width 6 -> 7 (polite, idle 6424s, foreign 287%)
+!! width 7 -> 6 (polite, idle 6463s, foreign 386%)
+!! width 6 -> 7 (polite, idle 6483s, foreign 288%)
+!! width 7 -> 6 (polite, idle 6503s, foreign 320%)
+!! width 6 -> 5 (polite, idle 6544s, foreign 463%)
+   ipc2014-mco-t2         verdicts: solved 1, suspect 4
+   ipc2014-mco-t2         banked    1   5 -> 4
+== pass 2 -- 1 board(s) outstanding
+!! width 5 -> 6 (polite, idle 6563s, foreign 344%)
+!! width 6 -> 7 (polite, idle 6623s, foreign 293%)
+!! width 7 -> 6 (polite, idle 6703s, foreign 328%)
+!! width 6 -> 7 (polite, idle 6783s, foreign 285%)
+   ipc2014-mco-t2         verdicts: contended 4
+   ipc2014-mco-t2         banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 6803s, foreign 106%)
+== pass 3 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 6863s, foreign 291%)
+!! width 7 -> 8 (polite, idle 6883s, foreign 164%)
+!! width 8 -> 6 (polite, idle 6923s, foreign 320%)
+!! width 6 -> 7 (polite, idle 6983s, foreign 288%)
+!! width 7 -> 4 (polite, idle 7063s, foreign 540%)
+!! width 4 -> 5 (polite, idle 7084s, foreign 404%)
+   ipc2014-mco-t2         verdicts: contended 3, solved 1
+   ipc2014-mco-t2         banked    1   4 -> 3
+== pass 4 -- 1 board(s) outstanding
+!! width 5 -> 6 (polite, idle 7104s, foreign 392%)
+!! width 6 -> 7 (polite, idle 7184s, foreign 289%)
+   ipc2014-mco-t2         verdicts: contended 3
+   ipc2014-mco-t2         banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 7283s, foreign 104%)
+!! width 8 -> 9 (polite, idle 7304s, foreign 99%)
+!! width 9 -> 8 (polite, idle 7323s, foreign 157%)
+== pass 5 -- 1 board(s) outstanding
+!! width 8 -> 6 (polite, idle 7343s, foreign 339%)
+!! width 6 -> 4 (polite, idle 7363s, foreign 580%)
+!! width 4 -> 6 (polite, idle 7383s, foreign 372%)
+!! width 6 -> 7 (polite, idle 7403s, foreign 271%)
+!! width 7 -> 6 (polite, idle 7423s, foreign 319%)
+!! width 6 -> 8 (polite, idle 7445s, foreign 107%)
+!! width 8 -> 6 (polite, idle 7463s, foreign 351%)
+!! width 6 -> 7 (polite, idle 7483s, foreign 290%)
+   ipc2014-mco-t2         verdicts: contended 2, solved 1
+   ipc2014-mco-t2         banked    1   3 -> 2
+== pass 6 -- 1 board(s) outstanding
+!! width 7 -> 6 (polite, idle 7523s, foreign 329%)
+!! width 6 -> 5 (polite, idle 7603s, foreign 465%)
+!! width 5 -> 7 (polite, idle 7623s, foreign 286%)
+   ipc2014-mco-t2         verdicts: contended 2
+   ipc2014-mco-t2         banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 7643s, foreign 111%)
+!! width 8 -> 6 (polite, idle 7663s, foreign 320%)
+!! width 6 -> 8 (polite, idle 7683s, foreign 107%)
+== pass 7 -- 1 board(s) outstanding
+!! width 8 -> 6 (polite, idle 7703s, foreign 385%)
+!! width 6 -> 7 (polite, idle 7723s, foreign 284%)
+!! width 7 -> 6 (polite, idle 7743s, foreign 335%)
+   ipc2014-mco-t2         verdicts: contended 1, solved 1
+   ipc2014-mco-t2         banked    1   2 -> 1
+== pass 8 -- 1 board(s) outstanding
+!! width 6 -> 7 (polite, idle 7824s, foreign 264%)
+   ipc2014-mco-t2         verdicts: contended 1
+   ipc2014-mco-t2         banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 7883s, foreign 137%)
+   (--max-passes 8 reached; 1 still owed)
+stopped after 8 pass(es); 1 still owed -- the next run picks them up
+1 instance(s) still owed -- rows are written, nothing is lost
+=== ab31 arm B rows-ipc2014-mco-t2.txt exit 0 2026-11-29 19:33:15
+engine  ff 0.31.0 [41fdc5f16d38]
+reap    2 child(ren) recorded by an earlier run
+        74825 already gone
+        78622 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 176% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-mco-t4; 5 listed row(s); env AB31=1 -- 5 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 7933s, foreign 176%)
+!! throttle full -> polite (Foreign(523.1))
+!! width 8 -> 4 (polite, idle 7953s, foreign 523%)
+!! width 4 -> 5 (polite, idle 7974s, foreign 420%)
+!! width 5 -> 8 (polite, idle 7993s, foreign 174%)
+!! width 8 -> 5 (polite, idle 8014s, foreign 482%)
+!! width 5 -> 8 (polite, idle 8053s, foreign 188%)
+!! width 8 -> 3 (polite, idle 8074s, foreign 643%)
+!! width 3 -> 5 (polite, idle 8093s, foreign 485%)
+!! width 5 -> 6 (polite, idle 8153s, foreign 378%)
+!! width 6 -> 7 (polite, idle 8173s, foreign 251%)
+!! width 7 -> 4 (polite, idle 8194s, foreign 556%)
+!! width 4 -> 5 (polite, idle 8214s, foreign 447%)
+!! width 5 -> 6 (polite, idle 8234s, foreign 366%)
+   ipc2014-mco-t4         verdicts: solved 1, suspect 4
+   ipc2014-mco-t4         banked    1   5 -> 4
+== pass 2 -- 1 board(s) outstanding
+!! width 6 -> 5 (polite, idle 8254s, foreign 483%)
+!! width 5 -> 3 (polite, idle 8334s, foreign 640%)
+!! width 3 -> 4 (polite, idle 8374s, foreign 552%)
+!! width 4 -> 5 (polite, idle 8394s, foreign 431%)
+!! width 5 -> 6 (polite, idle 8414s, foreign 352%)
+!! width 6 -> 4 (polite, idle 8433s, foreign 530%)
+!! width 4 -> 6 (polite, idle 8453s, foreign 380%)
+!! width 6 -> 7 (polite, idle 8473s, foreign 265%)
+   ipc2014-mco-t4         verdicts: contended 4
+   ipc2014-mco-t4         banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 7 -> 9 (polite, idle 8494s, foreign 97%)
+!! width 9 -> 8 (polite, idle 8513s, foreign 109%)
+== pass 3 -- 1 board(s) outstanding
+!! width 8 -> 4 (polite, idle 8554s, foreign 536%)
+!! width 4 -> 6 (polite, idle 8594s, foreign 374%)
+!! width 6 -> 5 (polite, idle 8613s, foreign 471%)
+!! width 5 -> 3 (polite, idle 8654s, foreign 616%)
+!! width 3 -> 5 (polite, idle 8674s, foreign 480%)
+!! width 5 -> 7 (polite, idle 8713s, foreign 288%)
+!! width 7 -> 5 (polite, idle 8733s, foreign 486%)
+!! width 5 -> 6 (polite, idle 8754s, foreign 387%)
+!! width 6 -> 7 (polite, idle 8774s, foreign 290%)
+   ipc2014-mco-t4         verdicts: contended 3, solved 1
+   ipc2014-mco-t4         banked    1   4 -> 3
+== pass 4 -- 1 board(s) outstanding
+!! width 7 -> 4 (polite, idle 8794s, foreign 547%)
+!! width 4 -> 5 (polite, idle 8853s, foreign 484%)
+!! width 5 -> 6 (polite, idle 8953s, foreign 389%)
+   ipc2014-mco-t4         verdicts: contended 3
+   ipc2014-mco-t4         banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 6 -> 7 (polite, idle 8974s, foreign 244%)
+!! width 7 -> 8 (polite, idle 8994s, foreign 167%)
+== pass 5 -- 1 board(s) outstanding
+!! width 8 -> 5 (polite, idle 9034s, foreign 490%)
+!! width 5 -> 9 (polite, idle 9073s, foreign 94%)
+!! width 9 -> 5 (polite, idle 9094s, foreign 484%)
+!! width 5 -> 8 (polite, idle 9135s, foreign 114%)
+!! width 8 -> 5 (polite, idle 9154s, foreign 474%)
+!! width 5 -> 6 (polite, idle 9173s, foreign 366%)
+   ipc2014-mco-t4         verdicts: contended 2, solved 1
+   ipc2014-mco-t4         banked    1   3 -> 2
+== pass 6 -- 1 board(s) outstanding
+!! width 6 -> 4 (polite, idle 9214s, foreign 552%)
+!! width 4 -> 7 (polite, idle 9253s, foreign 289%)
+!! width 7 -> 5 (polite, idle 9274s, foreign 483%)
+!! width 5 -> 6 (polite, idle 9293s, foreign 384%)
+!! width 6 -> 7 (polite, idle 9313s, foreign 278%)
+   ipc2014-mco-t4         verdicts: contended 2
+   ipc2014-mco-t4         banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 9334s, foreign 173%)
+!! width 8 -> 9 (polite, idle 9353s, foreign 92%)
+== pass 7 -- 1 board(s) outstanding
+!! width 9 -> 4 (polite, idle 9393s, foreign 538%)
+!! width 4 -> 6 (polite, idle 9414s, foreign 332%)
+!! width 6 -> 8 (polite, idle 9434s, foreign 153%)
+!! width 8 -> 3 (polite, idle 9454s, foreign 604%)
+!! width 3 -> 6 (polite, idle 9474s, foreign 389%)
+!! width 6 -> 7 (polite, idle 9493s, foreign 287%)
+   ipc2014-mco-t4         verdicts: contended 1, solved 1
+   ipc2014-mco-t4         banked    1   2 -> 1
+== pass 8 -- 1 board(s) outstanding
+!! width 7 -> 5 (polite, idle 9514s, foreign 485%)
+!! width 5 -> 6 (polite, idle 9533s, foreign 382%)
+!! width 6 -> 7 (polite, idle 9553s, foreign 265%)
+   ipc2014-mco-t4         verdicts: contended 1
+   ipc2014-mco-t4         banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 9 (polite, idle 9574s, foreign 91%)
+!! width 9 -> 7 (polite, idle 9593s, foreign 225%)
+!! width 7 -> 8 (polite, idle 9614s, foreign 169%)
+   (--max-passes 8 reached; 1 still owed)
+stopped after 8 pass(es); 1 still owed -- the next run picks them up
+1 instance(s) still owed -- rows are written, nothing is lost
+=== ab31 arm B rows-ipc2014-mco-t4.txt exit 0 2026-11-29 20:01:25
+engine  ff 0.31.0 [41fdc5f16d38]
+reap    2 child(ren) recorded by an earlier run
+        95777 already gone
+        99571 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 114% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-mco-t8; 8 listed row(s); env AB31=1 -- 8 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 9623s, foreign 114%)
+!! throttle full -> polite (Foreign(756.3))
+!! width 8 -> 2 (polite, idle 9643s, foreign 756%)
+!! width 2 -> 9 (polite, idle 9683s, foreign 78%)
+!! width 9 -> 2 (polite, idle 9703s, foreign 772%)
+!! width 2 -> 1 (polite, idle 9723s, foreign 824%)
+!! width 1 -> 4 (polite, idle 9743s, foreign 559%)
+!! width 4 -> 2 (polite, idle 9763s, foreign 749%)
+!! width 2 -> 1 (polite, idle 9783s, foreign 830%)
+!! width 1 -> 2 (polite, idle 9803s, foreign 785%)
+!! width 2 -> 1 (polite, idle 9823s, foreign 822%)
+!! width 1 -> 2 (polite, idle 9843s, foreign 760%)
+!! width 2 -> 1 (polite, idle 9863s, foreign 819%)
+!! width 1 -> 3 (polite, idle 9903s, foreign 636%)
+!! width 3 -> 2 (polite, idle 9923s, foreign 711%)
+!! width 2 -> 1 (polite, idle 9943s, foreign 822%)
+!! width 1 -> 2 (polite, idle 9983s, foreign 746%)
+!! width 2 -> 1 (polite, idle 10083s, foreign 819%)
+   ipc2014-mco-t8         verdicts: solved 1, suspect 7
+   ipc2014-mco-t8         banked    1   8 -> 7
+== pass 2 -- 1 board(s) outstanding
+!! width 1 -> 2 (polite, idle 10203s, foreign 751%)
+!! width 2 -> 1 (polite, idle 10283s, foreign 846%)
+!! width 1 -> 2 (polite, idle 10323s, foreign 776%)
+!! width 2 -> 1 (polite, idle 10363s, foreign 813%)
+!! width 1 -> 2 (polite, idle 10383s, foreign 754%)
+!! width 2 -> 1 (polite, idle 10403s, foreign 812%)
+!! width 1 -> 2 (polite, idle 10423s, foreign 738%)
+!! width 2 -> 1 (polite, idle 10463s, foreign 816%)
+!! width 1 -> 2 (polite, idle 10483s, foreign 794%)
+   ipc2014-mco-t8         verdicts: contended 6, solved 1
+   ipc2014-mco-t8         banked    1   7 -> 6
+== pass 3 -- 1 board(s) outstanding
+!! width 2 -> 1 (polite, idle 10723s, foreign 844%)
+!! width 1 -> 3 (polite, idle 10763s, foreign 665%)
+!! width 3 -> 1 (polite, idle 10783s, foreign 916%)
+!! width 1 -> 8 (polite, idle 10824s, foreign 105%)
+!! width 8 -> 1 (polite, idle 10843s, foreign 822%)
+!! width 1 -> 2 (polite, idle 10863s, foreign 762%)
+   ipc2014-mco-t8         verdicts: contended 6
+   ipc2014-mco-t8         banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 2 -> 8 (polite, idle 10903s, foreign 106%)
+!! width 8 -> 9 (polite, idle 10943s, foreign 90%)
+== pass 4 -- 1 board(s) outstanding
+!! width 9 -> 2 (polite, idle 10963s, foreign 729%)
+!! width 2 -> 8 (polite, idle 11003s, foreign 182%)
+!! width 8 -> 2 (polite, idle 11023s, foreign 767%)
+!! width 2 -> 1 (polite, idle 11043s, foreign 835%)
+!! width 1 -> 2 (polite, idle 11063s, foreign 759%)
+!! width 2 -> 1 (polite, idle 11083s, foreign 831%)
+!! width 1 -> 2 (polite, idle 11103s, foreign 758%)
+!! width 2 -> 1 (polite, idle 11143s, foreign 852%)
+!! width 1 -> 2 (polite, idle 11163s, foreign 760%)
+!! width 2 -> 1 (polite, idle 11203s, foreign 854%)
+!! width 1 -> 2 (polite, idle 11223s, foreign 767%)
+!! width 2 -> 1 (polite, idle 11263s, foreign 848%)
+!! width 1 -> 2 (polite, idle 11283s, foreign 750%)
+   ipc2014-mco-t8         verdicts: contended 5, solved 1
+   ipc2014-mco-t8         banked    1   6 -> 5
+== pass 5 -- 1 board(s) outstanding
+!! width 2 -> 1 (polite, idle 11363s, foreign 814%)
+!! width 1 -> 2 (polite, idle 11383s, foreign 762%)
+!! width 2 -> 1 (polite, idle 11403s, foreign 832%)
+!! width 1 -> 2 (polite, idle 11423s, foreign 760%)
+!! width 2 -> 1 (polite, idle 11443s, foreign 832%)
+!! width 1 -> 2 (polite, idle 11463s, foreign 760%)
+!! width 2 -> 1 (polite, idle 11503s, foreign 840%)
+!! width 1 -> 2 (polite, idle 11523s, foreign 768%)
+!! width 2 -> 1 (polite, idle 11563s, foreign 837%)
+!! width 1 -> 2 (polite, idle 11583s, foreign 763%)
+   ipc2014-mco-t8         verdicts: contended 5
+   ipc2014-mco-t8         banked    0   5 -> 5   [DEGRADED -- not banked, work owed]
+!! width 2 -> 9 (polite, idle 11623s, foreign 82%)
+!! width 9 -> 8 (polite, idle 11663s, foreign 111%)
+== pass 6 -- 1 board(s) outstanding
+!! width 8 -> 3 (polite, idle 11683s, foreign 643%)
+!! width 3 -> 1 (polite, idle 11703s, foreign 884%)
+!! width 1 -> 2 (polite, idle 11723s, foreign 756%)
+!! width 2 -> 8 (polite, idle 11743s, foreign 106%)
+!! width 8 -> 2 (polite, idle 11763s, foreign 741%)
+!! width 2 -> 1 (polite, idle 11803s, foreign 838%)
+!! width 1 -> 2 (polite, idle 11823s, foreign 759%)
+!! width 2 -> 6 (polite, idle 11923s, foreign 362%)
+!! width 6 -> 2 (polite, idle 11943s, foreign 754%)
+   ipc2014-mco-t8         verdicts: contended 4, solved 1
+   ipc2014-mco-t8         banked    1   5 -> 4
+== pass 7 -- 1 board(s) outstanding
+!! width 2 -> 6 (polite, idle 11983s, foreign 302%)
+!! width 6 -> 2 (polite, idle 12003s, foreign 759%)
+!! width 2 -> 5 (polite, idle 12043s, foreign 471%)
+!! width 5 -> 2 (polite, idle 12063s, foreign 768%)
+!! width 2 -> 4 (polite, idle 12103s, foreign 563%)
+!! width 4 -> 2 (polite, idle 12123s, foreign 763%)
+!! width 2 -> 4 (polite, idle 12163s, foreign 560%)
+!! width 4 -> 2 (polite, idle 12183s, foreign 759%)
+!! width 2 -> 1 (polite, idle 12203s, foreign 802%)
+!! width 1 -> 3 (polite, idle 12223s, foreign 666%)
+   ipc2014-mco-t8         verdicts: contended 4
+   ipc2014-mco-t8         banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 3 -> 7 (polite, idle 12243s, foreign 201%)
+!! width 7 -> 8 (polite, idle 12263s, foreign 105%)
+== pass 8 -- 1 board(s) outstanding
+!! width 8 -> 1 (polite, idle 12303s, foreign 817%)
+!! width 1 -> 2 (polite, idle 12323s, foreign 753%)
+!! width 2 -> 4 (polite, idle 12343s, foreign 550%)
+!! width 4 -> 2 (polite, idle 12363s, foreign 763%)
+!! width 2 -> 3 (polite, idle 12403s, foreign 624%)
+!! width 3 -> 1 (polite, idle 12423s, foreign 823%)
+!! width 1 -> 2 (polite, idle 12443s, foreign 776%)
+!! width 2 -> 3 (polite, idle 12463s, foreign 656%)
+!! width 3 -> 2 (polite, idle 12483s, foreign 769%)
+!! width 2 -> 3 (polite, idle 12523s, foreign 670%)
+   ipc2014-mco-t8         verdicts: contended 3, solved 1
+   ipc2014-mco-t8         banked    1   4 -> 3
+   (--max-passes 8 reached; 3 still owed)
+stopped after 8 pass(es); 3 still owed -- the next run picks them up
+3 instance(s) still owed -- rows are written, nothing is lost
+=== ab31 arm B rows-ipc2014-mco-t8.txt exit 0 2026-11-29 20:49:50
+engine  ff 0.31.0 [41fdc5f16d38]
+reap    6 child(ren) recorded by an earlier run
+        16611 already gone
+        20184 already gone
+        23727 already gone
+        27331 already gone
+        30890 already gone
+        34470 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 117% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc7-mco-t2; 7 listed row(s); env AB31=1 -- 7 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, idle 12528s, foreign 111%)
+!! throttle full -> polite (Foreign(447.1))
+!! width 8 -> 5 (polite, idle 12549s, foreign 447%)
+!! width 5 -> 7 (polite, idle 12569s, foreign 286%)
+!! width 7 -> 8 (polite, idle 12589s, foreign 188%)
+!! width 8 -> 6 (polite, idle 12609s, foreign 356%)
+!! width 6 -> 7 (polite, idle 12629s, foreign 288%)
+!! width 7 -> 8 (polite, idle 12648s, foreign 189%)
+!! width 8 -> 7 (polite, idle 12668s, foreign 274%)
+!! width 7 -> 6 (polite, idle 12688s, foreign 347%)
+!! width 6 -> 7 (polite, idle 12708s, foreign 286%)
+!! width 7 -> 6 (polite, idle 12728s, foreign 302%)
+!! width 6 -> 7 (polite, idle 12749s, foreign 284%)
+!! width 7 -> 5 (polite, idle 12848s, foreign 403%)
+!! width 5 -> 7 (polite, idle 12869s, foreign 270%)
+!! width 7 -> 6 (polite, idle 12908s, foreign 346%)
+!! width 6 -> 7 (polite, idle 12928s, foreign 270%)
+   ipc7-mco-t2            verdicts: suspect 7
+   ipc7-mco-t2            banked    0   7 -> 7   [DEGRADED -- not banked, work owed]
+!! width 7 -> 9 (polite, idle 12948s, foreign 86%)
+!! width 9 -> 8 (polite, idle 12969s, foreign 108%)
+== pass 2 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, idle 13009s, foreign 288%)
+!! width 7 -> 8 (polite, idle 13049s, foreign 105%)
+!! width 8 -> 7 (polite, idle 13069s, foreign 288%)
+!! width 7 -> 5 (polite, quiet hours, idle 13149s, foreign 414%)
+!! width 5 -> 7 (polite, quiet hours, idle 13169s, foreign 299%)
+!! width 7 -> 6 (polite, quiet hours, idle 13228s, foreign 343%)
+!! width 6 -> 7 (polite, quiet hours, idle 13248s, foreign 274%)
+!! width 7 -> 6 (polite, quiet hours, idle 13388s, foreign 302%)
+!! width 6 -> 7 (polite, quiet hours, idle 13408s, foreign 279%)
+   ipc7-mco-t2            verdicts: contended 5, solved 2
+   ipc7-mco-t2            banked    2   7 -> 5
+== pass 3 -- 1 board(s) outstanding
+!! width 7 -> 6 (polite, quiet hours, idle 13449s, foreign 381%)
+!! width 6 -> 7 (polite, quiet hours, idle 13469s, foreign 260%)
+!! width 7 -> 6 (polite, quiet hours, idle 13528s, foreign 344%)
+!! width 6 -> 7 (polite, quiet hours, idle 13548s, foreign 288%)
+!! width 7 -> 6 (polite, quiet hours, idle 13708s, foreign 373%)
+   ipc7-mco-t2            verdicts: contended 5
+   ipc7-mco-t2            banked    0   5 -> 5   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, quiet hours, idle 13730s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 13768s, foreign 97%)
+== pass 4 -- 1 board(s) outstanding
+!! width 9 -> 7 (polite, quiet hours, idle 13789s, foreign 261%)
+!! width 7 -> 5 (polite, quiet hours, idle 13828s, foreign 451%)
+!! width 5 -> 7 (polite, quiet hours, idle 13848s, foreign 264%)
+!! width 7 -> 8 (polite, quiet hours, idle 13889s, foreign 121%)
+!! width 8 -> 7 (polite, quiet hours, idle 13908s, foreign 281%)
+!! width 7 -> 6 (polite, quiet hours, idle 13948s, foreign 312%)
+!! width 6 -> 7 (polite, quiet hours, idle 13969s, foreign 284%)
+   ipc7-mco-t2            verdicts: contended 4, solved 1
+   ipc7-mco-t2            banked    1   5 -> 4
+== pass 5 -- 1 board(s) outstanding
+   ipc7-mco-t2            verdicts: contended 3, solved 1
+   ipc7-mco-t2            banked    1   4 -> 3
+== pass 6 -- 1 board(s) outstanding
+!! width 7 -> 6 (polite, quiet hours, idle 14408s, foreign 304%)
+!! width 6 -> 7 (polite, quiet hours, idle 14428s, foreign 273%)
+!! width 7 -> 6 (polite, quiet hours, idle 14469s, foreign 315%)
+!! width 6 -> 7 (polite, quiet hours, idle 14488s, foreign 263%)
+   ipc7-mco-t2            verdicts: contended 3
+   ipc7-mco-t2            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, quiet hours, idle 14508s, foreign 122%)
+== pass 7 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, quiet hours, idle 14569s, foreign 230%)
+!! width 7 -> 6 (polite, quiet hours, idle 14728s, foreign 311%)
+   ipc7-mco-t2            verdicts: contended 3
+   ipc7-mco-t2            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, quiet hours, idle 14748s, foreign 110%)
+== pass 8 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, quiet hours, idle 14829s, foreign 288%)
+   ipc7-mco-t2            verdicts: contended 2, solved 1
+   ipc7-mco-t2            banked    1   3 -> 2
+   (--max-passes 8 reached; 2 still owed)
+stopped after 8 pass(es); 2 still owed -- the next run picks them up
+2 instance(s) still owed -- rows are written, nothing is lost
+=== ab31 arm B rows-ipc7-mco-t2.txt exit 0 2026-11-29 21:30:50
+engine  ff 0.31.0 [41fdc5f16d38]
+reap    5 child(ren) recorded by an earlier run
+        50870 already gone
+        54392 already gone
+        57990 already gone
+        61501 already gone
+        65011 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 100% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc7-mco-t4; 4 listed row(s); env AB31=1 -- 4 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 8 (full, quiet hours, idle 14988s, foreign 107%)
+!! throttle full -> polite (Foreign(646.0))
+!! width 8 -> 3 (polite, quiet hours, idle 15009s, foreign 646%)
+!! width 3 -> 7 (polite, quiet hours, idle 15029s, foreign 273%)
+!! width 7 -> 6 (polite, quiet hours, idle 15049s, foreign 352%)
+!! width 6 -> 5 (polite, quiet hours, idle 15069s, foreign 485%)
+!! width 5 -> 7 (polite, quiet hours, idle 15109s, foreign 295%)
+!! width 7 -> 8 (polite, quiet hours, idle 15169s, foreign 134%)
+!! width 8 -> 6 (polite, quiet hours, idle 15189s, foreign 388%)
+   ipc7-mco-t4            verdicts: suspect 4
+   ipc7-mco-t4            banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, quiet hours, idle 15229s, foreign 102%)
+== pass 2 -- 1 board(s) outstanding
+!! width 8 -> 6 (polite, quiet hours, idle 15309s, foreign 390%)
+!! width 6 -> 7 (polite, quiet hours, idle 15329s, foreign 284%)
+!! width 7 -> 5 (polite, quiet hours, idle 15349s, foreign 480%)
+!! width 5 -> 6 (polite, quiet hours, idle 15389s, foreign 393%)
+!! width 6 -> 7 (polite, quiet hours, idle 15429s, foreign 259%)
+!! width 7 -> 6 (polite, quiet hours, idle 15469s, foreign 354%)
+!! width 6 -> 7 (polite, quiet hours, idle 15509s, foreign 267%)
+   ipc7-mco-t4            verdicts: contended 2, solved 2
+   ipc7-mco-t4            banked    2   4 -> 2
+== pass 3 -- 1 board(s) outstanding
+!! width 7 -> 6 (polite, quiet hours, idle 15529s, foreign 384%)
+!! width 6 -> 7 (polite, quiet hours, idle 15549s, foreign 288%)
+!! width 7 -> 6 (polite, quiet hours, idle 15589s, foreign 389%)
+!! width 6 -> 3 (polite, quiet hours, idle 15609s, foreign 621%)
+!! width 3 -> 7 (polite, quiet hours, idle 15629s, foreign 287%)
+   ipc7-mco-t4            verdicts: contended 2
+   ipc7-mco-t4            banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, quiet hours, idle 15649s, foreign 105%)
+== pass 4 -- 1 board(s) outstanding
+!! width 8 -> 7 (polite, quiet hours, idle 15709s, foreign 292%)
+!! width 7 -> 6 (polite, quiet hours, idle 15769s, foreign 387%)
+!! width 6 -> 7 (polite, quiet hours, idle 15809s, foreign 289%)
+   ipc7-mco-t4            verdicts: solved 2
+   ipc7-mco-t4            banked    2   2 -> 0
+SWEEP COMPLETE -- 4 banked in 4 pass(es)
+=== ab31 arm B rows-ipc7-mco-t4.txt exit 0 2026-11-29 21:44:41
+engine  ff 0.31.0 [41fdc5f16d38]
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [a18591444863]
+canary  foreign load 97% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@a18591444863 baseline 0.760 s (p25 of the last 100 readings is 0.760 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 9 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc7-mco-t8; 3 listed row(s); env AB31=1 -- 3 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ab31/0.31.0-41fdc5f16d38
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+!! width - -> 9 (full, quiet hours, idle 15819s, foreign 97%)
+!! throttle full -> polite (Foreign(654.8))
+!! width 9 -> 3 (polite, quiet hours, idle 15839s, foreign 655%)
+!! width 3 -> 7 (polite, quiet hours, idle 15879s, foreign 251%)
+!! width 7 -> 2 (polite, quiet hours, idle 15899s, foreign 762%)
+!! width 2 -> 1 (polite, quiet hours, idle 15919s, foreign 857%)
+!! width 1 -> 3 (polite, quiet hours, idle 15939s, foreign 673%)
+!! width 3 -> 2 (polite, quiet hours, idle 15959s, foreign 752%)
+   ipc7-mco-t8            verdicts: suspect 3
+   ipc7-mco-t8            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 2 -> 8 (polite, quiet hours, idle 15999s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 16059s, foreign 100%)
+== pass 2 -- 1 board(s) outstanding
+!! width 9 -> 3 (polite, quiet hours, idle 16079s, foreign 658%)
+!! width 3 -> 7 (polite, quiet hours, idle 16099s, foreign 288%)
+!! width 7 -> 5 (polite, quiet hours, idle 16119s, foreign 447%)
+!! width 5 -> 2 (polite, quiet hours, idle 16139s, foreign 759%)
+!! width 2 -> 8 (polite, quiet hours, idle 16179s, foreign 192%)
+!! width 8 -> 2 (polite, quiet hours, idle 16199s, foreign 763%)
+!! width 2 -> 1 (polite, quiet hours, idle 16219s, foreign 880%)
+   ipc7-mco-t8            verdicts: contended 2, solved 1
+   ipc7-mco-t8            banked    1   3 -> 2
+== pass 3 -- 1 board(s) outstanding
+!! width 1 -> 6 (polite, quiet hours, idle 16239s, foreign 373%)
+!! width 6 -> 2 (polite, quiet hours, idle 16259s, foreign 788%)
+!! width 2 -> 8 (polite, quiet hours, idle 16299s, foreign 166%)
+!! width 8 -> 2 (polite, quiet hours, idle 16319s, foreign 753%)
+   ipc7-mco-t8            verdicts: contended 2
+   ipc7-mco-t8            banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 2 -> 8 (polite, quiet hours, idle 16359s, foreign 105%)
+== pass 4 -- 1 board(s) outstanding
+!! width 8 -> 2 (polite, quiet hours, idle 16439s, foreign 761%)
+!! width 2 -> 9 (polite, quiet hours, idle 16479s, foreign 72%)
+!! width 9 -> 2 (polite, quiet hours, idle 16499s, foreign 756%)
+!! width 2 -> 1 (polite, quiet hours, idle 16519s, foreign 875%)
+   ipc7-mco-t8            verdicts: contended 1, solved 1
+   ipc7-mco-t8            banked    1   2 -> 1
+== pass 5 -- 1 board(s) outstanding
+!! width 1 -> 2 (polite, quiet hours, idle 16559s, foreign 771%)
+   ipc7-mco-t8            verdicts: contended 1
+   ipc7-mco-t8            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 2 -> 8 (polite, quiet hours, idle 16619s, foreign 108%)
+== pass 6 -- 1 board(s) outstanding
+!! width 8 -> 2 (polite, quiet hours, idle 16679s, foreign 745%)
+!! width 2 -> 4 (polite, quiet hours, idle 16719s, foreign 588%)
+   ipc7-mco-t8            verdicts: solved 1
+   ipc7-mco-t8            banked    1   1 -> 0
+SWEEP COMPLETE -- 3 banked in 6 pass(es)
+=== ab31 arm B rows-ipc7-mco-t8.txt exit 0 2026-11-29 21:59:43
+=== AB31 COMPLETE 2026-11-29 21:59:43

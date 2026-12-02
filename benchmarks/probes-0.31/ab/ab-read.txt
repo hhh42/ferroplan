@@ -1,0 +1,12 @@
+0.31 cut A/B -- does the complement fix (4d09ee4) cost speed?  Read 2026-12-01.
+A = engine 41, ff 0.31.0 [8183a22652d7]  pre-fix, rebuilt from 793c2cf
+B = engine 40, ff 0.31.0 [41fdc5f16d38]  fixed (the published engine)
+Rows: the 59 cells the fix lost in the 9df8-vs-41fd compare + 60 controls;
+subset sweeps (--env AB31=1 --name ab31 --max-passes 8), arms back to back.
+135 banked pairs.
+Speed: B/A wall ratio on 100 both-solved pairs (> 0.5 s): median 1.004, IQR 0.996-1.124.
+Solves: A 111, B 105 (A-only 8, B-only 2); all splits but one within ~8 s of the 60 s
+wall (B's misses are "rho" verdicts); the clearer one ipc2023-numeric-opt 3143
+(A 34.9 s, B miss at 58 s). All 276 timings dirty (box loaded).
+Read: the fix costs ~nothing; the sweeps' 1.15x median gap is box drift
+(frozen canary 0.505 s through 11-24, 0.55-0.76 s on a 0.25 s ladder after).

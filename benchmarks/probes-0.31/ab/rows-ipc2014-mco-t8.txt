@@ -1,0 +1,8 @@
+openstacks-sequential-multi-core/11   # ipc2014-mco-t8
+openstacks-sequential-multi-core/12   # ipc2014-mco-t8
+openstacks-sequential-multi-core/13   # ipc2014-mco-t8
+openstacks-sequential-multi-core/14   # ipc2014-mco-t8
+parking-sequential-multi-core/6   # ipc2014-mco-t8
+parking-sequential-multi-core/8   # ipc2014-mco-t8
+parking-sequential-multi-core/13   # ipc2014-mco-t8
+parking-sequential-multi-core/19   # ipc2014-mco-t8
