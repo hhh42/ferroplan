@@ -87,8 +87,8 @@ dead** (the instrument's own number).
    fixed engine. No row delta claimed (banked +130 [+98, +163], first
    +17 [−25, +59], equal-N −30): the box slowed between the cut's two
    sweeps. The crates.io token dates from 2026-09-29: it is renewed
-   before 0.32's cut. `publish.sh` does not build the maturin wheel the
-   pre-flight lists — add it there (owed, small).
+   before 0.32's cut. `publish.sh` now builds the maturin wheel the
+   pre-flight lists (0.31.0's was built by hand after the publish).
 0.2 **A sweep that survives the box** (deploy). **Built 2026-11-14, while
    the sweep ran (no cargo: a shell wrapper and a plist).** Corrected on
    reading the tree: the supervisor is not new work — 0.28 shipped
@@ -127,12 +127,26 @@ dead** (the instrument's own number).
    `repo.rs` `Engine::probe`). One scheme for both; the 519 rows copied
    by hand on 11-08 migrated, not re-copied. Fixture: pin a binary that
    has history, the gate adopts its line on the first calibration.
+   **DONE 2026-12-02.** Everything but the pin already used the raw
+   blake3 (`Engine::short_hash`: engine rows, the unpinned label); the
+   pin now does too (`sweep::pin_hash`; fixture
+   `the_canary_pin_and_the_engine_row_share_one_hash`). The box's
+   database migrated in place (backup `crucible.db.bak-20261202-prehash`):
+   the 519 hand-copied duplicates under the content-hash label deleted,
+   the 2,117 readings taken under the pin relabelled — 2,636 rows under
+   `…@49280cb92c9e`.
 0.4 **The calibration gate under standing load.** The first calibration
    refuses foreign load ≥ 25 % and the operator's Docker stack alone
    runs 30–56 %: the gate never opened on its own in 11.5 h. Either a
    declared standing-load floor (the canary's line is learned *with* the
    named offender, and the rows say so) or the pin from 0.3 making the
    first wait unnecessary. Decide on the receipt, not here.
+   **DONE 2026-12-02: the declared floor.** `[referee]
+   standing_load_pcpu` (`monitor::calibration_gate_at`; the line is never
+   below the 25 % clean line; fixture
+   `a_declared_standing_load_opens_the_gate_beside_it`). This box
+   declares 60. The pin alone does not make the first wait unnecessary
+   after 0.7(b), which starts a new canary history.
 0.5 **A night-sized read.** The matrix (936 cells, one night per rung)
    judges a rung; nothing that size judges a *non-rung* change — a
    grounder, a heuristic build, a polish split. Extend
@@ -156,6 +170,47 @@ dead** (the instrument's own number).
    that grain first; a receipt, then a fix or a named external cause.
    (c) A sweep told nothing about passes stopped "after 1 pass(es)" once
    (12-01 13:26) — read why.
+   **ALL THREE READ AND FIXED 2026-12-02.**
+   (a) `say!` exits 74 when stdout refuses a line (receipt: a headless
+   sweep into a closed pipe exits 74); a heartbeat thread writes
+   `~/.crucible/db/heartbeat` (`<epoch> <pid> <set>`) every 30 s and
+   exits the same way when stdout, the working directory or the repo is
+   gone for three beats (`out::ground_fault`); the agent's watchdog kills
+   a sweep whose heartbeat goes stale for 10 min (receipt: a fake hung
+   sweep killed, agent exit 137). The heartbeat is also Phase 0.2's
+   "what the next session reads instead of a pid".
+   (b) **The 0.25 s is the supervisor's own tick.** `exec::run` looked
+   for the child's exit once per 250 ms `TICK`, so every wall the
+   crucible measured was rounded UP to the next tick. The pinned
+   canary's solo readings on file: 0.51–0.52 s 456, 0.76–0.78 s 1,096,
+   1.01–1.02 s 61, 1.27 s 33, 1.52 s 22 — nothing between. Run directly
+   with the harness's `--threads 1`, the same binary on the same instance
+   takes 0.27–0.42 s (median 0.30 of 15, 2026-12-02). A reading of 0.51
+   therefore covers any true time from 0.26 to 0.50 s and 0.76 any from
+   0.51 to 0.75: the step on 11-25 (0.505 → 0.76 s, 1.5× against a 1.15×
+   line, rows refused and re-run, the re-sweep 13 % clean) is a drift
+   across a tick edge whose real size the canary could not see — anything
+   from 2 % to 2×. **The canary's resolution was half its own reading.**
+   This also re-reads 0.27's "five 0.52 s readings against the box's
+   ordinary 0.77 s". Fixed: a
+   `wait4(WNOHANG)` every 2 ms inside the tick (fixture
+   `the_wall_is_not_rounded_up_to_the_tick`: a 0.3 s child reads 300–420
+   ms). The canary label gains `+r2`, so tick-rounded history is never
+   mixed with fine readings; the first sweep calibrates afresh (0.4's
+   floor is what lets it). Owed a read, not blocking: whether 0.31's
+   "no delta claimable" survives — the rows are banked and the claim
+   stays as published, but the *size* of the slowdown recorded as its
+   reason is unknown; `night32`'s first read on the fixed instrument is
+   where to look.
+   (c) "stopped" is the interrupt path: the sweep was sent SIGTERM (three
+   times on 12-01, sender not identified; the USB volume also dropped
+   17:23–18:50 that day). It keeps its rows and exits 0, which under the
+   agent's protocol means "do not restart". The agent now restarts a
+   sweep that exits 0 with rows owed unless launchd asked for the stop or
+   `agent.off` is set (receipt: owed → exit 75, complete → exit 0).
+   Also found here: rustc 1.100 moved test binaries
+   (`build/<pkg>/<hash>/out/`), and four crucible tests that located
+   `fakeff` two directories up failed; they search upward now.
 0.6 **The grounder honours the wall** (engine; the defect, not the lane).
    **Landed in 0.31.0** (4d09ee4: the walled survivor sort, the splice
    skipped on a trip, the monitor block's DNF under the wall; folding 5

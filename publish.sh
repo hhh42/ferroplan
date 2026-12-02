@@ -157,6 +157,16 @@ if [[ "${RUN_HEAVY:-0}" == 1 ]]; then
 else
   cargo test -p ferroplan -p ferroplan-cli -p ferroplan-mcp --no-fail-fast
 fi
+# The Python wheel (RELEASING.md: part of the pre-flight since 0.14; 0.31.0's
+# publish ran without it and it was built by hand after). Built, not uploaded.
+if command -v maturin >/dev/null 2>&1; then
+  maturin build --release -m crates/ferroplan-py/Cargo.toml
+elif command -v uvx >/dev/null 2>&1; then
+  uvx maturin build --release -m crates/ferroplan-py/Cargo.toml
+else
+  echo "!! no maturin (pip install maturin, or install uv): the wheel build is part of the pre-flight." >&2
+  exit 1
+fi
 # ferroplan-sat has no unpublished path deps of its own, so it packages AND
 # dry-run-publishes cleanly standalone — a real check. ferroplan CANNOT: both
 # `cargo package` and `cargo publish --dry-run` resolve deps against the

@@ -1991,6 +1991,12 @@ pub(crate) fn canary_factor(secs: f64, solo: f64, window: &[f64], n: usize, pct:
 /// solo baseline uses over its recent readings (`Reader::canary_baseline`).
 pub(crate) const WIDTH_LINE_PCT: f64 = 0.25;
 
+/// The hash a pinned canary binary is labelled by: the raw blake3's first
+/// twelve hex digits, exactly `Engine::short_hash` of the same file.
+pub(crate) fn pin_hash(bytes: &[u8]) -> String {
+    blake3::hash(bytes).to_hex().chars().take(12).collect()
+}
+
 impl Canary {
     /// `None` when the configured instance is not on disk: a sweep on a box
     /// without the corpus variant runs without a clock, and says so.
@@ -2005,12 +2011,17 @@ impl Canary {
         r: &crate::config::Referee,
     ) -> Option<Canary> {
         // THE PIN (0.31 Phase 0.2): a fixed binary keeps the box's line across
-        // engines -- the label carries ITS content hash, so a replaced pin
-        // re-baselines and nothing else does.
+        // engines -- the label carries ITS hash, so a replaced pin
+        // re-baselines and nothing else does. ONE SCHEME (0.32 Phase 0.3):
+        // the same raw blake3 an engine row and an unpinned label carry
+        // (`Engine::short_hash`), so a binary that already ran the canary as
+        // the engine finds that history the moment it is pinned. 0.31 keyed
+        // the pin by the Mach-O content hash and a pin never found its own
+        // rows (cut31 sat 11.5 h at the calibration gate).
         let (program, hash) = match r.canary_engine.as_deref() {
             Some(p) if p.is_file() => match std::fs::read(p) {
                 Ok(bytes) => {
-                    let h: String = crate::repo::content_hash(&bytes).chars().take(12).collect();
+                    let h = pin_hash(&bytes);
                     crate::say!("canary  pinned to {} [{h}]", p.display());
                     (p.to_path_buf(), h)
                 }
@@ -2070,7 +2081,11 @@ impl Canary {
             baseline_n: r.canary_baseline_n.max(1),
             interval: Duration::from_secs(r.canary_interval_secs.max(60)),
             max_factor: r.canary_max_factor,
-            label: format!("{}/{}@{hash}", r.canary_variant, r.canary_instance),
+            // `+r2`: the reading's resolution is part of what a baseline
+            // means. Through 0.31 a child's exit was noticed on a 250 ms
+            // tick, so this ~0.3 s canary read 0.51 / 0.76 / 1.01 and any drift
+            // across a tick edge read as 1.5x (0.32 Phase 0.7); those rows keep the bare label and are never mixed in.
+            label: format!("{}/{}@{hash}+r2", r.canary_variant, r.canary_instance),
             at_width: Default::default(),
         })
     }
@@ -2555,6 +2570,14 @@ pub fn run_engine(
 ) -> anyhow::Result<()> {
     let tui = !o.headless && !o.dry_run && std::io::IsTerminal::is_terminal(&std::io::stdout());
     let shared = Shared::new();
+    if !o.dry_run && !o.no_db {
+        crate::out::spawn_heartbeat(
+            cfg.db.dir.join("heartbeat"),
+            repo.to_path_buf(),
+            o.set.to_string(),
+            Duration::from_secs(30),
+        );
+    }
     if !tui {
         return sweep_body(repo, cfg, o, manifest, engine, stage, shared, None);
     }
@@ -2674,7 +2697,11 @@ fn sweep_body(
                 // clean readings on file). Only a first calibration waits.
                 let foreign = loop {
                     let s = sample_box(&plat);
-                    match monitor::calibration_gate(&s) {
+                    let line = cfg
+                        .referee
+                        .standing_load_pcpu
+                        .unwrap_or(crucible_core::monitor::SAMPLE_CLEAN_PCPU);
+                    match monitor::calibration_gate_at(&s, line) {
                         monitor::CalibrationGate::Take => break Some(s.competitors_total),
                         monitor::CalibrationGate::Wait { foreign_pcpu, .. } if prior.is_some() => {
                             crate::say!(

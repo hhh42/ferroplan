@@ -117,10 +117,39 @@ child=$!
 echo "$child" > "$REPO/benchmarks/$SET-sweep.pid"
 # launchd stops a job by SIGTERM to this shell; hand it to the sweep, which
 # cancels its planner and keeps every banked row.
-trap 'kill -TERM "$child" 2>/dev/null' TERM INT
+# The watchdog (0.32 Phase 0.7). The sweep beats every 30 s into
+# $STATE/db/heartbeat and exits by itself when its log or its volume is
+# gone; this is for the sweep that can do neither. cut31's pid 46667 was a
+# live process banking nothing for 22 h after the volume dropped under it.
+# A heartbeat this run has written and then let go stale is a hung sweep:
+# kill it (and its planner) and let launchd start the next. A crucible too
+# old to beat never writes one and is left alone; a sweep paused for the
+# operator keeps beating.
+HEARTBEAT="$STATE/db/heartbeat"
+WATCHDOG_SECS="${WATCHDOG_SECS:-600}"
+WATCHDOG_TICK="${WATCHDOG_TICK:-60}"
+(
+    while kill -0 "$child" 2>/dev/null; do
+        sleep "$WATCHDOG_TICK"
+        [ -e "$HEARTBEAT" ] || continue
+        beat=$(stat -f %m "$HEARTBEAT")
+        [ "$beat" -ge "$start" ] || continue
+        age=$(( $(date +%s) - beat ))
+        if [ "$age" -ge "$WATCHDOG_SECS" ]; then
+            say "sweep pid $child: no heartbeat for ${age}s -- killing it"
+            pkill -KILL -P "$child" 2>/dev/null
+            kill -KILL "$child" 2>/dev/null
+            break
+        fi
+    done
+) &
+watchdog=$!
+stopping=0
+trap 'stopping=1; kill -TERM "$child" 2>/dev/null' TERM INT
 wait "$child"; rc=$?
 # `wait` returns early when the trap fires; collect the real status.
 while kill -0 "$child" 2>/dev/null; do wait "$child"; rc=$?; done
+kill "$watchdog" 2>/dev/null
 ran=$(( $(date +%s) - start ))
 
 if [ "$rc" -ne 0 ] && [ "$ran" -lt "$FAST_SECS" ]; then
@@ -129,4 +158,14 @@ else
     rm -f "$FAILS"
 fi
 say "sweep on $SET exited $rc after ${ran}s: $(tail -1 "$SWEEP_LOG" 2>/dev/null)"
+# A sweep that was stopped keeps its rows and exits 0 -- which tells launchd
+# "nothing to do". True when launchd asked (the trap above); not when the
+# sweep alone was signalled and rows are still owed (three times on
+# 2026-12-01, sender unknown: each restart then waited on something else).
+# Owed rows and nobody asked: come back.
+if [ "$rc" -eq 0 ] && [ "$stopping" -eq 0 ] && [ ! -e "$STATE/agent.off" ] \
+    && ! tail -1 "$SWEEP_LOG" 2>/dev/null | grep -q '^SWEEP COMPLETE'; then
+    say "$SET stopped with rows owed and nobody asked -- restarting"
+    exit 75
+fi
 exit "$rc"

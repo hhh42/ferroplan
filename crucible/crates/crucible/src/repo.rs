@@ -343,6 +343,26 @@ mod tests {
         assert_eq!(content_hash(&elf), blake3::hash(&elf).to_hex().to_string());
     }
 
+    /// 0.32 Phase 0.3: a pinned canary is labelled by the SAME hash an
+    /// engine row carries -- on a Mach-O, where the content hash differs
+    /// from the raw one, the pin follows the raw one, so the history the
+    /// binary wrote as an engine is the history its pin reads.
+    #[test]
+    fn the_canary_pin_and_the_engine_row_share_one_hash() {
+        let mut b = vec![0u8; 32];
+        b[0..4].copy_from_slice(&0xfeed_facfu32.to_le_bytes());
+        b[16..20].copy_from_slice(&1u32.to_le_bytes());
+        b.extend_from_slice(&0x1bu32.to_le_bytes());
+        b.extend_from_slice(&24u32.to_le_bytes());
+        b.extend_from_slice(&[9u8; 16]);
+        let mut e = engine("ff 0.32.0", &[]);
+        e.blake3 = blake3::hash(&b).to_hex().to_string();
+        e.content = content_hash(&b);
+        let pin = crate::sweep::pin_hash(&b);
+        assert_eq!(pin, e.short_hash());
+        assert_ne!(pin, e.content.chars().take(12).collect::<String>());
+    }
+
     /// The gate every sweep driver opens with.
     #[test]
     fn the_version_gate_is_a_substring_test() {

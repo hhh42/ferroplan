@@ -138,10 +138,14 @@ fn make_repo(dir: &Path, tag: &str) -> PathBuf {
     );
     let bin = wt.join("target/release/ff");
     std::fs::create_dir_all(bin.parent().unwrap()).unwrap();
-    let mut src = std::env::current_exe().unwrap();
-    src.pop();
-    src.pop();
-    src.push("fakeff");
+    // Beside the profile dir, wherever cargo put this test binary under it
+    // (`deps/` through 1.99; `build/<pkg>/<hash>/out/` from 1.100).
+    let exe = std::env::current_exe().unwrap();
+    let src = exe
+        .ancestors()
+        .map(|d| d.join("fakeff"))
+        .find(|p| p.is_file())
+        .unwrap_or_else(|| panic!("no fakeff above {}", exe.display()));
     std::fs::copy(&src, &bin).unwrap_or_else(|e| panic!("{}: {e}", src.display()));
     // The candidate slot stays EMPTY: a backfill must never touch it.
     wt

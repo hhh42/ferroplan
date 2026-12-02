@@ -482,3 +482,30 @@ fn signal_body() {
     }
     panic!("the signal never set the flag");
 }
+
+/// 0.32 Phase 0.7: the wall is the child's, not the supervisor's tick. A
+/// child that lives ~0.3 s reads within a few tens of ms of that, not
+/// rounded up to 0.5 s (through 0.31 every wall was a multiple of 250 ms and
+/// the 0.5 s canary read 0.51 / 0.76 / 1.01).
+#[test]
+fn the_wall_is_not_rounded_up_to_the_tick() {
+    let plat = platform::host();
+    let (_tx, rx) = mpsc::channel::<Ctl>();
+    let args: Vec<String> = vec!["0.3".into()];
+    let out = exec::run(
+        &RunRequest {
+            program: std::path::Path::new("/bin/sleep"),
+            args: &args,
+            envs: &[],
+            timeout: Duration::from_secs(10),
+            mem_cap: MemCap::Off,
+            on_spawn: None,
+        },
+        &plat,
+        &rx,
+    )
+    .unwrap();
+    assert_eq!(out.exit_code, Some(0));
+    let ms = out.wall.as_millis();
+    assert!((300..420).contains(&ms), "wall {ms} ms for a 0.3 s child");
+}

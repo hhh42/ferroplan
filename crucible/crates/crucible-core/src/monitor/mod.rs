@@ -5,5 +5,7 @@ pub mod sample;
 pub mod throttle;
 
 pub use games::{GameRules, Proc};
-pub use sample::{calibration_gate, CalibrationGate, Sample, SAMPLE_CLEAN_PCPU};
+pub use sample::{
+    calibration_gate, calibration_gate_at, CalibrationGate, Sample, SAMPLE_CLEAN_PCPU,
+};
 pub use throttle::{Config, GameState, Level, Reason, Throttle, Transition};

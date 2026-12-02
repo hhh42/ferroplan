@@ -72,10 +72,14 @@ const PROMOTED_A: &str = concat!(
 fn fakeff() -> PathBuf {
     // fakeff is a bin of crucible-core, so CARGO_BIN_EXE_ is not defined for
     // this crate's tests; it sits beside this test binary either way.
-    let mut src = std::env::current_exe().unwrap();
-    src.pop();
-    src.pop();
-    src.push("fakeff");
+    // Beside the profile dir, wherever cargo put this test binary under it
+    // (`deps/` through 1.99; `build/<pkg>/<hash>/out/` from 1.100).
+    let exe = std::env::current_exe().unwrap();
+    let src = exe
+        .ancestors()
+        .map(|d| d.join("fakeff"))
+        .find(|p| p.is_file())
+        .unwrap_or_else(|| panic!("no fakeff above {}", exe.display()));
     src
 }
 

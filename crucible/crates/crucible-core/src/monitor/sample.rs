@@ -87,7 +87,18 @@ pub enum CalibrationGate {
 /// calibration is refused exactly when a row beside the same load would be
 /// dirty.
 pub fn calibration_gate(s: &Sample) -> CalibrationGate {
-    if s.is_clean() {
+    calibration_gate_at(s, SAMPLE_CLEAN_PCPU)
+}
+
+/// The gate under a DECLARED standing load (0.32 Phase 0.4). cut31's first
+/// calibration sat 11.5 h at the 25 % line beside the operator's Docker
+/// stack, which alone runs 30-56 % and is never stopped: the box has no
+/// quieter state to wait for. An operator who names that floor
+/// (`[referee] standing_load_pcpu`) gets a baseline learned beside it --
+/// every reading is stamped with the foreign load it was taken under, so
+/// the rows say so. The line is never below the sample's own clean line.
+pub fn calibration_gate_at(s: &Sample, line_pcpu: f64) -> CalibrationGate {
+    if s.competitors_total < line_pcpu.max(SAMPLE_CLEAN_PCPU) {
         CalibrationGate::Take
     } else {
         CalibrationGate::Wait {
@@ -246,6 +257,33 @@ mod tests {
         };
         assert!(matches!(
             calibration_gate(&at_the_line),
+            CalibrationGate::Wait { .. }
+        ));
+    }
+
+    /// 0.32 Phase 0.4: a declared standing load moves the line up, never
+    /// down, and load past the declared floor still waits.
+    #[test]
+    fn a_declared_standing_load_opens_the_gate_beside_it() {
+        let docker = Sample {
+            competitors_total: 41.0,
+            ..Default::default()
+        };
+        assert!(matches!(
+            calibration_gate(&docker),
+            CalibrationGate::Wait { .. }
+        ));
+        assert_eq!(calibration_gate_at(&docker, 60.0), CalibrationGate::Take);
+        assert!(matches!(
+            calibration_gate_at(&docker, 5.0),
+            CalibrationGate::Wait { .. }
+        ));
+        let game = Sample {
+            competitors_total: 180.0,
+            ..Default::default()
+        };
+        assert!(matches!(
+            calibration_gate_at(&game, 60.0),
             CalibrationGate::Wait { .. }
         ));
     }

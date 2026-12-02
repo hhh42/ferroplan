@@ -180,11 +180,17 @@ pub struct Referee {
     /// canary is the swept engine and its history is keyed by that engine's
     /// hash -- so every engine re-learns the box's per-width line and a
     /// window never reaches its five readings per width. Pinned, the label
-    /// carries the pinned binary's content hash instead and the line
+    /// carries the pinned binary's hash (the raw blake3 an engine row
+    /// carries, so its history as an engine is found) instead and the line
     /// carries across engines; the banked predecessor's `ff` is the
     /// natural pin. A pinned path that is missing falls back to the engine,
     /// saying so.
     pub canary_engine: Option<std::path::PathBuf>,
+    /// The box's DECLARED standing foreign load, in summed %CPU (0.32 Phase
+    /// 0.4): a first calibration is taken below this line instead of the
+    /// 25 % clean line. For a box that is never quieter (a container stack
+    /// the operator does not stop). Unset, the clean line stands.
+    pub standing_load_pcpu: Option<f64>,
     /// A SOLVE that spent this fraction of its budget or more -- or came back
     /// without its price -- is judged by the same box signals a timeout is
     /// (demoted, canary, swap, clock jump) instead of banking on sight (0.29
@@ -210,6 +216,7 @@ impl Default for Referee {
             canary_baseline_n: 5,
             canary_max_factor: 1.15,
             canary_engine: None,
+            standing_load_pcpu: None,
             solved_wall_frac: 0.5,
             admit_below_full: true,
         }

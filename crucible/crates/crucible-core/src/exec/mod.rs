@@ -83,6 +83,16 @@ use std::time::{Duration, Instant};
 /// How often the supervisor wakes to check budgets and control messages.
 const TICK: Duration = Duration::from_millis(250);
 
+/// How often, inside a tick, the supervisor looks for the child's exit
+/// (0.32 Phase 0.7). Through 0.31 the exit was noticed only on the tick, so
+/// every `wall` was rounded UP to the next 250 ms: nothing on a 60 s row,
+/// and the whole signal on the ~0.3 s canary -- its readings sat on 0.51 /
+/// 0.76 / 1.01 s, and when the box drifted across a tick edge on
+/// 2026-11-25 (by 2 % or by 2x: it could not tell) the canary read 1.5x, the cut31 re-sweep ran 13 %
+/// clean and the cycle lost its row claim to it. A `wait4(WNOHANG)` every
+/// 2 ms is nothing beside a planner.
+const REAP_POLL: Duration = Duration::from_millis(2);
+
 /// A monotonic gap this much larger than a tick means the machine slept.
 /// Nothing else pauses a running supervisor for whole seconds.
 const SLEEP_GAP: Duration = Duration::from_secs(5);
@@ -293,7 +303,20 @@ pub fn run<P: Platform>(
             break r;
         }
 
-        std::thread::sleep(TICK);
+        // Sleep the tick out in slices, leaving the moment the child does.
+        let tick_end = Instant::now() + TICK;
+        let mut gone = None;
+        while gone.is_none() {
+            let left = tick_end.saturating_duration_since(Instant::now());
+            if left.is_zero() {
+                break;
+            }
+            std::thread::sleep(left.min(REAP_POLL));
+            gone = reap(pid)?;
+        }
+        if let Some(r) = gone {
+            break r;
+        }
         let tick_now = Instant::now();
 
         // A monotonic gap far larger than the tick means the machine slept.
