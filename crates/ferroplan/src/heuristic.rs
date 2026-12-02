@@ -217,8 +217,8 @@ impl Scratch {
     }
 
     fn reset(&mut self, task: &PackedTask, bits: &[u64], fv: &[f64], timed: bool) {
-        for f in 0..task.n_facts {
-            self.reached[f] = bitset::test(bits, f);
+        for (f, r) in self.reached[..task.n_facts].iter_mut().enumerate() {
+            *r = bitset::test(bits, f);
         }
         self.fact_layer.iter_mut().enumerate().for_each(|(f, l)| {
             *l = if self.reached[f] { 0 } else { INF };

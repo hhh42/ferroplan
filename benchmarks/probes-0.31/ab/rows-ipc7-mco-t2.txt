@@ -1,0 +1,7 @@
+elevator-sequential-multi-core/18   # ipc7-mco-t2
+elevator-sequential-multi-core/20   # ipc7-mco-t2
+floor-tile-sequential-multi-core/11   # ipc7-mco-t2
+openstacks-sequential-multi-core/19   # ipc7-mco-t2
+sokoban-sequential-multi-core/17   # ipc7-mco-t2
+transport-sequential-multi-core/6   # ipc7-mco-t2
+transport-sequential-multi-core/15   # ipc7-mco-t2

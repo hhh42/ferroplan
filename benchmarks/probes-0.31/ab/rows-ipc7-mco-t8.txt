@@ -1,0 +1,3 @@
+floor-tile-sequential-multi-core/11   # ipc7-mco-t8
+openstacks-sequential-multi-core/19   # ipc7-mco-t8
+openstacks-sequential-multi-core/20   # ipc7-mco-t8

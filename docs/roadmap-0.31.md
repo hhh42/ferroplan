@@ -1023,3 +1023,51 @@ rebuild. Nothing is published until `main` has it and the pre-flight —
 with the token's age on the checklist (the crates.io token dates from
 2026-09-29, ~90-day limit, so it expires around 2026-12-28 and a cut
 after that needs a new one first) — is green.
+
+## THE CUT — read 2026-12-02 (`probes-0.31/cut31/compare.txt`)
+
+`cut31` was swept twice. The first sweep, on `ff 0.31.0 [9df84587d93c]`
+(2026-11-07 → 11-16, three reboots, 73-row re-check), read first-attempt
+**+198 [+159, +238]** with every estimator agreeing — and banked two rows
+VAL rejects: tidybot 12 on ipc7-mco t4 / t8, a 58-step plan walking
+through `p ∧ ¬p` after an action that adds and deletes `p` (the
+negative-precondition compile mirrored Metric-FF). Fixed before the cut
+(4d09ee4) with the grounder's wall and the compare estimators' VAL check;
+the pre-fix read is kept (`compare-9df8-prefix.txt`, stage
+`benchmarks/air31-9df8/`).
+
+The full re-sweep on the fixed engine `ff 0.31.0 [41fdc5f16d38]`
+(2026-11-16 → 11-29; one reboot, one run hung ~22 h on revoked log fds,
+`hang-46667.txt`) banked 8,436 of 8,444; `recheck31.py --engine
+41fdc5f16d38 --reopen` re-opened 114 rows (107 cells 0.30.0 solved, 6
+slow-box, 1 unpriced), with the 8 owed 122, all banked by 2026-12-01
+22:17.
+
+Against the banked 0.30.0 `b02061eded16`:
+
+| estimator | 0.30.0 | 0.31.0 | B - A | 95 % CI |
+|---|---:|---:|---:|---|
+| first | 5,404 | 5,421 | +17 | [−25, +59] |
+| equal-N | 5,505 | 5,475 | −30 | [−74, +15] |
+| per-run | 5,473.1 | 5,535.7 | +62.5 | [+27, +96] |
+| clean-only | 196.3 | 240.7 | +44.3 | [+27, +62] |
+| any | 5,569 | 5,700 | +131 | [+99, +164] |
+| banked | 5,568 | 5,698 | +130 | [+98, +163] |
+
+The estimators disagree in sign; **no delta is claimed**. Pre-fix against
+fixed read banked −38 [−56, −21] and first −179 (`compare-9df8-vs-41fd.txt`),
+with a 1.15× median wall gap on 3,851 both-solved pairs. The back-to-back
+A/B (`probes-0.31/ab/ab-read.txt`) prices the fix at a median ratio of
+1.004 — nothing. The gap is the box: the frozen canary's daily minimum
+was 0.505 s every day 11-04 → 11-24 and 0.55–0.76 s after, on a 0.25 s
+ladder; the re-sweep ran 13 % clean against 0.30.0's 24 %. The cycle's
+honest sentence: the portfolio and BFWS rungs move the boards +130, the
+instrument cannot separate that from the box this time, and a correctness
+defect was caught and fixed by the cut.
+
+Cells both banked: **210 gained, 80 lost after the re-check** (94 before),
+named in `lost-final.rows`. Proofs 685 against 694 (seq-opt 2008-11 −5,
+2018 −2, 2026 numeric-opt −1, 2023 numeric-opt −1). Points on the cut's
+boards: simple 95.8, qualitative 62.8, complex 58.9 (SGPlan5 114.7 / 91.8 /
+100.3). Promoted by `promote-air31.sh` (crucible `standings --check`
+parity), snapshot 0.31.0 measured 2026-12-01.

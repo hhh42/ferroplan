@@ -1,0 +1,156 @@
+A  ff 0.30.0 [b02061eded16]
+B  ff 0.31.0 [41fdc5f16d38]
+
+board                     A solved  A owed  B solved  B owed    B - A
+ipc5-time                      126       0       128       0       +2
+ipc5-metric-time               119       0       119       1       --
+ipc5-constraints                28       0        28       0       +0
+ipc2026-opt                     23       0        22       0       -1
+ipc67-netben                   270       0       270       0       +0
+ipc5-prop                      386       0       403       0      +17
+ipc2023-agile                   52       0        47       0       -5
+ipc2014-tempo                  124       0       128       0       +4
+ipc2018-sat                     98       0       111       0      +13
+ipc2014-sat                    180       0       191       0      +11
+ipc2014-agile                  175       0       188       0      +13
+ipc2014-opt                     82       0        82       0       +0
+ipc2026-numeric                234       0       236       0       +2
+ipc2023-numeric                287       0       290       0       +3
+ipc-opt-2008-11                297       0       292       0       -5
+ipc67-temporal                 511       0       512       0       +1
+ipc67-results                  543       0       548       0       +5
+ipc7-mco-t2                    249       0       247       0       -2
+ipc7-mco-t4                    253       0       261       0       +8
+ipc7-mco-t8                    257       0       263       0       +6
+ipc2014-mco-t4                 185       0       204       3       --
+ipc2023-agile-300s              67       0        63       0       -4
+ipc5-simple-pref               130       0       130       0       +0
+ipc5-qual-pref                 100       0       100       0       +0
+ipc2023-sat                     52       0        48       0       -4
+ipc2023-opt                     33       0        33       0       +0
+ipc2018-opt                     94       0        91       0       -3
+ipc2023-numeric-opt             83       0        82       0       -1
+ipc2026-opt-full                82       0        82       0       +0
+ipc2014-mco-t2                 183       0       190       2       --
+ipc2014-mco-t8                 186       0       200       2       --
+ipc5-complex-pref               79       0        95       0      +16
+
+net +76 over the 28 board(s) where NEITHER side owes a row
+(4 board(s) shown as `--`: one side still owes rows, and an owed row is one that could still change its board's number)
+
+8444 cells measured by BOTH engines, every attempt counted
+  A: 9950 runs, mean N=1.18, max N=10, 24% clean
+  B: 11108 runs, mean N=1.32, max N=19, 14% clean
+
+  what triggers a re-run (a re-run is fired by FAILURE, so extra attempts can only add solves):
+  engine  attempt 1 SOLVED              attempt 1 FAILED              rescued
+  A       5404 cells                    3040 cells, re-run 22.5%      165
+  B       5421 cells                    3023 cells, re-run 24.3%      267
+  decomposition of `any`: first-attempt +17  +  rescues +102  =  +119
+
+  estimator           A        B    B - A    95% CI (cell bootstrap)
+  banked         5568.0   5684.0   +116.0    [+82, +150]
+  any            5569.0   5688.0   +119.0    [+86, +153]
+  first          5404.0   5421.0    +17.0    [-25, +59]
+  equal-N        5498.0   5474.0    -24.0    [-68, +20]
+  per-run        5473.1   5532.7    +59.5    [+25, +93]
+  clean-only      196.3    240.0    +43.7    [+26, +62]
+
+  THE ESTIMATORS DISAGREE IN SIGN: the instrument's variance exceeds the effect; no delta is claimed
+
+cells BOTH engines banked: 210 gained by B, 94 lost by B
+  lost    ipc5-metric-time       rovers-metric-time/26
+  lost    ipc2026-opt            sailing-wind-opt-numeric-2026/10
+  lost    ipc5-prop              openstacks-propositional-strips/28
+  lost    ipc5-prop              pipesworld-propositional-strips/28
+  lost    ipc5-prop              pipesworld-propositional-strips/45
+  lost    ipc2023-agile          labyrinth-agile/3
+  lost    ipc2023-agile          recharging-robots-agile/3
+  lost    ipc2023-agile          ricochet-robots-agile/6
+  lost    ipc2023-agile          ricochet-robots-agile/9
+  lost    ipc2023-agile          ricochet-robots-agile/10
+  lost    ipc2023-agile          slitherlink-agile/10
+  lost    ipc2014-tempo          road-traffic-accident-management-temporal-satisficing/5
+  lost    ipc2014-tempo          road-traffic-accident-management-temporal-satisficing/10
+  lost    ipc2018-sat            data-network-sequential-satisficing/16
+  lost    ipc2018-sat            nurikabe-sequential-satisficing/11
+  lost    ipc2018-sat            spider-sequential-satisficing/1
+  lost    ipc2018-sat            spider-sequential-satisficing/17
+  lost    ipc2018-sat            termes-sequential-satisficing/5
+  lost    ipc2014-sat            child-snack-sequential-satisficing/7
+  lost    ipc2014-sat            thoughtful-sequential-satisficing/9
+  lost    ipc2014-agile          child-snack-sequential-agile/7
+  lost    ipc2014-agile          thoughtful-sequential-agile/9
+  lost    ipc2026-numeric        factory-robot-numeric-2026/13
+  lost    ipc2023-numeric        block-grouping-numeric-satisficing/12
+  lost    ipc-opt-2008-11        openstacks-sequential-optimal-adl/15
+  lost    ipc-opt-2008-11        openstacks-sequential-optimal-strips/16
+  lost    ipc-opt-2008-11        barman-sequential-optimal/7
+  lost    ipc-opt-2008-11        barman-sequential-optimal/8
+  lost    ipc-opt-2008-11        openstacks-sequential-optimal/12
+  lost    ipc67-temporal         model-train-temporal-satisficing-numeric-fluents/19
+  lost    ipc67-temporal         sokoban-temporal-satisficing-strips/30
+  lost    ipc67-temporal         transport-temporal-satisficing-numeric-fluents/14
+  lost    ipc67-temporal         transport-temporal-satisficing-numeric-fluents/15
+  lost    ipc67-temporal         transport-temporal-satisficing-numeric-fluents/22
+  lost    ipc67-temporal         floor-tile-temporal-satisficing/7
+  lost    ipc67-temporal         sokoban-temporal-satisficing/9
+  lost    ipc67-results          sokoban-sequential-satisficing-strips/20
+  lost    ipc67-results          transport-sequential-satisficing-strips/19
+  lost    ipc67-results          openstacks-sequential-satisficing/20
+  lost    ipc67-results          sokoban-sequential-satisficing/20
+  lost    ipc67-results          transport-sequential-satisficing/7
+  lost    ipc67-results          woodworking-sequential-satisficing/15
+  lost    ipc67-results          woodworking-sequential-satisficing/16
+  lost    ipc7-mco-t2            elevator-sequential-multi-core/18
+  lost    ipc7-mco-t2            floor-tile-sequential-multi-core/11
+  lost    ipc7-mco-t2            no-mystery-sequential-multi-core/15
+  lost    ipc7-mco-t2            openstacks-sequential-multi-core/19
+  lost    ipc7-mco-t2            openstacks-sequential-multi-core/20
+  lost    ipc7-mco-t2            transport-sequential-multi-core/6
+  lost    ipc7-mco-t2            transport-sequential-multi-core/7
+  lost    ipc7-mco-t2            woodworking-sequential-multi-core/15
+  lost    ipc7-mco-t2            woodworking-sequential-multi-core/16
+  lost    ipc7-mco-t4            floor-tile-sequential-multi-core/11
+  lost    ipc7-mco-t4            no-mystery-sequential-multi-core/16
+  lost    ipc7-mco-t4            openstacks-sequential-multi-core/20
+  lost    ipc7-mco-t4            sokoban-sequential-multi-core/20
+  lost    ipc7-mco-t4            woodworking-sequential-multi-core/15
+  lost    ipc7-mco-t4            woodworking-sequential-multi-core/16
+  lost    ipc7-mco-t8            floor-tile-sequential-multi-core/11
+  lost    ipc7-mco-t8            no-mystery-sequential-multi-core/16
+  lost    ipc7-mco-t8            openstacks-sequential-multi-core/19
+  lost    ipc7-mco-t8            openstacks-sequential-multi-core/20
+  lost    ipc7-mco-t8            sokoban-sequential-multi-core/20
+  lost    ipc2014-mco-t4         child-snack-sequential-multi-core/6
+  lost    ipc2014-mco-t4         child-snack-sequential-multi-core/7
+  lost    ipc2014-mco-t4         openstacks-sequential-multi-core/12
+  lost    ipc2014-mco-t4         openstacks-sequential-multi-core/13
+  lost    ipc2014-mco-t4         openstacks-sequential-multi-core/14
+  lost    ipc2014-mco-t4         parking-sequential-multi-core/17
+  lost    ipc2023-agile-300s     ricochet-robots-agile/9
+  lost    ipc2023-agile-300s     ricochet-robots-agile/10
+  lost    ipc2023-agile-300s     ricochet-robots-agile/18
+  lost    ipc2023-agile-300s     slitherlink-agile/10
+  lost    ipc2023-sat            recharging-robots-satisficing/3
+  lost    ipc2023-sat            ricochet-robots-satisficing/6
+  lost    ipc2023-sat            ricochet-robots-satisficing/9
+  lost    ipc2023-sat            ricochet-robots-satisficing/10
+  lost    ipc2023-sat            slitherlink-satisficing/10
+  lost    ipc2018-opt            organic-synthesis-split-sequential-optimal/15
+  lost    ipc2018-opt            petri-net-alignment-sequential-optimal/12
+  lost    ipc2018-opt            spider-sequential-optimal/4
+  lost    ipc2023-numeric-opt    mprime-numeric-satisficing/17
+  lost    ipc2014-mco-t2         child-snack-sequential-multi-core/7
+  lost    ipc2014-mco-t2         openstacks-sequential-multi-core/12
+  lost    ipc2014-mco-t2         openstacks-sequential-multi-core/13
+  lost    ipc2014-mco-t2         openstacks-sequential-multi-core/14
+  lost    ipc2014-mco-t2         transport-sequential-multi-core/11
+  lost    ipc2014-mco-t8         child-snack-sequential-multi-core/6
+  lost    ipc2014-mco-t8         openstacks-sequential-multi-core/11
+  lost    ipc2014-mco-t8         openstacks-sequential-multi-core/12
+  lost    ipc2014-mco-t8         openstacks-sequential-multi-core/13
+  lost    ipc2014-mco-t8         openstacks-sequential-multi-core/14
+  lost    ipc2014-mco-t8         parking-sequential-multi-core/17
+  lost    ipc5-complex-pref      pipesworld-preferences-complex/18
+lost cells written to benchmarks/cut31-41fd-lost.rows

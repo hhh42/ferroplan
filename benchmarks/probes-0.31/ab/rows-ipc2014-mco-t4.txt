@@ -1,0 +1,5 @@
+openstacks-sequential-multi-core/12   # ipc2014-mco-t4
+openstacks-sequential-multi-core/13   # ipc2014-mco-t4
+openstacks-sequential-multi-core/14   # ipc2014-mco-t4
+parking-sequential-multi-core/15   # ipc2014-mco-t4
+parking-sequential-multi-core/17   # ipc2014-mco-t4

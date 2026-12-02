@@ -5475,8 +5475,8 @@ fn epsilon_separate(
         edges.push((w[0], w[1], EPS));
     }
     // duration equality: end = start + dur  (two inequalities)
-    for si in 0..plan.steps.len() {
-        if let Some(dur) = plan.steps[si].duration {
+    for (si, step) in plan.steps.iter().enumerate() {
+        if let Some(dur) = step.duration {
             let (mut s, mut e) = (None, None);
             for (hi, h) in hs.iter().enumerate() {
                 if h.step == si {

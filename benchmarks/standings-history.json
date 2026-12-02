@@ -1264,6 +1264,143 @@
      "total": 108
     }
    }
+  },
+  {
+   "version": "0.31.0",
+   "released": "2026-12-01",
+   "measured_on": "m5-air",
+   "measured_at": "2026-12-01",
+   "note": "",
+   "tracks": {
+    "propositional": {
+     "solved": 403,
+     "total": 450
+    },
+    "time": {
+     "solved": 128,
+     "total": 130
+    },
+    "metric-time": {
+     "solved": 120,
+     "total": 200
+    },
+    "constraints": {
+     "solved": 28,
+     "total": 120
+    },
+    "seq-sat": {
+     "solved": 548,
+     "total": 580
+    },
+    "tempo-sat": {
+     "solved": 513,
+     "total": 630
+    },
+    "net-benefit": {
+     "solved": 270,
+     "total": 270
+    },
+    "seq-mco t2": {
+     "solved": 248,
+     "total": 280
+    },
+    "seq-mco t4": {
+     "solved": 263,
+     "total": 280
+    },
+    "seq-mco t8": {
+     "solved": 263,
+     "total": 280
+    },
+    "2014 seq-sat": {
+     "solved": 191,
+     "total": 280
+    },
+    "2014 seq-agile": {
+     "solved": 188,
+     "total": 280
+    },
+    "2014 tempo-sat": {
+     "solved": 129,
+     "total": 200
+    },
+    "2014 seq-mco t4": {
+     "solved": 206,
+     "total": 280
+    },
+    "2018 seq-sat": {
+     "solved": 113,
+     "total": 240
+    },
+    "2023 classical": {
+     "solved": 48,
+     "total": 140
+    },
+    "2023 numeric": {
+     "solved": 290,
+     "total": 400
+    },
+    "2026 numeric (first board)": {
+     "solved": 236,
+     "total": 320
+    },
+    "2023 agile ENTRY (300s)": {
+     "solved": 64,
+     "total": 140
+    },
+    "seq-opt": {
+     "solved": 292,
+     "total": 550
+    },
+    "2014 seq-opt": {
+     "solved": 82,
+     "total": 256
+    },
+    "2026 numeric-opt": {
+     "solved": 22,
+     "total": 60
+    },
+    "2014 seq-mco t2": {
+     "solved": 190,
+     "total": 280
+    },
+    "2014 seq-mco t8": {
+     "solved": 201,
+     "total": 280
+    },
+    "2018 seq-opt": {
+     "solved": 92,
+     "total": 240
+    },
+    "2023 seq-sat": {
+     "solved": 48,
+     "total": 140
+    },
+    "2023 seq-opt": {
+     "solved": 33,
+     "total": 140
+    },
+    "2023 numeric-opt": {
+     "solved": 82,
+     "total": 400
+    },
+    "2026 numeric-opt FULL": {
+     "solved": 82,
+     "total": 260
+    },
+    "simple-preferences (full corpus)": {
+     "solved": 130,
+     "total": 130
+    },
+    "qualitative-preferences (full corpus)": {
+     "solved": 100,
+     "total": 100
+    },
+    "complex-preferences (full corpus)": {
+     "solved": 95,
+     "total": 108
+    }
+   }
   }
  ]
 }

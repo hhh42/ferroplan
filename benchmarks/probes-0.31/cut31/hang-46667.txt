@@ -1,0 +1,36 @@
+Thu Nov 26 09:08:36 PST 2026
+USER     PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+harold 46667   ??    0.0 S     4T   0:24.60   0:54.42 /Volumes/Data/Projects/ferroplan-0.31/crucible/target/release/crucible --repo /Volumes/Data/Projects/ferroplan sweep --set cut31 --require-version 0.31 --headless
+       46667         0.0 S     4T   0:06.58   0:01.73 
+       46667        91.0 R     4T 1185:45.38  91:25.13 
+       46667        90.9 R     4T 1186:03.10  90:32.93 
+       46667         0.0 S     4T   0:00.00   0:00.00 
+       46667         0.0 S     4T   0:00.00   0:00.00 
+  PID STAT     ELAPSED COMMAND
+49110 TN   01-02:24:47 /Volumes/Data/Projects/ferroplan/target/release/ff -o /Volumes/Data/Projects/ferroplan/benchmarks/.ipc-corpus/ipc-2014/domains/thoughtful-sequential-multi-core/domain.pddl -f /Volumes/Data/Projects/ferroplan/benchmarks/.ipc-corpus/ipc-2014/domains/thoughtful-sequential-multi-core/instances/instance-15.pddl --json --threads 4
+COMMAND    PID   USER   FD   TYPE             DEVICE SIZE/OFF                NODE NAME
+crucible 46667 harold  cwd                                                        cwd|rtd info error: No such file or directory
+crucible 46667 harold  txt    REG               1,18    32768            56174099 /Users/harold/.crucible/db/crucible.db-shm
+crucible 46667 harold  txt    REG               1,18  4129088 1152921500312613838 /usr/lib/dyld
+crucible 46667 harold    0r   CHR                3,2      0t0                 336 /dev/null
+crucible 46667 harold    1                                                        (revoked)
+crucible 46667 harold    2                                                        (revoked)
+crucible 46667 harold    3u   REG               1,18        6            25496653 /Users/harold/.crucible/db/.crucible.lock
+crucible 46667 harold    4u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold    5u   REG               1,18  4161232            56174098 /Users/harold/.crucible/db/crucible.db-wal
+crucible 46667 harold    6u   REG               1,18    32768            56174099 /Users/harold/.crucible/db/crucible.db-shm
+crucible 46667 harold    7u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold    8u   REG               1,18  4161232            56174098 /Users/harold/.crucible/db/crucible.db-wal
+crucible 46667 harold    9u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   10u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   11u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   12u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   13u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   14u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   15u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   16u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   17u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   18u   REG               1,18 86380544            25496654 /Users/harold/.crucible/db/crucible.db
+crucible 46667 harold   19u   REG               1,18  4161232            56174098 /Users/harold/.crucible/db/crucible.db-wal
+crucible 46667 harold   21   PIPE 0xd5a199c944419f4b    16384                     ->0xd325c125ecca6352
+crucible 46667 harold   23   PIPE 0x54ae9ccf7d8ca06d    16384                     ->0x9e59dcc90a0246a9
