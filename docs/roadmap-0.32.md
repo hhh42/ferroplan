@@ -1,0 +1,365 @@
+# ferroplan 0.32 roadmap — the groundwork: a grounder that keeps its wall, a variable layer, then the parked pools
+
+Scoped 2026-11-14 (brought up to the published 0.31.0 on 2026-12-02), while the `cut31` sweep on `ff 0.31.0 [9df84587d93c]`
+is still running (3,072 of 8,444 owed at the 11-13 relaunch, the third
+after a reboot). The operator's brief, 11-13/14: *"Let's do the
+groundwork, but let's do the new satisficing rungs, constraints, and
+preferences after that too … thinker can be a sidetrack. We want to do
+everything else first."* So this is a long cycle in two halves — the
+groundwork the 0.31 record says every later lane stands on, then the
+three pools 0.31 parked — ordered so the cut can be taken after any
+lane lands. All 0.32 work lives on `engine-0.32` in its own worktree
+(`/Volumes/Data/Projects/ferroplan-0.32`, created when Phase 0 opens);
+every completed phase pushes to `main` as well as the branch
+(`CLAUDE.md`).
+
+The discipline is 0.31's, unchanged: fixtures first; a measured win or a
+recorded negative; every claim through the crucible; the comparative
+estimator declared before the sweep runs; a candidate rung judged on the
+Phase 0.5 matrix by its **unique** solves before it is given a sweep;
+sweeps at night, no cargo on the box while one runs; the hot-timeout
+bank's one-sided bias stated beside every number read under it.
+
+**Baseline for `compare`:** the banked, published 0.31.0 engine
+`ff 0.31.0 [41fdc5f16d38]` (engine id 40; 5,698/8,444, 685 certified
+optima, simple / qualitative / complex points 95.8 / 62.8 / 58.9). Never
+a rebuild. The sweep this file was scoped under (`9df84587d93c`) became
+the pre-fix read: it banked two plans VAL rejects, the defect was fixed
+and the cut re-swept (`docs/roadmap-0.31.md`, THE CUT).
+
+---
+
+## The finding this cycle is built on
+
+Four cuts: 0.28 +190, 0.29 +118, 0.30 flat, and 0.31 — whose lanes read
+as one win and four negatives. The win: rungs run **side by side** under
+an explicit `--threads N ≥ 2` (+79 net on the six mco boards, 100 gained
+/ 21 lost), with the Lane B ladder (novelty-first LAMA, the refreshing
+driver) as the default beneath it. The negatives: the slice table (−8
+held out), iPDB under SCP (+14 net on four proof boards against a band
+of +40–80), the red-black rung (0 unique solves against the eight), RWA*
+on the preference optimizer (1 cell of 10).
+
+Read together, the four negatives say the same thing from four sides —
+**the next rows are not in the search loops; they are in what the loops
+are handed:**
+
+| 0.31 record | what it measured | what it names |
+|---|---|---|
+| Lane A matrix | the ladder at 662 of 936; the eight rungs' oracle 759; 0 cells the ladder solves that no rung does | the rung set, not its slices, is the ceiling |
+| Lane C.1 | iPDB patterns stay singletons — "no candidate improves" after 0 steps; openstacks' cover has 1 multi-valued variable of 155 | the **variable cover** (`invariants.rs`), not the climb |
+| Lane D | the propositional painting buys no row the ladder lacks | the paper's semantics need black **variables**, numeric ones included |
+| Lane E | trucks-simple 14 grounds in 12.2 s of 60, the polish takes 12 more, the B&B gets 269 evaluations | the **grounder** and the wall's split, not the weight schedule |
+| Phase 0.6 | caldera 0.58–1.01 MB resident per op; the grounder ran past the armed wall (folding 5 257 s under a 60 s limit; fixed in 0.31.0, 74–80 s — what is left is memory) | a fat field in `ground` |
+
+And one finding about the instrument itself: a full cut sweep is 60+
+hours of wall, the cut31 sweep has been killed three times by a reboot
+(11-09, 11-10, 11-11) and sat dead ~30 h and ~48 h before anyone looked,
+and a pinned canary cannot find its own history (content hash against
+raw blake3). A cycle that is measured twice is paced by the measurement.
+
+---
+
+## The declared measures (pre-registered, before any lane runs)
+
+1. **Rows**: first attempt against first attempt over the 8,444,
+   `crucible compare --a <0.31.0 banked> --b <cut32 hash>`; equal-N
+   beside it; banked coverage as the standing number, never as a delta;
+   no delta claimed where the estimators disagree in sign.
+2. **Proofs**: the certified-optimum count across the opt boards (685 on
+   the published 0.31.0 standings; 694 on 0.30.0's) — Lane V is judged on it.
+3. **Points**: the IPC quality score on the three preference boards,
+   pairwise against SGPlan5's `; MetricValue` (never best-of-field: the
+   MIPS-XXL headers, 0.31 Lane E's caution) — Lane P is judged on it.
+
+Receipts that are not claims: Lane G's **seconds to the first
+expansion** and **resident bytes per op** per cell; Lane V's **cover**
+(variables, largest domain, facts left as singletons) and **build
+seconds** per opt cell; Phase 0's **hours per cut sweep** and **hours
+dead** (the instrument's own number).
+
+---
+
+## Phase 0 — the instrument, and what the cut owed (blocking)
+
+0.1 **The cut31 record closed. DONE 2026-12-02:** 0.31.0 published
+   (77c4af5 + 9bed4ff, tag `v0.31.0`), after a second full sweep on the
+   fixed engine. No row delta claimed (banked +130 [+98, +163], first
+   +17 [−25, +59], equal-N −30): the box slowed between the cut's two
+   sweeps. The crates.io token dates from 2026-09-29: it is renewed
+   before 0.32's cut. `publish.sh` does not build the maturin wheel the
+   pre-flight lists — add it there (owed, small).
+0.2 **A sweep that survives the box** (deploy). **Built 2026-11-14, while
+   the sweep ran (no cargo: a shell wrapper and a plist).** Corrected on
+   reading the tree: the supervisor is not new work — 0.28 shipped
+   `crucible resident` and `deploy/com.ferroplan.crucible.plist`, and the
+   agent was INSTALLED the whole time. It was pointed at
+   `/Users/harold/ferroplan-r2` and a cut27 backfill, the repo moved to a
+   USB volume, and it had been dying at spawn (`EX_CONFIG`) since — so
+   cut31 ran as a hand-typed `nohup`, exactly the thing the 0.28 plist's
+   own header says not to do. The reshaped agent runs
+   `deploy/sweep-agent.sh` (installed to `~/.crucible/bin/`, on the
+   internal disk): it waits for the volume, stands down when a sweep on
+   the set is already running, idles on a finished set, rotates
+   `<set>-sweep.log` to `.runN.log`, forwards SIGTERM, and gives up after
+   five instant failures. What it sweeps is `~/.crucible/agent.conf`
+   (REPO / CRUCIBLE / SET / VERSION), so the plist never changes between
+   cuts; `touch ~/.crucible/agent.off` idles it. Receipts: the wrapper's
+   seven paths against a fake sweep (no conf, off, five fast failures then
+   give-up, clean run with rotation, finished set, already running,
+   missing volume), and the live load — bootstrapped beside pid 56730 it
+   logged "already running — standing down" and exited 0, which is also
+   the receipt that a launchd job can read the USB volume. **Two limits,
+   stated:** a LaunchAgent runs after LOGIN, and FileVault is on, so a
+   reboot nobody logs in after is still a dead sweep ("until somebody
+   notices" becomes "until somebody logs in"); and the relaunch path
+   itself has not yet been exercised by a real reboot. **The reboots'
+   cause, one of three found:** 2026-11-11 14:36 was macOS 27.2.1
+   installing itself (`AutomaticallyInstallMacOSUpdates = 1`); 11-09 and
+   11-10 are not in the update history and left no panic report.
+   **Still owed:** a heartbeat the next session reads instead of a pid;
+   the crucible refusing a second sweep on a set by itself (today only
+   the wrapper's `pgrep` stands between two sweeps and the same rows).
+   **Measure:** hours dead per cut → minutes after login.
+0.3 **One hash scheme** (crucible): the canary pin labels history by the
+   Mach-O content hash (`repo::content_hash`) while engine rows and the
+   unpinned canary use the raw blake3 (`sweep.rs` ~2013 against
+   `repo.rs` `Engine::probe`). One scheme for both; the 519 rows copied
+   by hand on 11-08 migrated, not re-copied. Fixture: pin a binary that
+   has history, the gate adopts its line on the first calibration.
+0.4 **The calibration gate under standing load.** The first calibration
+   refuses foreign load ≥ 25 % and the operator's Docker stack alone
+   runs 30–56 %: the gate never opened on its own in 11.5 h. Either a
+   declared standing-load floor (the canary's line is learned *with* the
+   named offender, and the rows say so) or the pin from 0.3 making the
+   first wait unnecessary. Decide on the receipt, not here.
+0.5 **A night-sized read.** The matrix (936 cells, one night per rung)
+   judges a rung; nothing that size judges a *non-rung* change — a
+   grounder, a heuristic build, a polish split. Extend
+   `matrix-sample.py` to the opt, numeric, temporal and preference
+   boards (≤ 12 a domain, the same spread), named `night32`, with its
+   held-out agreement against the full cut31 rows published before
+   anything is read on it (the estimator's own receipt: how often the
+   sample's sign matched the 8,444's on 0.29 → 0.30 → 0.31).
+0.7 **What the cut31 re-sweep owed the instrument** (added 2026-12-02).
+   (a) **A sweep that cannot write its log exits.** Pid 46667 hung ~22 h
+   on 11-25: its stdout on the USB volume was revoked (drop + remount)
+   and two threads spun ~20 h of system time on the failing writes while
+   launchd saw a live process (`probes-0.31/cut31/hang-46667.txt`). A
+   failed log / stdout write is fatal and non-zero, so KeepAlive
+   restarts it; the agent gets a stale-log watchdog beside it. (b) **The
+   canary's ladder.** The frozen canary's daily minimum read 0.505 s
+   every day 11-04 → 11-24, then 0.55–0.76 s, and single readings sit on
+   0.51 + k·0.25 s — a quantised delay (a poll or pause interval in the
+   harness, or the scheduler), not a smooth slowdown. It cost 0.31 its
+   row claim. Find the 0.25 s: read the canary's run path for a poll at
+   that grain first; a receipt, then a fix or a named external cause.
+   (c) A sweep told nothing about passes stopped "after 1 pass(es)" once
+   (12-01 13:26) — read why.
+0.6 **The grounder honours the wall** (engine; the defect, not the lane).
+   **Landed in 0.31.0** (4d09ee4: the walled survivor sort, the splice
+   skipped on a trip, the monitor block's DNF under the wall; folding 5
+   257 s → 74–80 s under a 60 s wall — the rest is memory far past the
+   box, Lane G's). What stays here is the fixture below at its 2 s
+   shape, if 0.31's tests do not already pin it.
+   `ground` polls `CallBudget` at the grain the search rungs do; a spent
+   wall during grounding returns the typed `Capped`, never a late
+   result. Fixture: folding 5's shape under a 2 s wall returns inside
+   2.5 s. This lands before Lane G reads anything, so Lane G's receipts
+   are not the defect's.
+
+---
+
+## Lane G (groundwork) — the grounder
+
+**Claim:** the grounder's memory per op and its seconds before the first
+expansion are a row cost on three pools at once — the grounding class
+(~50 rows: folding, caldera, organic-synthesis, storage-complex), the
+preference boards (a fifth of the wall on trucks), and every rung that
+starts late. **Order:** (1) the heap profile 0.31 owed — caldera 3 under
+a heap profiler, the bytes named by field (the suspect: per-op `CondEff`
+rows, each with its own vectors); (2) the fat field packed (the
+`packed.rs` SoA/CSR shape the ops already have, extended to conditional
+effects) — byte-identical plans, the hatch is the old layout behind a
+knob for one cycle; (3) grounding *seconds*: the trucks-simple 14 / 23,408
+ops / 12.2 s receipt profiled the same way; (4) only then the question
+landscape-2026 ranked third — lazy or partial grounding inside the
+current architecture — and only on a receipt that names cells (2) and
+(3) cannot reach.
+
+**Band:** grounding class +15 to +30 of ~50; `night32` median
+seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
+**Kill:** the profile names no field above a quarter of resident bytes
+(then it is allocator slack and the lane closes at the receipt), or (2)
+moves bytes and no row on the fifteen Phase 0.6 cells.
+
+---
+
+## Lane V (groundwork) — the variable layer
+
+**Claim:** a SAS+-grade cover is the one prerequisite three 0.31
+negatives share. The engine has sound mutex groups and uses them for
+ESPC partitioning; it has never been asked for a *cover*.
+
+**V.0 — the cover receipt (the C.0(a) probe 0.31 did not run to the
+end).** Per cell on the seven opt boards and the matrix sample:
+variables, largest domain, facts covered by a group of size ≥ 2, facts
+left as singletons, synthesis seconds — today's `invariants::synthesize`
+against (a) a greedy maximum-coverage selection over its groups and
+(b) the candidates the synthesis discards (the Helmert 2009 refinements
+the 0.8 build stopped short of — read the code against the paper first;
+do not assume which are missing). **The lane opens only if** (a) or (b)
+turns the openstacks / scanalyzer shape (1 variable of 155) into
+something a pattern can use on a named share of the unsolved opt cells.
+
+**Code read, 2026-11-14 (no box time; `docs/invariants-cover-read-0.32.md`,
+the two load-bearing claims re-checked against the source):** the scoping
+above guessed wrong about where the gap is. (1) `invariants.rs` seeds a
+candidate only with EXACTLY ONE counted position (`seed_candidate`; the
+`for counted in 0..arity` loop) — Helmert 2009 §5.1 and Fast Downward
+also seed the candidate with NO counted position, every argument a
+parameter. Openstacks' order status {waiting, started, shipped}(o) and
+product status {made, not-made}(p) are unary and reachable only from
+that seed; hand-simulated on the STRIPS domain the code finds one group,
+`stacks-avail(*)` — the "1 multi-valued variable of 155" receipt. The
+refinement is close to the paper; it is the SEEDS that are short, so
+(b) above is mis-aimed and (a), a better selection over existing groups,
+cannot help openstacks at all. (2) `vars.rs::from_groups` discards a
+group WHOLE when it shares one fact with a chosen group, where Helmert's
+Fig. 17 trims it. (3) A fact and its compiled `(NOT p)` twin are two
+binary variables, not one. (4) `instantiate` drops a whole candidate
+when one instance is overcrowded in the initial state. (5) Scanalyzer
+should already get Fast Downward's per-car cover by this code — its
+iPDB loss is probably NOT a cover problem, and "1 of 155" is openstacks'
+number alone. (6) `vars.rs`'s header ("exactly what a SAS+ translation
+would give") is false and is corrected with the fix. No h² or other
+pairwise mutex source exists in the engine. All of (1)–(5) on domains
+is hand reasoning from the code, not a measurement. **So V.0 is
+re-shaped: build the four small fixes first** (zero-counted seed ~20
+lines; trim-not-skip ~25; the negation twin ~50, excluding any fact an
+op both adds and deletes; per-instance drop ~3), each behind
+`FF_INV_*` with soundness fixtures (every group checked mutex along
+banked plans), **then** take the cover receipt before and after — the
+receipt now measures a fix instead of a guess.
+
+**V.1 — the re-reads, on the cover V.0 leaves.** iPDB under SCP
+(`FF_OPT_PDB=ipdb`) through the four proof boards again — same band as
+0.31's (+40–80), same build-time receipt; red-black with the paper's
+semantics (outside conditions followed, numeric black variables) through
+the matrix, judged on unique solves and on the consumption charge's five
+cells.
+
+**V.2 — symbolic bidirectional blind search (0.31's C.2).** Gated on
+V.0: the variable order is the whole game and the cover is what it
+orders. Priced first (a Rust BDD crate against a small in-house one),
+its band written then from Torralba et al.'s domain table against our
+opt loss lists. The largest single pool the engine has never had a lane
+on (~1,215 unsolved proof rows) — and the largest build in this file.
+
+**Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
+→ V.1 and V.2 do not open, and the optimal half is recorded as needing a
+different substrate, not a better heuristic.
+
+---
+
+## Lane S — satisficing rungs (opens after the groundwork)
+
+The matrix is the judge: a rung is a candidate only by its unique solves
+against the standing eight (oracle 759 of 936; ladder 662). Candidates,
+none promised:
+
+- **The side-by-side portfolio under auto threads.** 0.31 scoped it to
+  an explicit thread count because it is timing-dependent. The question
+  for 0.32 is whether a *deterministic* form exists (evaluation-sliced
+  interleaving, `portfolio.rs`'s currency) that keeps the
+  identical-plans-at-any-worker-count contract and most of the +79.
+- **Red-black, re-read** on Lane V's cover (V.1).
+- **A type-based exploration queue** in the LAMA slot (the remaining
+  piece of Scorpion Maidu's `hnew` that 0.31 Lane B did not build) —
+  check `lama.rs` first; a fixture before a claim.
+- **Per-instance rung selection** on cheap features (0.31's "probes
+  only") — opens only if the matrix shows the fastest rung predictable
+  from ops / facts / goals / variables on held-out domains.
+
+**Band and kill:** written per rung from its matrix read; the standing
+kill is 0.17's — budget-edge losses exceed gains.
+
+## Lane K — constraints (28/120; opens after the groundwork)
+
+Two negatives (0.28, 0.29 Lane 3) and a probe scoped twice and never
+run. **The probe is this lane's first step and is not optional this
+time:** tpp / pipesworld constraints i1–i5 solo — the compiled task's
+shape, and whether an `always` / `sometime-before` compiled to an
+automaton (Baier, Bacchus & McIlraith, AIJ 2009) gives the landmark
+machinery something to see. A lane only if the record names a
+mechanism; band and kill written from the probe.
+
+## Lane P — preference points (opens after Lane G)
+
+0.31 Lane E's verdict stands: the points are the **polish's**, and the
+cells are a wall-allocation question (grounding 12 s + polish 12 s
+against the B&B's share). So this lane reads *after* Lane G moves the
+grounding, on the ten pre-registered cells (trucks-simple 6/14/15/16/17,
+trucks-qualitative 4/5, tpp-complex 3, openstacks-simple 15/18):
+`FF_PREF_POLISH_ROUNDS` / `FF_PREF_POLISH_EVALS` against the B&B's
+share; then the 30 coverage points (storage-complex 16 of 20 unsolved,
+tpp-complex 12 of 20), which are Lane G's and Lane K's cells as much as
+this one's. **Band:** 0.31's — complex 54.1 → 65 of 100, qualitative
+64.3 → 72 of 92, simple flat. **Kill:** points flat with the wall
+re-split on five of the ten.
+
+---
+
+## Side track — the re-entrant Thinker (`docs/thinker.md`)
+
+Not on the cycle's critical path, by the operator's call. Tier 1
+(`spawn_think` / `poll` / `cancel` — days, no search change, unshipped
+as of this scoping) may land any time the box is free; tier 2 (the
+resumable `step`) waits until the lanes above have stopped moving the
+rung loops it has to restructure. Measured in milliseconds per call,
+never in rows.
+
+---
+
+## Anti-pots — priced at zero, standing
+
+Everything 0.28–0.31 listed, plus:
+
+- **A lane read on the full sweep that `night32` could have read.** The
+  60-hour instrument is for the cut.
+- **A pattern-selection or painting change before the cover receipt.**
+  0.31 measured the climb on a cover with nothing to climb.
+- **A preference-search change before the grounder's seconds move.**
+  0.31 measured a schedule on a B&B that never ran.
+- **A grounder receipt taken before 0.6.** Seconds that include a
+  grounder running past its wall are the defect's.
+- **A slice table, again.** Closed by measurement in 0.31.
+
+---
+
+## The order, and where the cut can fall
+
+```
+Phase 0 (cut31 closed + published; supervisor; one hash; gate; night32; grounder wall)
+   → Lane G  (heap profile → packed CondEff → grounding seconds)      ← cut possible here
+   → Lane V  (V.0 cover receipt → V.1 re-reads → V.2 symbolic, each gated)   ← cut possible here
+   ── the groundwork ends; the parked pools open ──
+   → Lane S  (rungs through the matrix)        ‖  Lane K probe → lane
+   → Lane P  (on Lane G's grounder)                                   ← cut possible here
+   → the cut
+Beside the cycle: the Thinker, tier 1 whenever the box is free.
+```
+
+The cut may be taken after Lane G, after Lane V, or at the end, at the
+operator's call; what has landed is published as 0.32 and the rest moves
+to 0.33's roadmap with its receipts.
+
+## The cut rule
+
+The 32-board `cut32` set, the same instrument, under the Phase 0.2
+supervisor; the three declared measures read on it; the cells 0.31.0
+lost and every lane's named cells re-run on both engines before any is
+named. The baseline is the banked 0.31.0 engine, never a rebuild.
+Nothing is published until `main` has it and the pre-flight
+(`RELEASING.md`) is green — with a crates.io token newer than
+2026-09-29 on the checklist.
