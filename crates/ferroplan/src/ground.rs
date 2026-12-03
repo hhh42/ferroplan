@@ -576,16 +576,171 @@ fn gating_top_atoms(f: &Formula, preds: &HashSet<Sym>) -> Vec<(Sym, Vec<Term>)> 
     out
 }
 
-/// A grounded operator in string form (produced in parallel, interned later).
+/// A ground atom in string form: predicate and arguments.
+type Atom = (Sym, Vec<Sym>);
+type RawNumPre = (CompOp, Expr, Expr);
+type RawNumEff = (AssignOp, Sym, Vec<Sym>, Expr);
+
+/// One enumeration's atom table (0.32 Lane G): every atom its candidate ops
+/// name, held ONCE, the ops carrying `u32` indexes into it. Local to one
+/// `ground_action` call, so Phase B stays share-nothing; Phase C still
+/// interns facts by walking the ops in order, so fact ids are untouched.
+#[derive(Default)]
+struct AtomIntern {
+    ids: FxHashMap<Atom, u32>,
+}
+impl AtomIntern {
+    fn id(&mut self, a: Atom) -> u32 {
+        let n = self.ids.len() as u32;
+        *self.ids.entry(a).or_insert(n)
+    }
+    fn finish(self) -> Vec<Atom> {
+        let mut v: Vec<Atom> = vec![Default::default(); self.ids.len()];
+        for (a, i) in self.ids {
+            v[i as usize] = a;
+        }
+        v
+    }
+}
+
+/// One conditional-effect row of a [`RawOp`]: its literals are
+/// `lits[lo..]`, laid out `cond_pos | cond_neg | add | del`.
+#[derive(Clone, Copy)]
+struct CondRow {
+    lo: u32,
+    n_pos: u32,
+    n_neg: u32,
+    n_add: u32,
+    n_del: u32,
+    /// Index into [`CondRows::nums`], `u32::MAX` for the (usual) row with
+    /// no numeric condition or effect.
+    num: u32,
+}
+
+/// A [`RawOp`]'s conditional effects, packed: one literal stream and one
+/// 24-byte row each, where the string form held six vectors of string
+/// atoms a row (caldera 3: 10.2M rows, a third of 8.4 GB).
+#[derive(Clone, Default)]
+struct CondRows {
+    lits: Vec<u32>,
+    rows: Vec<CondRow>,
+    nums: Vec<(Vec<RawNumPre>, Vec<RawNumEff>)>,
+}
+
+/// One row of a [`CondRows`], borrowed.
+struct CondView<'a> {
+    cond_pos: &'a [u32],
+    cond_neg: &'a [u32],
+    add: &'a [u32],
+    del: &'a [u32],
+    cond_num: &'a [RawNumPre],
+    num: &'a [RawNumEff],
+}
+
+impl CondRows {
+    fn push(&mut self, rc: RCondEff, tab: &mut AtomIntern) {
+        let row = CondRow {
+            lo: self.lits.len() as u32,
+            n_pos: rc.cond_pos.len() as u32,
+            n_neg: rc.cond_neg.len() as u32,
+            n_add: rc.add.len() as u32,
+            n_del: rc.del.len() as u32,
+            num: if rc.cond_num.is_empty() && rc.num.is_empty() {
+                u32::MAX
+            } else {
+                self.nums.push((rc.cond_num, rc.num));
+                (self.nums.len() - 1) as u32
+            },
+        };
+        self.lits.extend(
+            rc.cond_pos
+                .into_iter()
+                .chain(rc.cond_neg)
+                .chain(rc.add)
+                .chain(rc.del)
+                .map(|a| tab.id(a)),
+        );
+        self.rows.push(row);
+    }
+    fn len(&self) -> usize {
+        self.rows.len()
+    }
+    fn row(&self, i: usize) -> CondView<'_> {
+        let r = self.rows[i];
+        let (a, b, c, d) = (
+            r.lo as usize,
+            (r.lo + r.n_pos) as usize,
+            (r.lo + r.n_pos + r.n_neg) as usize,
+            (r.lo + r.n_pos + r.n_neg + r.n_add) as usize,
+        );
+        let (cond_num, num): (&[RawNumPre], &[RawNumEff]) = match self.nums.get(r.num as usize) {
+            Some((cn, n)) => (cn.as_slice(), n.as_slice()),
+            None => (&[], &[]),
+        };
+        CondView {
+            cond_pos: &self.lits[a..b],
+            cond_neg: &self.lits[b..c],
+            add: &self.lits[c..d],
+            del: &self.lits[d..d + r.n_del as usize],
+            cond_num,
+            num,
+        }
+    }
+    /// Every row's adds, in row order.
+    fn adds(&self) -> impl Iterator<Item = u32> + '_ {
+        self.rows.iter().flat_map(|r| {
+            let lo = (r.lo + r.n_pos + r.n_neg) as usize;
+            self.lits[lo..lo + r.n_add as usize].iter().copied()
+        })
+    }
+}
+
+/// A candidate ground operator as Phase B hands it to Phase C (produced in
+/// parallel, interned later). PACKED since 0.32 Lane G: its atoms are `u32`
+/// indexes into its enumeration's atom table (`tab` names which), laid out
+/// `pos | neg | add | del` in one vector. The string form it replaces held
+/// every atom as its own `(String, Vec<String>)` -- 112 allocations an op on
+/// caldera, 8.4 GB for the 2.1M candidates of instance 3, of which 8,497
+/// are reachable.
 struct RawOp {
     display: String,
-    pos: Vec<(Sym, Vec<Sym>)>,
-    neg: Vec<(Sym, Vec<Sym>)>,
-    num_pre: Vec<(CompOp, Expr, Expr)>,
-    eff: REff,
+    lits: Vec<u32>,
+    n_pos: u32,
+    n_neg: u32,
+    n_add: u32,
+    num_pre: Vec<RawNumPre>,
+    num: Vec<RawNumEff>,
+    cond: CondRows,
     multi: bool,
     /// This op applies the domain's shared monitor block (0.8 Phase 2).
     monitored: bool,
+    /// Which atom table `lits` and `cond.lits` index (set when the chunk is
+    /// collected; see `ground_v`'s `tabs`).
+    tab: u32,
+}
+
+impl RawOp {
+    fn pos(&self) -> &[u32] {
+        &self.lits[..self.n_pos as usize]
+    }
+    fn neg(&self) -> &[u32] {
+        &self.lits[self.n_pos as usize..(self.n_pos + self.n_neg) as usize]
+    }
+    fn add(&self) -> &[u32] {
+        let lo = (self.n_pos + self.n_neg) as usize;
+        &self.lits[lo..lo + self.n_add as usize]
+    }
+    fn del(&self) -> &[u32] {
+        &self.lits[(self.n_pos + self.n_neg + self.n_add) as usize..]
+    }
+}
+
+/// What one `ground_action` call returns: its candidate ops and the atom
+/// table they index.
+#[derive(Default)]
+struct RawChunk {
+    ops: Vec<RawOp>,
+    atoms: Vec<Atom>,
 }
 
 /// The armed wall, shared across Phase B's parallel workers (0.22
@@ -1378,7 +1533,7 @@ fn ground_action(
     skip_bindings: Option<&FxHashSet<Vec<Sym>>>,
     wall: Option<&GroundWall>,
     mcv_threshold: Option<f64>,
-) -> Vec<RawOp> {
+) -> RawChunk {
     let static_lits = static_top_atoms(&action.precond, add_predicates);
     let param_vars: Vec<Sym> = action.params.iter().map(|(v, _)| v.clone()).collect();
     // Restrict each parameter's domain by its STATIC UNARY preconditions before
@@ -1398,6 +1553,7 @@ fn ground_action(
     let mut join_lits = static_lits;
     join_lits.extend(extra_join_lits.iter().cloned());
     let mut out = Vec::new();
+    let mut tab = AtomIntern::default();
     let mut tick = WallTick { wall, n: 0 };
     for_each_binding(
         &action.params,
@@ -1433,6 +1589,9 @@ fn ground_action(
             };
             let st = dnf_static.then_some(&stx);
             let dnf = to_dnf(&action.precond, b, false, objects_of_type, st);
+            if dnf.is_empty() {
+                return; // the precondition is statically false: no op, nothing to ground
+            }
             let multi = dnf.len() > 1;
             let mut eff = REff {
                 add: vec![],
@@ -1454,25 +1613,128 @@ fn ground_action(
             } else {
                 format!("{} {}", action.name, args.join(" "))
             };
-            for conj in &dnf {
+            // Pack: the effect once a binding, shared by every DNF conjunct.
+            let n_add = eff.add.len() as u32;
+            let eff_ids: Vec<u32> = eff
+                .add
+                .into_iter()
+                .chain(eff.del)
+                .map(|a| tab.id(a))
+                .collect();
+            let mut cond = CondRows::default();
+            for rc in eff.cond {
+                cond.push(rc, &mut tab);
+            }
+            for conj in dnf {
+                let (n_pos, n_neg) = (conj.pos.len() as u32, conj.neg.len() as u32);
+                let mut lits = Vec::with_capacity((n_pos + n_neg) as usize + eff_ids.len());
+                lits.extend(conj.pos.into_iter().chain(conj.neg).map(|a| tab.id(a)));
+                lits.extend_from_slice(&eff_ids);
                 out.push(RawOp {
                     display: display.clone(),
-                    pos: conj.pos.clone(),
-                    neg: conj.neg.clone(),
-                    num_pre: conj.num.clone(),
-                    eff: REff {
-                        add: eff.add.clone(),
-                        del: eff.del.clone(),
-                        num: eff.num.clone(),
-                        cond: eff.cond.clone(),
-                    },
+                    lits,
+                    n_pos,
+                    n_neg,
+                    n_add,
+                    num_pre: conj.num,
+                    num: eff.num.clone(),
+                    cond: cond.clone(),
                     multi,
                     monitored: action.monitored,
+                    tab: 0,
                 });
             }
         },
     );
-    out
+    RawChunk {
+        ops: out,
+        atoms: tab.finish(),
+    }
+}
+
+/// THE HEAP PROFILE BY FIELD (0.32 Lane G, `FF_GROUND_DEBUG=1`): the bytes
+/// Phase B's candidate ops hold on the heap when enumeration ends, named by
+/// the field that owns them, and the allocations behind them (the allocator
+/// rounds each to 16 bytes, so the count is its own cost). A walk over
+/// capacities: exact for what the ops own, silent about the allocator's
+/// slack. This is the receipt that named the string form's fat field
+/// (`probes-0.32/ground/`): caldera 3, 8.4 GB in 235M allocations, 44 % of
+/// it positive-precondition atoms. Never affects the grounding.
+fn raw_bytes_debug(raws: &[RawOp], tabs: &[Vec<Atom>]) {
+    if std::env::var("FF_GROUND_DEBUG").is_err() {
+        return;
+    }
+    use std::mem::size_of;
+    // (bytes, allocations)
+    type Acc = (usize, usize);
+    fn flat<T>(acc: &mut Acc, v: &Vec<T>) {
+        if v.capacity() > 0 {
+            acc.0 += v.capacity() * size_of::<T>();
+            acc.1 += 1;
+        }
+    }
+    let mut f: [(&str, Acc); 8] = [
+        ("display", (0, 0)),
+        ("literals (pos|neg|add|del)", (0, 0)),
+        ("pre num", (0, 0)),
+        ("eff num", (0, 0)),
+        ("cond literals", (0, 0)),
+        ("cond rows", (0, 0)),
+        ("cond num", (0, 0)),
+        ("atom tables (the strings)", (0, 0)),
+    ];
+    let mut rows = 0usize;
+    for r in raws {
+        if r.display.capacity() > 0 {
+            f[0].1 .0 += r.display.capacity();
+            f[0].1 .1 += 1;
+        }
+        flat(&mut f[1].1, &r.lits);
+        flat(&mut f[2].1, &r.num_pre);
+        flat(&mut f[3].1, &r.num);
+        flat(&mut f[4].1, &r.cond.lits);
+        flat(&mut f[5].1, &r.cond.rows);
+        flat(&mut f[6].1, &r.cond.nums);
+        rows += r.cond.len();
+    }
+    let mut n_atoms = 0usize;
+    for tab in tabs {
+        flat(&mut f[7].1, tab);
+        n_atoms += tab.len();
+        for (p, a) in tab {
+            let acc = &mut f[7].1;
+            acc.0 += p.capacity() + a.capacity() * size_of::<Sym>();
+            acc.1 += (p.capacity() > 0) as usize + (a.capacity() > 0) as usize;
+            for x in a {
+                acc.0 += x.capacity();
+                acc.1 += (x.capacity() > 0) as usize;
+            }
+        }
+    }
+    let total: usize = f.iter().map(|x| x.1 .0).sum::<usize>() + std::mem::size_of_val(raws);
+    let allocs: usize = f.iter().map(|x| x.1 .1).sum();
+    eprintln!(
+        "ground raw: {} candidate ops, {} conditional-effect rows, {} atoms in {} tables, \
+         {} bytes owned in {} allocations, resident {}",
+        raws.len(),
+        rows,
+        n_atoms,
+        tabs.len(),
+        total,
+        allocs,
+        crate::mem::resident_bytes().map_or("?".to_string(), |b| b.to_string())
+    );
+    for (name, (bytes, n)) in f {
+        if bytes > 0 {
+            eprintln!(
+                "ground raw:   {:<30} {:>14} bytes {:>5.1} %  {:>11} allocations",
+                name,
+                bytes,
+                100.0 * bytes as f64 / total.max(1) as f64,
+                n
+            );
+        }
+    }
 }
 
 // ----- sequential interner for phase C -------------------------------------
@@ -1574,19 +1836,45 @@ type CondAtoms = (Vec<(Sym, Vec<Sym>)>, Vec<(Sym, Vec<Sym>)>);
 /// its [`CondAtoms`]. Condition reads are NOT recorded as op reads: an
 /// undefined fluent in a condition means it simply won't fire.
 fn intern_cond(intern: &mut Interner, rc: &RCondEff) -> (CondEff, CondAtoms) {
-    let cond_pos: Vec<u32> = rc.cond_pos.iter().map(|k| intern.fact(k)).collect();
-    let cond_neg: Vec<u32> = rc.cond_neg.iter().map(|k| intern.fact(k)).collect();
+    intern_cond_parts(
+        intern,
+        rc.cond_pos.iter(),
+        rc.cond_neg.iter(),
+        &rc.cond_num,
+        rc.add.iter(),
+        rc.del.iter(),
+        &rc.num,
+    )
+}
+
+/// [`intern_cond`] over borrowed atoms, whatever holds them (a string-form
+/// row, or a packed row's atom-table entries). The intern ORDER is the
+/// contract -- condition, then adds, dels, numerics -- since first reference
+/// is what numbers a fact.
+fn intern_cond_parts<'a>(
+    intern: &mut Interner,
+    cond_pos: impl Iterator<Item = &'a Atom>,
+    cond_neg: impl Iterator<Item = &'a Atom>,
+    rc_cond_num: &[RawNumPre],
+    add: impl Iterator<Item = &'a Atom>,
+    del: impl Iterator<Item = &'a Atom>,
+    rc_num: &[RawNumEff],
+) -> (CondEff, CondAtoms) {
+    let cond_pos: Vec<u32> = cond_pos.map(|k| intern.fact(k)).collect();
+    let cond_neg: Vec<u32> = cond_neg.map(|k| intern.fact(k)).collect();
     let mut cond_num = Vec::new();
-    for (op, l, rr) in &rc.cond_num {
+    for (op, l, rr) in rc_cond_num {
         let mut rd = Vec::new();
         let lhs = intern.resolve_expr(l, &mut rd);
         let rhs = intern.resolve_expr(rr, &mut rd);
         cond_num.push(NumPre { op: *op, lhs, rhs });
     }
-    let cadd: Vec<u32> = rc.add.iter().map(|k| intern.fact(k)).collect();
-    let cdel: Vec<u32> = rc.del.iter().map(|k| intern.fact(k)).collect();
+    let add_atoms: Vec<Atom> = add.cloned().collect();
+    let del_atoms: Vec<Atom> = del.cloned().collect();
+    let cadd: Vec<u32> = add_atoms.iter().map(|k| intern.fact(k)).collect();
+    let cdel: Vec<u32> = del_atoms.iter().map(|k| intern.fact(k)).collect();
     let mut cnum = Vec::new();
-    for (op, fname, fargs, val) in &rc.num {
+    for (op, fname, fargs, val) in rc_num {
         let target = intern.fluent(fname, fargs);
         let mut rd = Vec::new();
         let value = intern.resolve_expr(val, &mut rd);
@@ -1605,7 +1893,7 @@ fn intern_cond(intern: &mut Interner, rc: &RCondEff) -> (CondEff, CondAtoms) {
             del: cdel,
             num: cnum,
         },
-        (rc.add.clone(), rc.del.clone()),
+        (add_atoms, del_atoms),
     )
 }
 
@@ -1934,6 +2222,9 @@ fn ground_v(
     // fixture: 197k of 211k candidates real) pay only the round overhead.
     // MCV stays active INSIDE each round's enumeration, and within-round
     // emission keeps the sort-back (the composition tests/mcv_ground.rs).
+    // The atom tables the candidate ops index (`RawOp::tab`), one per
+    // `ground_action` call that returned ops.
+    let mut tabs: Vec<Vec<Atom>> = Vec::new();
     let fixpoint_raws: Option<Vec<RawOp>> = if routed_fixpoint
         || (fixpoint && std::env::var("FF_NO_FIXPOINT_GROUND").is_err())
     {
@@ -1948,7 +2239,7 @@ fn ground_v(
         let mut per_action: Vec<Vec<RawOp>> = (0..n_actions).map(|_| Vec::new()).collect();
         let action_idx: Vec<usize> = (0..n_actions).collect();
         loop {
-            let chunks: Vec<Vec<RawOp>> = par::par_map(&action_idx, threads, |&ai| {
+            let chunks: Vec<RawChunk> = par::par_map(&action_idx, threads, |&ai| {
                 ground_action(
                     &domain.actions[ai],
                     &objects_of_type,
@@ -1964,8 +2255,13 @@ fn ground_v(
                 )
             });
             let mut new_atom = false;
-            for (ai, ops) in chunks.into_iter().enumerate() {
-                for op in ops {
+            for (ai, chunk) in chunks.into_iter().enumerate() {
+                let RawChunk { ops, atoms } = chunk;
+                if ops.is_empty() {
+                    continue;
+                }
+                let tab = tabs.len() as u32;
+                for mut op in ops {
                     let args: Vec<Sym> = op
                         .display
                         .split_whitespace()
@@ -1973,18 +2269,16 @@ fn ground_v(
                         .map(|s| s.to_string())
                         .collect();
                     emitted[ai].insert(args);
-                    for (p, a) in op
-                        .eff
-                        .add
-                        .iter()
-                        .chain(op.eff.cond.iter().flat_map(|ce| ce.add.iter()))
-                    {
+                    for id in op.add().iter().copied().chain(op.cond.adds()) {
+                        let (p, a) = &atoms[id as usize];
                         if add_predicates.contains(p) && reached.insert((p.clone(), a.clone())) {
                             new_atom = true;
                         }
                     }
+                    op.tab = tab;
                     per_action[ai].push(op);
                 }
+                tabs.push(atoms);
             }
             if !new_atom {
                 break;
@@ -2050,7 +2344,7 @@ fn ground_v(
         let idx1: Vec<usize> = (0..n_actions)
             .filter(|&i| gating_of[i].is_empty())
             .collect();
-        let chunks1: Vec<Vec<RawOp>> = par::par_map(&idx1, threads, |&ai| {
+        let chunks1: Vec<RawChunk> = par::par_map(&idx1, threads, |&ai| {
             ground_action(
                 &domain.actions[ai],
                 &objects_of_type,
@@ -2068,7 +2362,7 @@ fn ground_v(
         let idx2: Vec<usize> = (0..n_actions)
             .filter(|&i| !gating_of[i].is_empty())
             .collect();
-        let chunks2: Vec<Vec<RawOp>> = if idx2.is_empty() {
+        let chunks2: Vec<RawChunk> = if idx2.is_empty() {
             Vec::new()
         } else {
             // The join universe: init plus every atom stratum 1 produced on a
@@ -2078,14 +2372,10 @@ fn ground_v(
                 .flat_map(|&i| gating_of[i].iter().map(|(p, _)| p))
                 .collect();
             let mut join_atoms = init_atom_set.clone();
-            for ops in &chunks1 {
-                for op in ops {
-                    for (p, a) in op
-                        .eff
-                        .add
-                        .iter()
-                        .chain(op.eff.cond.iter().flat_map(|ce| ce.add.iter()))
-                    {
+            for chunk in &chunks1 {
+                for op in &chunk.ops {
+                    for id in op.add().iter().copied().chain(op.cond.adds()) {
+                        let (p, a) = &chunk.atoms[id as usize];
                         if gating_preds.contains(p) {
                             join_atoms.insert((p.clone(), a.clone()));
                         }
@@ -2110,7 +2400,7 @@ fn ground_v(
         };
         // Splice both strata back in original action order — the raw-op sequence
         // (and every downstream tie-break) is ordered exactly as unstratified.
-        let mut raw_chunks: Vec<Vec<RawOp>> = (0..n_actions).map(|_| Vec::new()).collect();
+        let mut raw_chunks: Vec<RawChunk> = (0..n_actions).map(|_| RawChunk::default()).collect();
         for (&ai, ops) in idx1.iter().zip(chunks1) {
             raw_chunks[ai] = ops;
         }
@@ -2125,7 +2415,16 @@ fn ground_v(
         if gwall.as_ref().is_some_and(|g| g.tripped()) {
             Vec::new()
         } else {
-            raw_chunks.into_iter().flatten().collect()
+            let mut all = Vec::with_capacity(raw_chunks.iter().map(|c| c.ops.len()).sum());
+            for RawChunk { ops, atoms } in raw_chunks {
+                let tab = tabs.len() as u32;
+                all.extend(ops.into_iter().map(|mut op| {
+                    op.tab = tab;
+                    op
+                }));
+                tabs.push(atoms);
+            }
+            all
         }
     };
     // A tripped wall discards the partial Phase B output WHOLESALE:
@@ -2182,6 +2481,7 @@ fn ground_v(
         }
         phase_stop(phase)
     };
+    raw_bytes_debug(&raws, &tabs);
     let n_easy = raws.iter().filter(|r| !r.multi).count();
     let n_hard = raws.iter().filter(|r| r.multi).count();
 
@@ -2202,9 +2502,11 @@ fn ground_v(
             }
         }
         let mut reads = Vec::new();
-        let pre_pos: Vec<u32> = r.pos.iter().map(|k| intern.fact(k)).collect();
-        let add: Vec<u32> = r.eff.add.iter().map(|k| intern.fact(k)).collect();
-        let del: Vec<u32> = r.eff.del.iter().map(|k| intern.fact(k)).collect();
+        let tab = &tabs[r.tab as usize];
+        let at = |k: &u32| &tab[*k as usize];
+        let pre_pos: Vec<u32> = r.pos().iter().map(|k| intern.fact(at(k))).collect();
+        let add: Vec<u32> = r.add().iter().map(|k| intern.fact(at(k))).collect();
+        let del: Vec<u32> = r.del().iter().map(|k| intern.fact(at(k))).collect();
         let mut pre_num = Vec::new();
         for (op, l, rr) in &r.num_pre {
             let lhs = intern.resolve_expr(l, &mut reads);
@@ -2212,7 +2514,7 @@ fn ground_v(
             pre_num.push(NumPre { op: *op, lhs, rhs });
         }
         let mut num_eff = Vec::new();
-        for (op, fname, fargs, val) in &r.eff.num {
+        for (op, fname, fargs, val) in &r.num {
             let target = intern.fluent(fname, fargs);
             if *op != AssignOp::Assign {
                 reads.push(target);
@@ -2229,20 +2531,29 @@ fn ground_v(
         // not make the operator illegal.
         let mut cond = Vec::new();
         let mut cond_atoms = Vec::new();
-        for rc in &r.eff.cond {
-            let (ce, atoms) = intern_cond(&mut intern, rc);
+        for i in 0..r.cond.len() {
+            let v = r.cond.row(i);
+            let (ce, atoms) = intern_cond_parts(
+                &mut intern,
+                v.cond_pos.iter().map(at),
+                v.cond_neg.iter().map(at),
+                v.cond_num,
+                v.add.iter().map(at),
+                v.del.iter().map(at),
+                v.num,
+            );
             cond.push(ce);
             cond_atoms.push(atoms);
         }
         mids.push(MidOp {
             display: r.display.clone(),
             pre_pos,
-            neg: r.neg.clone(),
+            neg: r.neg().iter().map(|k| at(k).clone()).collect(),
             pre_num,
             add,
             del,
-            add_atoms: r.eff.add.clone(),
-            del_atoms: r.eff.del.clone(),
+            add_atoms: r.add().iter().map(|k| at(k).clone()).collect(),
+            del_atoms: r.del().iter().map(|k| at(k).clone()).collect(),
             num_eff,
             reads,
             cond,
@@ -2251,6 +2562,7 @@ fn ground_v(
         });
     }
     drop(raws);
+    drop(tabs);
 
     if let Some(stop) = phase_wall("interning") {
         return stop;
@@ -2571,8 +2883,17 @@ fn ground_v(
             neg_atoms.insert(a.clone());
         }
     }
+    // In SORTED order (0.32 Lane G). This walked the `HashSet` itself, whose
+    // order is a fresh random draw every process: the complementary facts
+    // were numbered differently on every run, so one binary grounded one
+    // problem into a different task each time (caldera 1: three runs, three
+    // fingerprints under `FF_GROUND_DEBUG`). Every id-order tie-break in
+    // search inherited the draw. Sorted is one of the orders it could
+    // already take, and the only one that is the same twice.
+    let mut neg_sorted: Vec<&(Sym, Vec<Sym>)> = neg_atoms.iter().collect();
+    neg_sorted.sort_unstable();
     let mut neg_fact: HashMap<(Sym, Vec<Sym>), u32> = HashMap::new();
-    for a in &neg_atoms {
+    for a in neg_sorted {
         let id = intern.fact_names.len() as u32;
         let disp = if a.1.is_empty() {
             format!("(NOT ({}))", a.0)
@@ -3501,7 +3822,7 @@ fn ground_v(
     let pre_pos = pre_pos.finish();
     let (succ_by_fact, succ_always) =
         crate::packed::build_succ(&pre_pos, n_facts_packed, n_reach_actions);
-    Outcome::Task(PackedTask {
+    let task = PackedTask {
         n_facts: n_facts_packed,
         words,
         n_ops: n_reach_actions,
@@ -3548,7 +3869,74 @@ fn ground_v(
         n_reach_facts,
         n_reach_actions,
         n_relevant_fluents,
-    })
+    };
+    task_fingerprint_debug(&task);
+    Outcome::Task(task)
+}
+
+/// THE GROUNDED TASK'S FINGERPRINT (0.32 Lane G, `FF_GROUND_DEBUG=1`): one
+/// hash over everything search reads -- fact names in id order, op names in
+/// op order, every CSR column, the conditional rows, init, goal. Two builds
+/// that print the same line grounded the same task byte for byte; this is
+/// what a grounder change that claims "byte-identical" is held to
+/// (`benchmarks/ground-diff.py`). Never affects the grounding.
+fn task_fingerprint_debug(t: &PackedTask) {
+    if std::env::var("FF_GROUND_DEBUG").is_err() {
+        return;
+    }
+    use std::fmt::Write as _;
+    use std::hash::{Hash, Hasher};
+    // A fixed-key SipHash: the same bytes hash the same in every process.
+    #[allow(deprecated)]
+    struct H(std::hash::SipHasher);
+    impl std::fmt::Write for H {
+        fn write_str(&mut self, s: &str) -> std::fmt::Result {
+            self.0.write(s.as_bytes());
+            Ok(())
+        }
+    }
+    #[allow(deprecated)]
+    let mut h = H(std::hash::SipHasher::new());
+    (t.n_facts, t.n_ops, t.words).hash(&mut h.0);
+    t.fact_names.hash(&mut h.0);
+    t.op_display.hash(&mut h.0);
+    for c in [
+        &t.pre_pos,
+        &t.add,
+        &t.del,
+        &t.add_by_fact,
+        &t.succ_by_fact,
+        &t.neff_by_fluent,
+    ] {
+        c.flat.hash(&mut h.0);
+        c.off.hash(&mut h.0);
+    }
+    t.succ_always.hash(&mut h.0);
+    t.pre_num.off.hash(&mut h.0);
+    t.num_eff.off.hash(&mut h.0);
+    t.cond.off.hash(&mut h.0);
+    t.monitored.hash(&mut h.0);
+    t.init_bits.hash(&mut h.0);
+    t.goal_pos.hash(&mut h.0);
+    t.fluent_names.hash(&mut h.0);
+    t.relevant_fluent.hash(&mut h.0);
+    let _ = write!(
+        h,
+        "{:?}{:?}{:?}{:?}{:?}{:?}{:?}",
+        t.pre_num.flat, t.num_eff.flat, t.cond.flat, t.shared_cond, t.goal_num, t.fv0, t.fdef0
+    );
+    eprintln!(
+        "ground task: {} ops, {} facts, {} conditional-effect rows, fingerprint {:016x}",
+        t.n_ops,
+        t.n_facts,
+        t.cond.flat.len(),
+        h.0.finish()
+    );
+    // `FF_GROUND_DEBUG=exit`: the process ends here, at its first grounded
+    // task -- a differential over a corpus pays for grounding only.
+    if std::env::var("FF_GROUND_DEBUG").is_ok_and(|v| v == "exit") {
+        std::process::exit(0);
+    }
 }
 
 // re-export for the heuristic/search modules

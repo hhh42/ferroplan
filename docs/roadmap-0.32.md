@@ -265,6 +265,62 @@ landscape-2026 ranked third — lazy or partial grounding inside the
 current architecture — and only on a receipt that names cells (2) and
 (3) cannot reach.
 
+**(1) DONE 2026-12-03: the profile, and it names the field.** Not a heap
+profiler (dhat ran a 4 s grounding past 10 minutes and was dropped): a
+walk over what Phase B's candidate ops own, by field, under
+`FF_GROUND_DEBUG=1` (`ground raw:`). Caldera 3: **2,098,705 candidate
+ops, 10.2M conditional-effect rows, 8.4 GB owned in 235M allocations —
+for a task of 8,497 ops.** By field (caldera 1, the same shape at a
+seventh the size): positive-precondition atoms 44 %, the conditional
+rows' vectors 17 %, their condition atoms 14 %, their add/del atoms
+13 %. Every atom was its own `(String, Vec<String>)`. So the suspect was
+half right: the conditional rows are 45 %, and the other half is the
+plain preconditions; and the count behind both is candidates the
+reachability pass then throws away (247 candidates a surviving op).
+
+**(2) DONE 2026-12-03: the fat field packed.** A candidate op's atoms
+are `u32` indexes into its enumeration's atom table, `pos | neg | add |
+del` in one vector, and its conditional rows one literal stream and a
+24-byte row each (`RawOp`, `CondRows`, `AtomIntern` in `ground.rs`).
+Caldera 1's candidates: 1,177 MB in 32.9M allocations → 149 MB in 1.06M;
+peak resident 2.55 → 1.34 GB, 5.7 → 3.5 s. Phase C still interns by
+walking the ops in order, so nothing downstream moves: **856 of 856
+corpus cells that ground inside 10 s ground to the same fingerprint as
+the pre-change build** (`benchmarks/ground-diff.py`, the first three
+instances of every variant; four more cells grounded in one build and
+ran out of wall in the other, none grounded to two different tasks).
+The hatch is not a knob: keeping the string layout alive behind one
+means two copies of Phase B and Phase C. It is the differential — the
+oracle is the previous commit's binary, and the fingerprint is what
+"byte-identical" is held to. What is left of the peak is Phase C's own
+copies (`MidOp`, then `FinalOp`: every candidate again, twice, with
+string atoms and six vectors a conditional row) — step (2b), below.
+
+**Found on the way: the grounder was not a function.** The differential
+needs an oracle that agrees with itself, and the old build did not: the
+complementary `(NOT (p))` facts were numbered by walking a std
+`HashSet`, a fresh random order every process. One binary grounded
+caldera 1 into three differently-numbered tasks in three runs. Every
+search tie-break that falls back on fact-id order inherited the draw, on
+every domain with a negative precondition — a source of run-to-run
+difference under every first-attempt-versus-re-check comparison the cuts
+have published, of unknown size. Fixed (sorted order; fixture
+`ground_det.rs`, which fails on the old grounder); the size is a
+question for `night32`, not a claim.
+
+**The first receipt on the class** (`probes-0.32/ground/route-probe.log`,
+the pre-change build, both enumeration routes at the board wall): the
+reached-restricted **fixpoint** enumeration the engine has had since
+0.12 grounds caldera 3 / 4 / 5 / 6 in 0.9–2.9 s where the plain route
+takes 44–60 s (and loses two of the four), and organic-synthesis 6 in
+0.3 s where the plain route ran 249 s under a 60 s wall. It is switched
+off below a 1e13 typed product because it changes fact-id order on
+instances the boards already solve (0.22). So step (4)'s question —
+partial grounding inside the architecture — is not whether, it is the
+gate: `route-audit.py` grounds the whole corpus under both routes to
+say where the two agree, and what a gate would cut on. Folding is a
+different animal: neither route finishes enumerating instance 2 in 60 s.
+
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
 **Kill:** the profile names no field above a quarter of resident bytes
