@@ -1,0 +1,15 @@
+night sample agreement: <= 3 a variant, 300 resamples a transition
+engines: 0.26=03a17198744b, 0.27=86302e06d81b, 0.28=89cfdc5f06ed, 0.29=7fdf185b91e6, 0.30p=16b920134c1a, 0.30=b02061eded16, 0.31p=9df84587d93c, 0.31=41fdc5f16d38
+
+transition     cells   full bank/first   band bank/first  sign  P bank/first    even bank/first  sign  P bank/first
+0.28 -> 0.29    1005          +90/+118           +18/+21   y/y     1.00/1.00            +16/+15   y/y     1.00/1.00  
+0.29 -> 0.30p   1006            +5/-16             -3/-4   N/y     0.32/0.76              -2/+3   N/N     0.59/0.57  
+0.29 -> 0.30    1006           +11/-72            +2/-15   y/y     0.75/1.00              +1/-6   y/y     0.81/0.99  
+0.30p -> 0.30   1003            +6/-56             +5/-8   y/y     0.76/1.00              +3/-9   y/y     0.62/0.97  
+0.30 -> 0.31p   1001         +158/+198           +36/+42   y/y     1.00/1.00            +28/+32   y/y     1.00/1.00  
+0.30 -> 0.31    1001          +131/+17            +28/+1   y/y     1.00/0.40             +21/+0   y/N     1.00/0.64  
+0.31p -> 0.31    946          -27/-181            -7/-54   y/y     1.00/1.00             -7/-32   y/y     0.89/1.00  
+0.29 -> 0.31    1006          +142/-55           +29/-12   y/y     1.00/0.98             +22/-6   y/y     1.00/0.73  
+
+band: the sample's sign matched the full sweep's on 15 of 16 reads
+even: the sample's sign matched the full sweep's on 13 of 16 reads

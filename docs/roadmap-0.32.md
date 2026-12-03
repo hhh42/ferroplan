@@ -155,6 +155,29 @@ dead** (the instrument's own number).
    held-out agreement against the full cut31 rows published before
    anything is read on it (the estimator's own receipt: how often the
    sample's sign matched the 8,444's on 0.29 → 0.30 → 0.31).
+   **DONE 2026-12-03: `night32`, 635 rows → 954 cells on all 32 boards,
+   9.7 child-hours by 0.31.0's own walls.** Not the even spread: an
+   even ≤ 3 a variant spends most of its cells on instances every engine
+   solves or none does. `matrix-sample.py --night` picks each variant's
+   cells from its **frontier band** — from the last instance every band
+   engine solved on every board on its first attempt to the first none
+   ever banked, one wider each side (band engines: the four swept before
+   the read, here 0.28 / 0.29 / 0.30 / 0.31). ≤ 12 a domain is 4,625
+   cells and 41 h; ≤ 3 from the band is the night.
+   **Its receipt** (`night-agreement.py`,
+   `probes-0.32/night32/agreement.txt`; each sample built without the
+   engine it is read on): the sample's sign matched the full 8,444's on
+   **15 of 16** reads over eight transitions and both estimators (the
+   even ≤ 3 spread: 13 of 16). The one miss is 0.29 → 0.30p banked, a
+   full delta of **+5**. What it can and cannot call: every full delta
+   of |27| or more was signed right by the sample and by 98–100 % of 300
+   random in-band resamples, except 0.30 → 0.31 first-attempt (+17 full,
+   +1 sample, 40 % of resamples) — the delta 0.31's own interval already
+   refused to sign. Under |20| the sample is a coin (32–76 %). So:
+   `night32` signs a change the full sweep would put at about ±30 cells
+   or more, and says nothing about a smaller one. The preference boards
+   are thin in it (8–13 cells each: their bands are narrow because their
+   cells are solved and differ in metric); Lane P reads its own cells.
 0.7 **What the cut31 re-sweep owed the instrument** (added 2026-12-02).
    (a) **A sweep that cannot write its log exits.** Pid 46667 hung ~22 h
    on 11-25: its stdout on the USB volume was revoked (drop + remount)
