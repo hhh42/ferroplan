@@ -735,12 +735,85 @@ impl RawOp {
     }
 }
 
+/// A join literal: predicate and argument terms.
+type JoinLit = (Sym, Vec<Term>);
+/// Per parameter of one action: object -> its indexes in the parameter's
+/// restricted domain.
+type DomPos = Vec<FxHashMap<Sym, Vec<u32>>>;
+
+/// Put one action's ops -- one fixpoint round's, from several literal passes
+/// -- in the order ONE enumeration emits them: row-major over the
+/// parameters' restricted domains. `pos[p]` maps an object to its indexes in
+/// parameter `p`'s domain.
+///
+/// Indexes, plural: a domain may list an object twice (pathways'
+/// per-instance domains declare a constant the problem declares again), and
+/// the enumeration then emits that binding once per copy, each at its own
+/// place in the order. An op's binding is read off its display, which
+/// cannot say which copy it was; but all of a binding's ops come from one
+/// pass, in order, so the `t`-th of them is copy `t / c` (`c` ops a copy:
+/// the binding's DNF conjuncts), and the copies run in row-major order
+/// over the index lists. Stable, so a copy's conjuncts stay in DNF order.
+fn in_binding_order(ops: Vec<RawOp>, n_params: usize, pos: &DomPos) -> Vec<RawOp> {
+    let order: Vec<usize> = {
+        let args: Vec<Vec<&str>> = ops
+            .iter()
+            .map(|op| {
+                let words: Vec<&str> = op.display.split_whitespace().collect();
+                words[words.len().saturating_sub(n_params)..].to_vec()
+            })
+            .collect();
+        let mut total: FxHashMap<&[&str], u32> = FxHashMap::default();
+        for a in &args {
+            *total.entry(a.as_slice()).or_default() += 1;
+        }
+        let mut seen: FxHashMap<&[&str], u32> = FxHashMap::default();
+        let keys: Vec<Vec<u32>> = args
+            .iter()
+            .map(|a| {
+                let t = {
+                    let e = seen.entry(a.as_slice()).or_default();
+                    *e += 1;
+                    *e - 1
+                };
+                let lists: Vec<&[u32]> = a
+                    .iter()
+                    .zip(pos)
+                    .map(|(w, m)| m.get(*w).map(Vec::as_slice).unwrap_or(&[]))
+                    .collect();
+                let copies: u32 = lists.iter().map(|l| l.len().max(1) as u32).product();
+                let per_copy = (total[a.as_slice()] / copies).max(1);
+                let mut copy = t / per_copy;
+                let mut key = vec![u32::MAX; lists.len()];
+                for p in (0..lists.len()).rev() {
+                    let l = lists[p];
+                    if !l.is_empty() {
+                        key[p] = l[copy as usize % l.len()];
+                        copy /= l.len() as u32;
+                    }
+                }
+                key
+            })
+            .collect();
+        let mut order: Vec<usize> = (0..ops.len()).collect();
+        order.sort_by(|&x, &y| keys[x].cmp(&keys[y]));
+        order
+    };
+    let mut slots: Vec<Option<RawOp>> = ops.into_iter().map(Some).collect();
+    order
+        .into_iter()
+        .map(|i| slots[i].take().expect("a permutation"))
+        .collect()
+}
+
 /// What one `ground_action` call returns: its candidate ops and the atom
 /// table they index.
 #[derive(Default)]
 struct RawChunk {
     ops: Vec<RawOp>,
     atoms: Vec<Atom>,
+    /// The enumeration passed its binding cap and stopped: no ops.
+    capped: bool,
 }
 
 /// The armed wall, shared across Phase B's parallel workers (0.22
@@ -851,6 +924,13 @@ impl GroundWall {
 struct WallTick<'a> {
     wall: Option<&'a GroundWall>,
     n: u32,
+    /// Bindings this enumeration may still hand out (`u64::MAX`: no cap).
+    /// The overflow route's meter (0.32 Lane G): an enumeration that would
+    /// pass it stops and says so in `capped`, the way a tripped wall stops
+    /// one -- its partial output is discarded whole, so where it stopped
+    /// never shapes a task.
+    cap: u64,
+    capped: bool,
 }
 
 impl WallTick<'_> {
@@ -862,6 +942,17 @@ impl WallTick<'_> {
     // next to one binding's DNF work and bounds the overrun by 256 of them.
     // Deterministic either way: a trip discards the partial output whole.
     const STRIDE: u32 = 256;
+
+    /// One more binding: `true` when the cap is spent (and stays spent).
+    #[inline]
+    fn over_cap(&mut self) -> bool {
+        if self.cap == 0 {
+            self.capped = true;
+            return true;
+        }
+        self.cap -= 1;
+        false
+    }
 
     #[inline]
     fn tripped(&mut self) -> bool {
@@ -1298,6 +1389,9 @@ fn for_each_binding(
                     return false;
                 }
                 if j == order.len() {
+                    if tick.over_cap() {
+                        return false;
+                    }
                     out.push(idx.to_vec());
                     return true;
                 }
@@ -1389,6 +1483,9 @@ fn for_each_binding(
                 tick,
                 &mut survivors,
             );
+            if tick.capped {
+                return; // over the cap: the caller discards the output wholesale
+            }
             // SORT BACK to declaration row-major: emission — and with it the
             // RawOp stream and the fact-intern order — is byte-identical to
             // the plain product's.
@@ -1427,6 +1524,9 @@ fn for_each_binding(
             return false;
         }
         if k == params.len() {
+            if tick.over_cap() {
+                return false;
+            }
             f(binding);
             return true;
         }
@@ -1533,6 +1633,8 @@ fn ground_action(
     skip_bindings: Option<&FxHashSet<Vec<Sym>>>,
     wall: Option<&GroundWall>,
     mcv_threshold: Option<f64>,
+    // Bindings this call may hand out (`u64::MAX`: no cap); see `WallTick::cap`.
+    cap: u64,
 ) -> RawChunk {
     let static_lits = static_top_atoms(&action.precond, add_predicates);
     let param_vars: Vec<Sym> = action.params.iter().map(|(v, _)| v.clone()).collect();
@@ -1554,7 +1656,12 @@ fn ground_action(
     join_lits.extend(extra_join_lits.iter().cloned());
     let mut out = Vec::new();
     let mut tab = AtomIntern::default();
-    let mut tick = WallTick { wall, n: 0 };
+    let mut tick = WallTick {
+        wall,
+        n: 0,
+        cap,
+        capped: false,
+    };
     for_each_binding(
         &action.params,
         &domains,
@@ -1646,9 +1753,16 @@ fn ground_action(
             }
         },
     );
+    if tick.capped {
+        return RawChunk {
+            capped: true,
+            ..Default::default()
+        };
+    }
     RawChunk {
         ops: out,
         atoms: tab.finish(),
+        capped: false,
     }
 }
 
@@ -2225,72 +2339,194 @@ fn ground_v(
     // The atom tables the candidate ops index (`RawOp::tab`), one per
     // `ground_action` call that returned ops.
     let mut tabs: Vec<Vec<Atom>> = Vec::new();
-    let fixpoint_raws: Option<Vec<RawOp>> = if routed_fixpoint
-        || (fixpoint && std::env::var("FF_NO_FIXPOINT_GROUND").is_err())
-    {
+    // SEMI-NAIVE ROUNDS (0.32 Lane G; `FF_NO_SEMINAIVE=1` is the hatch). A
+    // round used to re-enumerate every action against everything reached
+    // and throw away the bindings it had already emitted: the work was
+    // rounds x task, and a chain domain has many rounds (openstacks 29:
+    // 0.8 s on the plain route, 13.7 s here). A binding that is NEW in a
+    // round must match at least one of its gating literals against an atom
+    // that was new in the round before, so from round two on each action
+    // is enumerated once per gating literal with THAT literal joined
+    // against the new atoms only -- they sit in the join set a second time
+    // under a marked predicate name no PDDL can spell, and the literal is
+    // renamed to it -- and every other literal against everything reached.
+    // The round's new ops are then put in binding order (row-major over
+    // the restricted domains), which is the order the full re-enumeration
+    // emitted them in: the op stream is the same, op for op.
+    let run_fixpoint = |tabs: &mut Vec<Vec<Atom>>| -> Vec<RawOp> {
+        const MARK: &str = "\u{1}new ";
+        let semi = std::env::var("FF_NO_SEMINAIVE").is_err();
         let dyn_lits: Vec<Vec<(Sym, Vec<Term>)>> = domain
             .actions
             .iter()
             .map(|a| gating_top_atoms(&a.precond, &add_predicates))
             .collect();
+        // Everything reached, plus (semi-naive) the last round's new atoms
+        // again under the marked name.
         let mut reached = init_atom_set.clone();
+        let mut delta: Vec<Atom> = Vec::new();
         let mut emitted: Vec<FxHashSet<Vec<Sym>>> =
             (0..n_actions).map(|_| FxHashSet::default()).collect();
         let mut per_action: Vec<Vec<RawOp>> = (0..n_actions).map(|_| Vec::new()).collect();
-        let action_idx: Vec<usize> = (0..n_actions).collect();
+        // Per action, per parameter: object -> its index in the restricted
+        // domain (the binding order's key). Built on the first round that
+        // needs it.
+        let mut dom_pos: Option<Vec<DomPos>> = None;
+        let mut round = 0usize;
         loop {
-            let chunks: Vec<RawChunk> = par::par_map(&action_idx, threads, |&ai| {
+            round += 1;
+            // Incremental only while the new atoms are a small part of what
+            // is reached: when most of it is new, one literal pass per
+            // gating literal finds every binding several times over and the
+            // full round is the cheaper one (caldera 12, 924k ops in a few
+            // fat rounds: 11.8 s by full rounds, 15.2 s incrementally). The
+            // two give the same ops in the same order, so a round is free
+            // to choose.
+            let incremental = semi && round > 1 && delta.len() * 4 < reached.len();
+            // One job per action -- or, incrementally, per (action, gating
+            // literal whose predicate gained an atom last round).
+            let jobs: Vec<(usize, Vec<JoinLit>)> = if !incremental {
+                (0..n_actions)
+                    .map(|ai| (ai, dyn_lits[ai].clone()))
+                    .collect()
+            } else {
+                let new_preds: HashSet<&Sym> = delta.iter().map(|(p, _)| p).collect();
+                let mut jobs = Vec::new();
+                for (ai, lits) in dyn_lits.iter().enumerate() {
+                    for i in 0..lits.len() {
+                        if new_preds.contains(&lits[i].0) {
+                            let mut marked = lits.clone();
+                            marked[i].0 = format!("{MARK}{}", marked[i].0);
+                            jobs.push((ai, marked));
+                        }
+                    }
+                }
+                jobs
+            };
+            let chunks: Vec<RawChunk> = par::par_map(&jobs, threads, |(ai, lits)| {
                 ground_action(
-                    &domain.actions[ai],
+                    &domain.actions[*ai],
                     &objects_of_type,
                     &init_unary,
                     &reached,
                     &add_predicates,
                     &del_predicates,
-                    &dyn_lits[ai],
+                    lits,
                     dnf_static,
-                    Some(&emitted[ai]),
+                    Some(&emitted[*ai]),
                     gwall.as_ref(),
                     mcv_threshold,
+                    u64::MAX,
                 )
             });
-            let mut new_atom = false;
-            for (ai, chunk) in chunks.into_iter().enumerate() {
-                let RawChunk { ops, atoms } = chunk;
+            let mut next_delta: Vec<Atom> = Vec::new();
+            let mut round_ops: Vec<Vec<RawOp>> = (0..n_actions).map(|_| Vec::new()).collect();
+            for ((ai, _), chunk) in jobs.iter().zip(chunks) {
+                let ai = *ai;
+                let RawChunk { ops, atoms, .. } = chunk;
                 if ops.is_empty() {
                     continue;
                 }
                 let tab = tabs.len() as u32;
+                // The binding is the display's LAST `n` words. (It was "all
+                // but the first" until 0.32, which is not the binding when
+                // the action's own name has a space in it: such an op was
+                // never recognised as emitted, and came out once a round --
+                // pathways-metric-time grounded every op twice.)
+                let n_params = domain.actions[ai].params.len();
+                // Bindings first emitted by THIS chunk: a binding's DNF
+                // conjuncts are several ops with one binding, and all of
+                // them are kept; the same binding from a later literal's
+                // pass is a repeat, and none are.
+                let mut fresh: FxHashSet<Vec<Sym>> = FxHashSet::default();
                 for mut op in ops {
-                    let args: Vec<Sym> = op
-                        .display
-                        .split_whitespace()
-                        .skip(1)
+                    let words: Vec<&str> = op.display.split_whitespace().collect();
+                    let args: Vec<Sym> = words[words.len().saturating_sub(n_params)..]
+                        .iter()
                         .map(|s| s.to_string())
                         .collect();
-                    emitted[ai].insert(args);
+                    if !fresh.contains(&args) {
+                        if !emitted[ai].insert(args.clone()) {
+                            continue;
+                        }
+                        fresh.insert(args);
+                    }
                     for id in op.add().iter().copied().chain(op.cond.adds()) {
                         let (p, a) = &atoms[id as usize];
                         if add_predicates.contains(p) && reached.insert((p.clone(), a.clone())) {
-                            new_atom = true;
+                            next_delta.push((p.clone(), a.clone()));
                         }
                     }
                     op.tab = tab;
-                    per_action[ai].push(op);
+                    round_ops[ai].push(op);
                 }
                 tabs.push(atoms);
             }
-            if !new_atom {
+            for (ai, mut ops) in round_ops.into_iter().enumerate() {
+                if incremental && !ops.is_empty() {
+                    let pos = dom_pos.get_or_insert_with(|| {
+                        domain
+                            .actions
+                            .iter()
+                            .map(|a| {
+                                let sl = static_top_atoms(&a.precond, &add_predicates);
+                                restricted_domains(a, &objects_of_type, &init_unary, &sl)
+                                    .iter()
+                                    .map(|d| {
+                                        let mut m: FxHashMap<Sym, Vec<u32>> = FxHashMap::default();
+                                        for (i, o) in d.iter().enumerate() {
+                                            m.entry(o.clone()).or_default().push(i as u32);
+                                        }
+                                        m
+                                    })
+                                    .collect()
+                            })
+                            .collect()
+                    });
+                    ops = in_binding_order(ops, domain.actions[ai].params.len(), &pos[ai]);
+                }
+                per_action[ai].extend(ops);
+            }
+            if next_delta.is_empty() {
                 break;
             }
+            if semi {
+                for (p, a) in delta.drain(..) {
+                    reached.remove(&(format!("{MARK}{p}"), a));
+                }
+                for (p, a) in &next_delta {
+                    reached.insert((format!("{MARK}{p}"), a.clone()));
+                }
+            }
+            delta = next_delta;
         }
-        Some(per_action.into_iter().flatten().collect::<Vec<RawOp>>())
-    } else {
-        None
+        per_action.into_iter().flatten().collect::<Vec<RawOp>>()
     };
-    let raws: Vec<RawOp> = if let Some(r) = fixpoint_raws {
-        r
-    } else {
+    let fix_on = std::env::var("FF_NO_FIXPOINT_GROUND").is_err();
+    let fixpoint_raws: Option<Vec<RawOp>> =
+        (routed_fixpoint || (fixpoint && fix_on)).then(|| run_fixpoint(&mut tabs));
+    // THE OVERFLOW ROUTE (0.32 Lane G). The plain enumeration keeps every
+    // binding its static literals admit; the reachability pass then keeps
+    // the few that can ever fire -- caldera 3 keeps 2.1M candidates for
+    // 8,497 ops, 44 s and 8 GB before it has a task. The fixpoint
+    // enumeration above joins on what is REACHED and grounds that task in a
+    // second, but it numbers facts by its own first references and orders
+    // an action's ops by the round they became reachable in, so it cannot
+    // simply be the default: every task the boards solve would be searched
+    // in a different order. So the plain route runs first, as always, under
+    // a candidate meter: a task under `FF_FIXPOINT_CANDIDATES` (250,000)
+    // bindings an action and in all is grounded exactly as before, byte for
+    // byte. One that overflows is abandoned and grounded by the fixpoint
+    // enumeration instead. Counts decide, never the clock: deterministic.
+    // `FF_NO_FIXPOINT_OVERFLOW=1` is the hatch.
+    let overflow_cap: Option<u64> = (!fixpoint
+        && !validate
+        && !stratified
+        && fix_on
+        && std::env::var("FF_NO_FIXPOINT_OVERFLOW").is_err())
+    .then(|| env_f64("FF_FIXPOINT_CANDIDATES", 250_000.0) as u64);
+    // The plain enumeration; `None` when it passed `cap` (see above).
+    let run_plain = |cap: u64, tabs: &mut Vec<Vec<Atom>>| -> Option<Vec<RawOp>> {
         let strat_on = stratified && std::env::var("FF_NO_STRAT_GROUND").is_err();
         let mut gating_of: Vec<Vec<(Sym, Vec<Term>)>> = vec![Vec::new(); n_actions];
         if strat_on {
@@ -2357,8 +2593,14 @@ fn ground_v(
                 None,
                 gwall.as_ref(),
                 mcv_threshold,
+                cap,
             )
         });
+        if chunks1.iter().any(|c| c.capped)
+            || chunks1.iter().map(|c| c.ops.len() as u64).sum::<u64>() > cap
+        {
+            return None;
+        }
         let idx2: Vec<usize> = (0..n_actions)
             .filter(|&i| !gating_of[i].is_empty())
             .collect();
@@ -2395,9 +2637,13 @@ fn ground_v(
                     None,
                     gwall.as_ref(),
                     mcv_threshold,
+                    cap,
                 )
             })
         };
+        if chunks2.iter().any(|c| c.capped) {
+            return None;
+        }
         // Splice both strata back in original action order — the raw-op sequence
         // (and every downstream tie-break) is ordered exactly as unstratified.
         let mut raw_chunks: Vec<RawChunk> = (0..n_actions).map(|_| RawChunk::default()).collect();
@@ -2413,10 +2659,10 @@ fn ground_v(
         // the wall the workers had already seen -- for output the check
         // just below discards whole.
         if gwall.as_ref().is_some_and(|g| g.tripped()) {
-            Vec::new()
+            Some(Vec::new())
         } else {
             let mut all = Vec::with_capacity(raw_chunks.iter().map(|c| c.ops.len()).sum());
-            for RawChunk { ops, atoms } in raw_chunks {
+            for RawChunk { ops, atoms, .. } in raw_chunks {
                 let tab = tabs.len() as u32;
                 all.extend(ops.into_iter().map(|mut op| {
                     op.tab = tab;
@@ -2424,8 +2670,30 @@ fn ground_v(
                 }));
                 tabs.push(atoms);
             }
-            all
+            Some(all)
         }
+    };
+    let route_dbg = |what: &str| {
+        if std::env::var("FF_GROUND_DEBUG").is_ok() || std::env::var("FF_WALL_DEBUG").is_ok() {
+            eprintln!("ground route: {what}");
+        }
+    };
+    let raws: Vec<RawOp> = match (fixpoint_raws, overflow_cap) {
+        (Some(r), _) => r,
+        (None, None) => run_plain(u64::MAX, &mut tabs).unwrap_or_default(),
+        (None, Some(n)) => match run_plain(n, &mut tabs) {
+            Some(r) => r,
+            None => {
+                tabs.clear();
+                let r = run_fixpoint(&mut tabs);
+                route_dbg(&format!(
+                    "fixpoint, on overflow (the plain enumeration passed {n} candidates; \
+                     the reached-restricted one kept {})",
+                    r.len()
+                ));
+                r
+            }
+        },
     };
     // A tripped wall discards the partial Phase B output WHOLESALE:
     // the abort point depends on scheduling, and a task shaped by it
@@ -3932,6 +4200,16 @@ fn task_fingerprint_debug(t: &PackedTask) {
         t.cond.flat.len(),
         h.0.finish()
     );
+    // `FF_GROUND_DEBUG=ops`: the op stream and the fact table, in order --
+    // what two fingerprints that differ are diffed on.
+    if std::env::var("FF_GROUND_DEBUG").is_ok_and(|v| v == "ops") {
+        for (i, d) in t.op_display.iter().enumerate() {
+            eprintln!("ground op {i}: {d}");
+        }
+        for (i, f) in t.fact_names.iter().enumerate() {
+            eprintln!("ground fact {i}: {f}");
+        }
+    }
     // `FF_GROUND_DEBUG=exit`: the process ends here, at its first grounded
     // task -- a differential over a corpus pays for grounding only.
     if std::env::var("FF_GROUND_DEBUG").is_ok_and(|v| v == "exit") {
@@ -3964,7 +4242,12 @@ mod sort_survivors_tests {
             .collect();
         let mut want = v.clone();
         want.sort_unstable();
-        let mut tick = WallTick { wall: None, n: 0 };
+        let mut tick = WallTick {
+            wall: None,
+            n: 0,
+            cap: u64::MAX,
+            capped: false,
+        };
         assert!(sort_survivors(&mut v, &mut tick));
         assert_eq!(v, want);
     }
@@ -3983,6 +4266,8 @@ mod sort_survivors_tests {
         let mut tick = WallTick {
             wall: Some(&wall),
             n: 0,
+            cap: u64::MAX,
+            capped: false,
         };
         assert!(!sort_survivors(&mut v, &mut tick));
     }

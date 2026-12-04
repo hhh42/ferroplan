@@ -321,6 +321,50 @@ gate: `route-audit.py` grounds the whole corpus under both routes to
 say where the two agree, and what a gate would cut on. Folding is a
 different animal: neither route finishes enumerating instance 2 in 60 s.
 
+**(4) BUILT 2026-12-03, NOT YET JUDGED: the overflow route.** The audit
+was stopped at 222 instances (a 7 h run) once it had said what a gate
+needs: on a dense domain the fixpoint route was the slow one
+(openstacks 29: 0.8 s plain, 13.7 s by rounds), it grounded
+pathways-metric-time's ops twice, and half the instances it grounds the
+same size it numbers differently. Three changes, each pinned:
+- **The rounds are semi-naive.** A round re-enumerated every action
+  against everything reached; from round two an action is enumerated
+  once per gating literal, that literal joined against the last round's
+  new atoms only (they sit in the join set again under a marked
+  predicate name), unless most of what is reached is new. The op stream
+  is the full rounds', in order — 858 of 858 corpus cells that both
+  ground inside 20 s on the forced route have one fingerprint, and
+  thirteen more now ground where full rounds ran out (openstacks-2014,
+  folding 1 and 2). Openstacks 29: 10.5 → 1.1 s. `FF_NO_SEMINAIVE=1`.
+- **An op is emitted once.** The emitted-binding check read the binding
+  as "the display minus its first word", which is not the binding when
+  the action's name has a space in it.
+- **The route.** The plain enumeration runs first, as always, under a
+  candidate meter (`FF_FIXPOINT_CANDIDATES`, 250,000). Under it nothing
+  moves, byte for byte (`ground_route.rs`; `ground-diff.py` against the
+  packed build). Over it the enumeration is abandoned and the fixpoint
+  one grounds the task: caldera 1 4.2 → 1.3 s, caldera 3 38 → 1.9 s,
+  caldera 4 and 6 unsolved → solved in 2.4 and 5.9 s, organic-synthesis
+  optimal 1 and 2 ground at all. `FF_NO_FIXPOINT_OVERFLOW=1`.
+  Two things tried and dropped: a "take it only if it is four times
+  smaller" test (it compared against a truncated count, and sent caldera
+  7 — 99,745 real ops, 2 s by rounds — back to a plain enumeration that
+  never finishes), and re-sorting the route's ops into the plain
+  enumeration's order (caldera 4: 2.4 s in round order, 24.9 s re-sorted;
+  caldera 6: 5.9 s against 56.6 s — round order is the order the ops
+  became reachable in, and search likes it).
+
+**What it costs, and why it is not judged yet.** A re-routed task has
+the same ops and a different fact numbering and op order, so search on
+it is a different search. `route-census.txt` names every instance the route touches (389 of the 5,304 non-temporal instances; none came back as dense).
+It is not only the grounding class: tetris, thoughtful,
+elevator, snake, agricola, tidybot, labyrinth and folding pass 250,000
+candidates too, and the boards solve many of them today. `route-ab.py`
+solves exactly those instances with the route on and off at the board
+wall. **The route stays on in the branch and goes to `main` only on
+that read**; if it loses cells on the solved domains the meter rises
+or the route narrows to the tasks the plain enumeration cannot finish.
+
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
 **Kill:** the profile names no field above a quarter of resident bytes

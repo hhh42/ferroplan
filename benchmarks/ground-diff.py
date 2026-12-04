@@ -87,15 +87,17 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--twice", action="store_true", help="run --a twice: the determinism check")
     ap.add_argument("--env", action="append", default=[], help="K=V for both builds (repeatable)")
+    ap.add_argument("--env-b", action="append", default=[], help="K=V for --b only: one build, two settings")
     args = ap.parse_args()
     env_extra = dict(e.split("=", 1) for e in args.env)
+    env_b = dict(env_extra, **dict(e.split("=", 1) for e in args.env_b))
     todo = cells(args.per_variant, args.rows)
-    print(f"a {args.a}\nb {args.b}\n{len(todo)} cells, wall {args.wall} s, env {env_extra or '{}'}", flush=True)
+    print(f"a {args.a}  env {env_extra or '{}'}\nb {args.b}  env {env_b or '{}'}\n{len(todo)} cells, wall {args.wall} s", flush=True)
 
     def one(cell):
         name, dom, prob = cell
         fa = fingerprint(args.a, dom, prob, args.wall, env_extra)
-        fb = fingerprint(args.b, dom, prob, args.wall, env_extra)
+        fb = fingerprint(args.b, dom, prob, args.wall, env_b)
         fa2 = fingerprint(args.a, dom, prob, args.wall, env_extra) if args.twice else fa
         return name, fa, fb, fa2
 
