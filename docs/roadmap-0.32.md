@@ -321,7 +321,7 @@ gate: `route-audit.py` grounds the whole corpus under both routes to
 say where the two agree, and what a gate would cut on. Folding is a
 different animal: neither route finishes enumerating instance 2 in 60 s.
 
-**(4) BUILT 2026-12-03, NOT YET JUDGED: the overflow route.** The audit
+**(4) BUILT 2026-12-03, JUDGED 12-04 (below): GAINS 21, LOSES 3, HELD ON THE BRANCH: the overflow route.** The audit
 was stopped at 222 instances (a 7 h run) once it had said what a gate
 needs: on a dense domain the fixpoint route was the slow one
 (openstacks 29: 0.8 s plain, 13.7 s by rounds), it grounded
@@ -364,6 +364,44 @@ solves exactly those instances with the route on and off at the board
 wall. **The route stays on in the branch and goes to `main` only on
 that read**; if it loses cells on the solved domains the meter rises
 or the route narrows to the tasks the plain enumeration cannot finish.
+
+**The read (2026-12-04, `route-ab.txt`, 389 instances, 60 s, one
+thread):** gained 21, lost 4, solved by both 130 (their wall 3,761 s on
+against 4,287 s off), by neither 234.
+
+- *Gained:* caldera 13 (optimal 14, 15, 16, 19, 20; satisficing 4-8, 10,
+  11; split 12), organic-synthesis 6 (plain does not finish grounding in
+  73-294 s; the route solves each in under a second), snake optimal 17,
+  thoughtful agile 6. Both-solved wall: caldera optimal 18 s against
+  216 s over nine cells, tetris a quarter faster on every variant.
+- *Lost:* labyrinth agile 10, satisficing 10, optimal 17, and thoughtful
+  multi-core 2. The thoughtful pair (one gained at 56.7 s, one lost at
+  51.8 s) is the wall's edge and reads as nothing. **Labyrinth is a real
+  loss with a known cause:** every one of its candidates is a real op
+  (instance 10: 614,773 of 614,773), so the route saves nothing and pays
+  twice -- the plain prefix to the meter (~7 s), then a reached-restricted
+  enumeration that costs 32 s where the plain one costs 19 s. Per round
+  (`FF_GROUND_DEBUG` now prints them): two full rounds re-walk what is
+  already emitted (3.3 s + 12.1 s), then incremental rounds find a
+  binding once per gating literal that gained an atom (10.3 s for 185k
+  new ops). Grounding alone: 40 s on, 19 s off.
+
+**Verdict by the rule above: the route does not go to `main` as built.**
+It stays on in the branch. What would let it through is not a higher
+meter (caldera 3 has 2.1M candidates and labyrinth 10 has 614k: any
+meter that spares labyrinth wastes half of caldera's wall on the
+prefix) and not a kept-ops abort (labyrinth passes 250k kept ops only
+in round 5, 15 s in; aborting there costs more than finishing). It is
+the per-binding cost: a sample of the labyrinth run puts the time in
+SipHash over the `String`-keyed binding map, malloc/free and memcmp --
+the string-keyed enumeration both routes share. *Recorded negative:*
+moving the atom sets to the Fx hasher changed nothing (34 s / 20 s, same
+fingerprints) and was reverted; the hashing is the binding map's, not
+the atom sets'. So the route's judgment waits on the next item --
+integer binding enumeration -- and then on a true semi-naive round
+(earlier literals over the OLD atoms, so a binding is found once);
+after that, the worst a non-selective task pays is the plain prefix,
+and the A/B is re-read on labyrinth before anything moves.
 
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.

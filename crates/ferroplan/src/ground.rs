@@ -2353,6 +2353,7 @@ fn ground_v(
     // The round's new ops are then put in binding order (row-major over
     // the restricted domains), which is the order the full re-enumeration
     // emitted them in: the op stream is the same, op for op.
+    let route_rounds_dbg = std::env::var("FF_GROUND_DEBUG").is_ok();
     let run_fixpoint = |tabs: &mut Vec<Vec<Atom>>| -> Vec<RawOp> {
         const MARK: &str = "\u{1}new ";
         let semi = std::env::var("FF_NO_SEMINAIVE").is_err();
@@ -2383,6 +2384,7 @@ fn ground_v(
             // two give the same ops in the same order, so a round is free
             // to choose.
             let incremental = semi && round > 1 && delta.len() * 4 < reached.len();
+            let round_t0 = std::time::Instant::now();
             // One job per action -- or, incrementally, per (action, gating
             // literal whose predicate gained an atom last round).
             let jobs: Vec<(usize, Vec<JoinLit>)> = if !incremental {
@@ -2486,6 +2488,17 @@ fn ground_v(
                     ops = in_binding_order(ops, domain.actions[ai].params.len(), &pos[ai]);
                 }
                 per_action[ai].extend(ops);
+            }
+            if route_rounds_dbg {
+                eprintln!(
+                    "ground round {round}: {} ({} jobs), {} ops so far, {} reached, {} new atoms, {:.2} s",
+                    if incremental { "incremental" } else { "full" },
+                    jobs.len(),
+                    per_action.iter().map(Vec::len).sum::<usize>(),
+                    reached.len(),
+                    next_delta.len(),
+                    round_t0.elapsed().as_secs_f64()
+                );
             }
             if next_delta.is_empty() {
                 break;
