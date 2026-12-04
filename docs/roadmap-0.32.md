@@ -403,6 +403,20 @@ integer binding enumeration -- and then on a true semi-naive round
 after that, the worst a non-selective task pays is the plain prefix,
 and the A/B is re-read on labyrinth before anything moves.
 
+*Second recorded negative (12-04):* the binding map itself on the Fx
+hasher (`FxHashMap<Sym, Sym>` through `to_dnf` / `ground_effect` /
+`for_each_binding`): labyrinth 10's plain grounding in three alternating
+pairs read 23.8 / 34.8 / 40.3 s of CPU on the old build against 22.5 /
+33.2 / 34.0 s on the new -- at most ~5 %, inside a box that was not
+quiet (load 7-26). Reverted. The sample's SipHash line is a tenth of
+the time; malloc/free, memmove and memcmp are four tenths, and those
+are the `String` atoms `to_dnf` and `ground_effect` build per binding.
+No hasher swap reaches that: the item is the rewrite it was always
+named as (parameters and objects as integers through the DNF and the
+effect grounding, atoms interned at the leaf), and its receipt should
+be allocations per op (`FF_GROUND_DEBUG`'s walk), which a loaded box
+cannot move.
+
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
 **Kill:** the profile names no field above a quarter of resident bytes
