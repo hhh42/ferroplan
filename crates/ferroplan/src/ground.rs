@@ -2531,11 +2531,16 @@ fn ground_v(
     // bindings an action and in all is grounded exactly as before, byte for
     // byte. One that overflows is abandoned and grounded by the fixpoint
     // enumeration instead. Counts decide, never the clock: deterministic.
-    // `FF_NO_FIXPOINT_OVERFLOW=1` is the hatch.
+    // OFF BY DEFAULT since its A/B (2026-12-04, `route-ab.txt`: gained 21,
+    // lost 3 on labyrinth, where every candidate is a real op and the
+    // reached-restricted enumeration costs twice the plain one):
+    // `FF_FIXPOINT_OVERFLOW=1` turns it on, `FF_NO_FIXPOINT_OVERFLOW=1`
+    // still forces it off.
     let overflow_cap: Option<u64> = (!fixpoint
         && !validate
         && !stratified
         && fix_on
+        && std::env::var("FF_FIXPOINT_OVERFLOW").is_ok_and(|v| v != "0")
         && std::env::var("FF_NO_FIXPOINT_OVERFLOW").is_err())
     .then(|| env_f64("FF_FIXPOINT_CANDIDATES", 250_000.0) as u64);
     // The plain enumeration; `None` when it passed `cap` (see above).

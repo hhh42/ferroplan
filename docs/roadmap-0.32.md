@@ -387,7 +387,10 @@ against 4,287 s off), by neither 234.
   new ops). Grounding alone: 40 s on, 19 s off.
 
 **Verdict by the rule above: the route does not go to `main` as built.**
-It stays on in the branch. What would let it through is not a higher
+(From the Lane V.0 commit on it is in `main` but OFF by default --
+`FF_FIXPOINT_OVERFLOW=1` turns it on -- so the branch can fast-forward
+again; a task grounds as it did before the route existed unless asked.)
+It stays switchable. What would let it through is not a higher
 meter (caldera 3 has 2.1M candidates and labyrinth 10 has 614k: any
 meter that spares labyrinth wastes half of caldera's wall on the
 prefix) and not a kept-ops abort (labyrinth passes 250k kept ops only
@@ -416,6 +419,19 @@ named as (parameters and objects as integers through the DNF and the
 effect grounding, atoms interned at the leaf), and its receipt should
 be allocations per op (`FF_GROUND_DEBUG`'s walk), which a loaded box
 cannot move.
+
+*Third recorded negative (12-04):* the true semi-naive round (in the
+pass that marks literal i, the gating literals before it read only the
+atoms reached BEFORE the last round, so a binding is found by one pass).
+Built behind a hatch: labyrinth 10 grounds to the same fingerprint and
+the incremental rounds cost the same (15.4 / 9.0 / 1.5 s against 16.6 /
+7.9 / 1.5 s). The repeats were never the cost -- the `emitted` filter
+already threw them out before any atom was built; the cost is walking
+the binding tree once per marked literal with the marked literal bound
+late in the variable order. Reverted. What a round needs is the marked
+literal bound FIRST (its new atoms drive the join), which is an
+enumeration-order change inside `for_each_binding`, and belongs with the
+integer rewrite, not before it.
 
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
@@ -471,6 +487,58 @@ op both adds and deletes; per-instance drop ~3), each behind
 `FF_INV_*` with soundness fixtures (every group checked mutex along
 banked plans), **then** take the cover receipt before and after — the
 receipt now measures a fix instead of a guess.
+
+**V.0 BUILT AND READ, 2026-12-04. The lane opens.** The four fixes are
+in, each behind its switch and OFF by default (`FF_INV_ZERO_SEED`,
+`FF_INV_PER_INSTANCE`, `FF_INV_NEG_TWIN` in `invariants.rs`,
+`FF_INV_TRIM` in `vars.rs`; `FF_INV=all` for the lot) -- the groups
+feed partitioning, the SAT encoding and the selection as well as the
+cover, so a larger family is a different search everywhere and the
+default moves only on a board read. The soundness fixture is
+`invariants::violations_on_walks` (`FF_INV_CHECK=1`): every group
+at-most-one in every state of 20 random walks of 200 steps -- stronger
+than "along banked plans", which visits a few dozen states a cell. Nine
+unit fixtures (openstacks' unary status variables, the per-instance
+drop, the twin, the trim, and the walk catching a planted false group).
+
+*The receipt* (`probes-0.32/vars/cover.py` -> `cover.tsv`, read by
+`cover-read.py` -> `cover-read.txt`; the seven opt boards, 1,906 cells,
+1,800 with a receipt on every arm, 1,123 of those unsolved by the
+baseline `41fdc5f16d38`):
+
+- **Soundness: 0 violations on every arm on every cell** (none, all, and
+  each fix alone).
+- **The cover moves on 845 cells (515 unsolved), 38 variants.** By fix
+  alone: the twin 520 cells / 25 variants, the zero-counted seed 325 /
+  14, the trim 147 / 6, the per-instance drop **0** (no opt-board cell
+  has a candidate with one overcrowded instance; it stays for what it
+  costs, three lines).
+- **Variants whose mean covered share rises ten points or more: 23,
+  holding 551 cells, 324 of them unsolved.** Covered facts, none -> all:
+  openstacks (all three variants) 12 % -> 67-70 %, variables 151 -> 92;
+  petri-net-alignment 35 -> 100 %; tidybot 1 -> 49 %; slitherlink 31 ->
+  79 %; quantum-layout 0 -> 44 %; floor-tile 27 -> 62 %; peg-solitaire
+  19 -> 57 %; snake 19 -> 43 %; data-network 18 -> 42 %; genome-edit
+  11 -> 37 %; nurikabe 11 -> 35 %; woodworking 25 -> 44 %; ricochet-
+  robots 38 -> 57 %; and four numeric variants (coins 0 -> 100 %,
+  line-exchange 0 -> 57 %, delivery 52 -> 94 %, pathways-metric 0 ->
+  34 %).
+- **What the code read got right and wrong.** Right: openstacks is the
+  seed (p01: 1 group -> 11 variables, 31 of 43 facts, exactly the hand
+  simulation), and scanalyzer, parking, barman and tetris do not move at
+  all -- scanalyzer's iPDB loss is not a cover problem. Wrong: the read's
+  caveat that an op adding and deleting `p` leaves `p` and `(NOT p)`
+  both true did not show on the grounded task (the grounder keeps the
+  add and deletes the twin); the pair is judged op by op on the grounded
+  ops regardless, so nothing rests on either reading.
+- **Not built:** the twin's variable still carries a `none` value
+  (`vars.rs` gives every variable one); dropping it for exactly-one
+  pairs is a PDB-size saving, not a cover question, and belongs to V.1.
+
+**So the gate is met** ("(a) or (b) turns the openstacks shape into
+something a pattern can use on a named share of the unsolved opt
+cells": 324 unsolved cells in 23 variants) **and V.1 opens**: iPDB under
+SCP with `FF_INV=all` against without, on those 23 variants first.
 
 **V.1 — the re-reads, on the cover V.0 leaves.** iPDB under SCP
 (`FF_OPT_PDB=ipdb`) through the four proof boards again — same band as

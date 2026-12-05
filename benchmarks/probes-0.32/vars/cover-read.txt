@@ -1,0 +1,56 @@
+1906 cells, 1800 with a receipt on both arms, 1123 of them unsolved by the baseline
+violations, arm none: 0 cells
+violations, arm all: 0 cells
+violations, arm inst: 0 cells
+violations, arm trim: 0 cells
+violations, arm twin: 0 cells
+violations, arm zero: 0 cells
+
+per fix, cells whose cover changes (variables or covered facts):
+  all    845 cells, 515 unsolved; 38 variants
+  inst     0 cells, 0 unsolved; 0 variants
+  trim   147 cells, 101 unsolved; 6 variants
+  twin   520 cells, 322 unsolved; 25 variants
+  zero   325 cells, 175 unsolved; 14 variants
+
+variant                                              cells unsolved  covered none -> all   variables none -> all  largest
+coins-numeric-2026                                      20       14      0% -> 100%          10 ->      5   0 -> 2
+petri-net-alignment-sequential-optimal                  20       13     35% -> 100%         535 ->    269   404 -> 404
+openstacks-sequential-optimal-adl                       30       13     12% ->  70%         151 ->     92   35 -> 35
+openstacks-sequential-optimal-strips                    30       14     12% ->  70%         151 ->     92   35 -> 35
+line-exchange-snp-numeric-2026                          20       16      0% ->  57%          14 ->     10   0 -> 2
+openstacks-sequential-optimal                           40       28     12% ->  67%         224 ->    142   51 -> 51
+tidybot-sequential-optimal                              40       23      1% ->  49%         540 ->    406   5 -> 5
+slitherlink-optimal                                     17       13     31% ->  79%         628 ->    404   5 -> 5
+quantum-layout-optimal                                  20        9      0% ->  44%         291 ->    228   0 -> 2
+delivery-numeric-satisficing                            20       18     52% ->  94%         196 ->     44   43 -> 43
+peg-solitaire-sequential-optimal                        20        3     19% ->  57%         143 ->    110   34 -> 34
+peg-solitaire-sequential-optimal-strips                 30        3     19% ->  56%         142 ->    110   34 -> 34
+floor-tile-sequential-optimal                           40       36     27% ->  62%         182 ->    126   56 -> 56
+pathwaysmetric-numeric-satisficing                      17       16      0% ->  34%         302 ->    260   0 -> 2
+genome-edit-distances-sequential-optimal                20        5     11% ->  37%         149 ->    119   21 -> 21
+snake-sequential-optimal                                20       13     19% ->  43%         360 ->    305   42 -> 42
+data-network-sequential-optimal                         20       10     18% ->  42%         230 ->    195   17 -> 17
+nurikabe-sequential-optimal                             17        7     11% ->  35%         968 ->    868   121 -> 121
+ricochet-robots-optimal                                 20       19     38% ->  57%        1690 ->   1431   400 -> 400
+woodworking-sequential-optimal                          20       13     25% ->  44%         140 ->    120   6 -> 6
+woodworking-sequential-optimal-strips                   30       18     25% ->  43%         140 ->    120   6 -> 6
+rainbowttles-opt-numeric-2026                           40       20     40% ->  55%          65 ->     58   7 -> 7
+factory-robot-numeric-2026                              20       20     36% ->  43%         120 ->    114   14 -> 14
+caldera-split-sequential-optimal                        20       12      4% ->  11%         472 ->    452   29 -> 29
+caldera-sequential-optimal                              20       12      0% ->   7%         418 ->    405   0 -> 2
+spider-sequential-optimal                               20       12     42% ->  48%         580 ->    552   44 -> 44
+sugar-numeric-satisficing                               20       18     26% ->  32%          71 ->     68   6 -> 6
+hiking-sequential-optimal                               20       10     84% ->  90%          19 ->     18   8 -> 8
+city-car-sequential-optimal                             20        2      0% ->   5%         195 ->    191   0 -> 2
+settlers-sequential-optimal                             20       12      1% ->   5%        1074 ->   1052   6 -> 6
+rover-numeric-satisficing                               20       16     21% ->  24%         284 ->    281   25 -> 25
+labyrinth-optimal                                       10        9      4% ->   6%         604 ->    599   36 -> 36
+2048-numeric-2026                                       20        0      0% ->   2%         111 ->    110   0 -> 2
+termes-sequential-optimal                               20       17     62% ->  64%          54 ->     53   12 -> 12
+recharging-robots-optimal                               18       11     50% ->  51%         226 ->    223   70 -> 70
+cave-diving-sequential-optimal                          20       13     15% ->  16%         248 ->    247   32 -> 32
+agricola-sequential-optimal                             20       20     11% ->  12%         371 ->    369   17 -> 17
+folding-optimal                                          9        8     68% ->  68%         776 ->    775   8 -> 8
+
+cells in variants whose mean covered share rises 10 points or more: 551, 324 unsolved by the baseline

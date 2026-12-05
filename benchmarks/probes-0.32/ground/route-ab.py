@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CORPUS = os.environ.get("FERROPLAN_IPC_CORPUS") or os.path.join(ROOT, "benchmarks", ".ipc-corpus")
 FF = os.environ.get("FF") or os.path.join(ROOT, "target", "release", "ff")
 WALL = int(os.environ.get("WALL", "60"))
-ARMS = [("on", {}), ("off", {"FF_NO_FIXPOINT_OVERFLOW": "1"})]
+ARMS = [("on", {"FF_FIXPOINT_OVERFLOW": "1"}), ("off", {"FF_NO_FIXPOINT_OVERFLOW": "1"})]
 
 
 def resolve(ipc, variant, label):

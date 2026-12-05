@@ -4,9 +4,12 @@
 //! saturated cost partitioning over them -- want a SAS+ view of the task:
 //! a finite set of variables, each with a finite domain, a state an
 //! assignment. The engine's state is a fact bitset and stays one; what
-//! `invariants::synthesize` already finds is exactly what a SAS+
-//! translation would give as variables -- sound mutex groups, sets of facts
-//! of which at most one is true. A [`Variables`] is a DISJOINT COVER of the
+//! `invariants::synthesize` already finds is the raw material of a SAS+
+//! translation's variables -- sound mutex groups, sets of facts of which
+//! at most one is true -- though not yet the translation's cover: the
+//! synthesis seeds fewer candidates than Helmert's and this selection
+//! discards where his trims (0.32 Lane V.0 puts both behind `FF_INV_*`).
+//! A [`Variables`] is a DISJOINT COVER of the
 //! facts by those groups, largest first, every uncovered fact its own
 //! binary variable, and every variable carrying one extra value, `none`,
 //! for "no fact of the group is true" (the groups are at-most-one, never
@@ -42,6 +45,20 @@ impl Variables {
     /// selection, largest first (ties by first fact, so the cover is
     /// deterministic), then singletons for what is left.
     pub fn from_groups(n_facts: usize, groups: &[Vec<u32>]) -> Variables {
+        Variables::from_groups_with(n_facts, groups, crate::invariants::inv_flag("TRIM"))
+    }
+
+    /// [`Self::from_groups`] with the selection named. `trim` (0.32 Lane
+    /// V.0, `FF_INV_TRIM`) is Helmert 2009's Fig. 17: a group that shares
+    /// facts with a chosen one is not discarded whole, it is cut down to
+    /// what is still uncovered and competes again at that size (a subset
+    /// of a mutex group is a mutex group). Without it, blocksworld's hand
+    /// group `{handempty, holding(*)}` taken first costs every block's
+    /// support group `{on(x,*), ontable(x), holding(x)}`.
+    pub fn from_groups_with(n_facts: usize, groups: &[Vec<u32>], trim: bool) -> Variables {
+        if trim {
+            return Variables::trimmed(n_facts, groups);
+        }
         let mut order: Vec<&Vec<u32>> = groups.iter().filter(|g| g.len() >= 2).collect();
         order.sort_by_key(|g| (std::cmp::Reverse(g.len()), g.first().copied().unwrap_or(0)));
         let mut covered = vec![false; n_facts];
@@ -58,6 +75,54 @@ impl Variables {
             }
             vars.push(facts);
         }
+        Variables::finish(n_facts, vars, &covered)
+    }
+
+    /// The trimming selection: always the largest REMAINDER next (ties by
+    /// its first fact). A heap of (size, first fact, group) with lazy
+    /// re-pricing -- a popped group whose remainder shrank goes back in at
+    /// its new size.
+    fn trimmed(n_facts: usize, groups: &[Vec<u32>]) -> Variables {
+        use std::cmp::Reverse;
+        use std::collections::BinaryHeap;
+        let mut rest: Vec<Vec<u32>> = groups
+            .iter()
+            .filter(|g| g.len() >= 2)
+            .map(|g| {
+                let mut g = g.clone();
+                g.sort_unstable();
+                g.dedup();
+                g
+            })
+            .collect();
+        let mut heap: BinaryHeap<(usize, Reverse<u32>, Reverse<usize>)> = rest
+            .iter()
+            .enumerate()
+            .filter(|(_, g)| g.len() >= 2)
+            .map(|(i, g)| (g.len(), Reverse(g[0]), Reverse(i)))
+            .collect();
+        let mut covered = vec![false; n_facts];
+        let mut vars: Vec<Vec<u32>> = Vec::new();
+        while let Some((size, _, Reverse(i))) = heap.pop() {
+            rest[i].retain(|&f| !covered[f as usize]);
+            let g = &rest[i];
+            if g.len() < 2 {
+                continue;
+            }
+            if g.len() < size {
+                heap.push((g.len(), Reverse(g[0]), Reverse(i)));
+                continue;
+            }
+            for &f in g {
+                covered[f as usize] = true;
+            }
+            vars.push(std::mem::take(&mut rest[i]));
+        }
+        Variables::finish(n_facts, vars, &covered)
+    }
+
+    /// Singletons for what the groups left, and the fact indexes.
+    fn finish(n_facts: usize, mut vars: Vec<Vec<u32>>, covered: &[bool]) -> Variables {
         for (f, &c) in covered.iter().enumerate() {
             if !c {
                 vars.push(vec![f as u32]);
@@ -136,5 +201,27 @@ mod tests {
         bitset::set(&mut bits, 6);
         assert_eq!(v.value(3, &bits), 0);
         assert_eq!(v.value(2, &bits), 1);
+    }
+
+    #[test]
+    fn trimming_keeps_what_an_overlap_leaves() {
+        // The hand group {0,1,2,3} first; each support group {h, a, b}
+        // overlaps it at one fact and survives as its other two.
+        let groups = [vec![0, 1, 2, 3], vec![1, 4, 5], vec![2, 6, 7], vec![3, 8]];
+        let skip = Variables::from_groups_with(10, &groups, false);
+        assert_eq!(skip.multi_valued(), 1);
+        let trim = Variables::from_groups_with(10, &groups, true);
+        assert_eq!(
+            trim.vars,
+            vec![vec![0, 1, 2, 3], vec![4, 5], vec![6, 7], vec![8], vec![9]]
+        );
+        // Every fact in exactly one variable.
+        let mut seen = [0; 10];
+        for v in &trim.vars {
+            for &f in v {
+                seen[f as usize] += 1;
+            }
+        }
+        assert!(seen.iter().all(|&n| n == 1));
     }
 }

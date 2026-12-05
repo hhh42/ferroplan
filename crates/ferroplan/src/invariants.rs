@@ -33,9 +33,59 @@ type GAtom = (String, Vec<String>); // ground: (lowercased predicate, object arg
 const MAX_MEMBERS: usize = 5;
 const REFINE_BUDGET: usize = 600;
 
+/// THE COVER FIXES (0.32 Lane V.0), each behind its own switch and OFF by
+/// default until the cover receipt and the boards have read them -- the
+/// groups feed partitioning, the SAT encoding and the selection, so a
+/// larger family is a different search everywhere. `FF_INV=all` turns the
+/// lot on (with `FF_INV_TRIM`, which is `vars.rs`'s).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct InvOpts {
+    /// `FF_INV_ZERO_SEED`: also seed every added predicate with NO counted
+    /// position, every argument a parameter (Helmert 2009 §5.1). The
+    /// per-object variables whose members are all unary -- openstacks'
+    /// {waiting, started, shipped}(o) -- are reachable from no other seed.
+    pub zero_seed: bool,
+    /// `FF_INV_PER_INSTANCE`: an instance overcrowded in the initial state
+    /// drops that instance, not the whole candidate (the balance proof is
+    /// per instance, so the others still hold).
+    pub per_instance: bool,
+    /// `FF_INV_NEG_TWIN`: a fact and its compiled `(NOT p)` twin are one
+    /// group, checked op by op on the grounded task.
+    pub neg_twin: bool,
+}
+
+/// Is cover fix `name` (`FF_INV_<NAME>`) switched on?
+pub fn inv_flag(name: &str) -> bool {
+    std::env::var(format!("FF_INV_{name}")).is_ok_and(|v| v != "0")
+        || std::env::var("FF_INV").is_ok_and(|v| v == "all")
+}
+
+impl InvOpts {
+    pub fn from_env() -> Self {
+        InvOpts {
+            zero_seed: inv_flag("ZERO_SEED"),
+            per_instance: inv_flag("PER_INSTANCE"),
+            neg_twin: inv_flag("NEG_TWIN"),
+        }
+    }
+
+    pub fn all() -> Self {
+        InvOpts {
+            zero_seed: true,
+            per_instance: true,
+            neg_twin: true,
+        }
+    }
+}
+
 /// Synthesize sound mutex groups (each a set of ground fact ids, ≥2 members, at
 /// most one true at a time) for a grounded task.
 pub fn synthesize(domain: &Domain, task: &PackedTask) -> Vec<Vec<u32>> {
+    synthesize_with(domain, task, InvOpts::from_env())
+}
+
+/// [`synthesize`] with the cover fixes named, not read from the environment.
+pub fn synthesize_with(domain: &Domain, task: &PackedTask, opts: InvOpts) -> Vec<Vec<u32>> {
     // fact id -> (predicate, args); None for compiled `(NOT …)` facts.
     let keys: Vec<Option<GAtom>> = task.fact_names.iter().map(|s| parse_fact(s)).collect();
     let mut by_pred: FxHashMap<String, Vec<u32>> = FxHashMap::default();
@@ -48,24 +98,43 @@ pub fn synthesize(domain: &Domain, task: &PackedTask) -> Vec<Vec<u32>> {
     // Pre-compute each action's precondition / add / delete atoms.
     let effs: Vec<ActionEffects> = domain.actions.iter().map(ActionEffects::of).collect();
 
+    // The zero-counted seed reads the balance off `domain.actions` alone, so
+    // it is offered only to a predicate one of them adds (a never-added
+    // predicate is "balanced" by nothing happening to it), and never beside
+    // durative actions, whose effects this analysis does not see.
+    let zero_seed = opts.zero_seed && domain.durative_actions.is_empty();
     let mut groups: Vec<Vec<u32>> = Vec::new();
     for (name, args) in &domain.predicates {
         let arity = args.len();
-        if arity == 0 {
-            continue; // nullary predicates only enter as refined members
-        }
         let pred = name.to_ascii_lowercase();
-        if by_pred.get(&pred).map(|v| v.len()).unwrap_or(0) < 2 {
-            continue;
+        let mut seeds: Vec<Candidate> = Vec::new();
+        // One counted position: nullary predicates only enter as refined
+        // members, and a predicate with one fact has nothing to count.
+        if arity > 0 && by_pred.get(&pred).map(|v| v.len()).unwrap_or(0) >= 2 {
+            seeds.extend((0..arity).map(|counted| seed_candidate(&pred, arity, Some(counted))));
         }
-        for counted in 0..arity {
-            let seed = seed_candidate(&pred, arity, counted);
+        if zero_seed
+            && by_pred.contains_key(&pred)
+            && effs
+                .iter()
+                .any(|ae| ae.adds.iter().any(|(p, _)| *p == pred))
+        {
+            seeds.push(seed_candidate(&pred, arity, None));
+        }
+        for seed in seeds {
             for cand in refine(seed, &effs) {
-                if let Some(mut gs) = instantiate(&cand, &keys, &by_pred, task) {
-                    groups.append(&mut gs);
-                }
+                groups.append(&mut instantiate(
+                    &cand,
+                    &keys,
+                    &by_pred,
+                    task,
+                    opts.per_instance,
+                ));
             }
         }
+    }
+    if opts.neg_twin {
+        groups.append(&mut neg_twins(task));
     }
 
     for g in &mut groups {
@@ -126,11 +195,13 @@ impl Candidate {
     }
 }
 
-fn seed_candidate(pred: &str, arity: usize, counted: usize) -> Candidate {
+/// The seed over `pred` with position `counted` counted, or (`None`) with
+/// every position a parameter.
+fn seed_candidate(pred: &str, arity: usize, counted: Option<usize>) -> Candidate {
     let mut roles = Vec::with_capacity(arity);
     let mut next = 0;
     for i in 0..arity {
-        if i == counted {
+        if Some(i) == counted {
             roles.push(None);
         } else {
             roles.push(Some(next));
@@ -138,7 +209,7 @@ fn seed_candidate(pred: &str, arity: usize, counted: usize) -> Candidate {
         }
     }
     Candidate {
-        nparams: arity - 1,
+        nparams: next,
         members: vec![Member {
             pred: pred.to_string(),
             roles,
@@ -327,21 +398,25 @@ fn refine(seed: Candidate, effs: &[ActionEffects]) -> Vec<Candidate> {
     out
 }
 
-/// Instantiate the per-parameter-binding ground groups; None if a group is not
-/// at-most-one true in the initial state.
+/// Instantiate the per-parameter-binding ground groups. An instance with two
+/// facts true in the initial state is not a group: it takes the whole
+/// candidate with it, or (`per_instance`) only itself.
 fn instantiate(
     cand: &Candidate,
     keys: &[Option<GAtom>],
     by_pred: &FxHashMap<String, Vec<u32>>,
     task: &PackedTask,
-) -> Option<Vec<Vec<u32>>> {
+    per_instance: bool,
+) -> Vec<Vec<u32>> {
     let mut by_binding: FxHashMap<Vec<String>, Vec<u32>> = FxHashMap::default();
     for m in &cand.members {
         let Some(ids) = by_pred.get(&m.pred) else {
             continue;
         };
         for &id in ids {
-            let (_, args) = keys[id as usize].as_ref()?;
+            let Some((_, args)) = keys[id as usize].as_ref() else {
+                continue; // `by_pred` only lists parsed facts
+            };
             if args.len() != m.roles.len() {
                 continue;
             }
@@ -361,13 +436,133 @@ fn instantiate(
             .filter(|&&id| bitset::test(&task.init_bits, id as usize))
             .count();
         if true_in_init > 1 {
-            return None;
+            if per_instance {
+                continue;
+            }
+            return Vec::new();
         }
         if g.len() >= 2 {
             out.push(g);
         }
     }
-    Some(out)
+    out
+}
+
+/// `{p, (NOT p)}` for every fact with a compiled complement (0.32 Lane V.0):
+/// the grounder makes the twin for a negative precondition and keeps it
+/// opposite to `p`, so the pair is one two-valued variable, not two.
+/// Nothing is taken on trust -- the pair is a group only if at most one is
+/// true initially and, op by op on the grounded task, whatever may add one
+/// of them deletes the other in the same breath and nothing may add both
+/// (effects apply deletes-then-adds, add winning, so an op that adds and
+/// deletes `p` leaves both true and that `p` is skipped).
+fn neg_twins(task: &PackedTask) -> Vec<Vec<u32>> {
+    let by_name: FxHashMap<&str, u32> = task
+        .fact_names
+        .iter()
+        .enumerate()
+        .map(|(i, s)| (s.as_str(), i as u32))
+        .collect();
+    // fact -> its twin (both directions).
+    let mut twin: Vec<u32> = vec![u32::MAX; task.n_facts];
+    for (n, name) in task.fact_names.iter().enumerate() {
+        let Some(inner) = name.strip_prefix("(NOT ").and_then(|r| r.strip_suffix(')')) else {
+            continue;
+        };
+        if let Some(&p) = by_name.get(inner) {
+            twin[p as usize] = n as u32;
+            twin[n] = p;
+        }
+    }
+    let mut ok: Vec<bool> = twin.iter().map(|&t| t != u32::MAX).collect();
+    let mut may_add: Vec<u32> = Vec::new();
+    for oi in 0..task.n_ops {
+        let uncond_del = task.del.slice(oi);
+        may_add.clear();
+        may_add.extend_from_slice(task.add.slice(oi));
+        for ce in task.cond_effs(oi) {
+            may_add.extend_from_slice(&ce.add);
+        }
+        // Each block that adds `f` must delete its twin (an unconditional
+        // delete serves every block), and nothing in the op may add it.
+        let mut block = |adds: &[u32], dels: &[u32]| {
+            for &f in adds {
+                let t = twin[f as usize];
+                if t == u32::MAX {
+                    continue;
+                }
+                let deleted = uncond_del.contains(&t) || dels.contains(&t);
+                if !deleted || may_add.contains(&t) {
+                    ok[f as usize] = false;
+                    ok[t as usize] = false;
+                }
+            }
+        };
+        block(task.add.slice(oi), &[]);
+        for ce in task.cond_effs(oi) {
+            block(&ce.add, &ce.del);
+        }
+    }
+    let mut out = Vec::new();
+    for (f, &t) in twin.iter().enumerate() {
+        if t == u32::MAX || (t as usize) < f || !ok[f] || !ok[t as usize] {
+            continue;
+        }
+        let both = bitset::test(&task.init_bits, f) && bitset::test(&task.init_bits, t as usize);
+        if !both {
+            out.push(vec![f as u32, t]);
+        }
+    }
+    out
+}
+
+/// THE SOUNDNESS FIXTURE (0.32 Lane V.0): walk the task at random from its
+/// initial state (`walks` walks of up to `steps` applicable ops, a fixed
+/// seed) and count the (state, group) pairs where a group has two facts
+/// true. Returns `(states visited, violations)`; a sound family reads 0 on
+/// every task, and a walk reaches far more states than a plan does.
+pub fn violations_on_walks(
+    task: &PackedTask,
+    groups: &[Vec<u32>],
+    walks: usize,
+    steps: usize,
+) -> (usize, usize) {
+    let crowded = |s: &crate::packed::State| {
+        groups
+            .iter()
+            .filter(|g| {
+                g.iter()
+                    .filter(|&&f| bitset::test(&s.bits, f as usize))
+                    .count()
+                    > 1
+            })
+            .count()
+    };
+    let mut rng: u64 = 0x9E37_79B9_7F4A_7C15;
+    let mut next = move || {
+        rng ^= rng << 13;
+        rng ^= rng >> 7;
+        rng ^= rng << 17;
+        rng
+    };
+    let (mut states, mut bad) = (0usize, 0usize);
+    let mut ops: Vec<u32> = Vec::new();
+    for _ in 0..walks {
+        let mut s = task.initial();
+        states += 1;
+        bad += crowded(&s);
+        for _ in 0..steps {
+            task.applicable_ops(&s, &mut ops);
+            if ops.is_empty() {
+                break;
+            }
+            let oi = ops[(next() % ops.len() as u64) as usize];
+            s = task.apply(oi as usize, &s);
+            states += 1;
+            bad += crowded(&s);
+        }
+    }
+    (states, bad)
 }
 
 #[cfg(test)]
@@ -385,6 +580,193 @@ mod tests {
         };
         let g = synthesize(&d, &task);
         (task, g)
+    }
+
+    fn groups_with(dom: &str, prob: &str, opts: InvOpts) -> (PackedTask, Vec<Vec<u32>>) {
+        let d = parse_domain(dom).expect("domain");
+        let p = parse_problem(prob).expect("problem");
+        let task = match ground(&d, &p, 1) {
+            Outcome::Task(t) => t,
+            _ => panic!("expected a task"),
+        };
+        let g = synthesize_with(&d, &task, opts);
+        // Every family these tests look at is also walked: no group ever
+        // has two facts true.
+        let (states, bad) = violations_on_walks(&task, &g, 30, 60);
+        assert!(states > 30, "the walks went nowhere");
+        assert_eq!(bad, 0, "a group was crowded on a random walk");
+        (task, g)
+    }
+
+    fn has_exact(task: &PackedTask, groups: &[Vec<u32>], want: &[&str]) -> bool {
+        let mut want: Vec<String> = want.iter().map(|s| s.to_string()).collect();
+        want.sort();
+        groups.iter().any(|g| names(task, g) == want)
+    }
+
+    // Openstacks' shape: an order's status is three UNARY predicates, a
+    // product's two -- no argument to count, so only the seed with every
+    // argument a parameter reaches them.
+    const ORDERS: &str = "(define (domain orders)
+      (:requirements :strips :typing)
+      (:types order product)
+      (:predicates (waiting ?o - order) (started ?o - order) (shipped ?o - order)
+                   (made ?p - product) (not-made ?p - product)
+                   (includes ?o - order ?p - product))
+      (:action start :parameters (?o - order)
+        :precondition (waiting ?o)
+        :effect (and (not (waiting ?o)) (started ?o)))
+      (:action make :parameters (?p - product)
+        :precondition (not-made ?p)
+        :effect (and (not (not-made ?p)) (made ?p)))
+      (:action ship :parameters (?o - order ?p - product)
+        :precondition (and (started ?o) (includes ?o ?p) (made ?p))
+        :effect (and (not (started ?o)) (shipped ?o))))";
+    const ORDERS_PROB: &str = "(define (problem p) (:domain orders)
+      (:objects o1 o2 - order p1 p2 - product)
+      (:init (waiting o1) (waiting o2) (not-made p1) (not-made p2)
+             (includes o1 p1) (includes o2 p2))
+      (:goal (and (shipped o1) (shipped o2))))";
+
+    #[test]
+    fn zero_counted_seed_finds_unary_status_variables() {
+        let (task, before) = groups_with(ORDERS, ORDERS_PROB, InvOpts::default());
+        assert!(
+            !has_group_with(&task, &before, &["waiting", "started"]),
+            "the one-counted seeds were not expected to find the order status"
+        );
+        let opts = InvOpts {
+            zero_seed: true,
+            ..InvOpts::default()
+        };
+        let (task, after) = groups_with(ORDERS, ORDERS_PROB, opts);
+        let pretty = || after.iter().map(|g| names(&task, g)).collect::<Vec<_>>();
+        for o in ["o1", "o2"] {
+            assert!(
+                has_exact(
+                    &task,
+                    &after,
+                    &[
+                        &format!("(shipped {o})"),
+                        &format!("(started {o})"),
+                        &format!("(waiting {o})")
+                    ]
+                ),
+                "expected the status variable of {o}; got {:?}",
+                pretty()
+            );
+        }
+        assert!(
+            has_exact(&task, &after, &["(made p1)", "(not-made p1)"]),
+            "expected the product variable; got {:?}",
+            pretty()
+        );
+    }
+
+    // Two trucks start in one depot-less world: truck t2 is at TWO places
+    // initially (a malformed but legal init), t1 at one.
+    const PER_INSTANCE_PROB: &str = "(define (problem p) (:domain log)
+      (:objects v1 v2 - vehicle pk1 - package a b c - location)
+      (:init (at v1 a) (at v2 a) (at v2 b) (at pk1 b) (road a b) (road b c) (road a c))
+      (:goal (at pk1 c)))";
+
+    #[test]
+    fn an_overcrowded_instance_drops_itself_only() {
+        let (task, before) = groups_with(LOGISTICS, PER_INSTANCE_PROB, InvOpts::default());
+        assert!(
+            !before
+                .iter()
+                .any(|g| names(&task, g).contains(&"(at v1 a)".to_string())),
+            "v2 at two places was expected to cost v1 its group too"
+        );
+        let opts = InvOpts {
+            per_instance: true,
+            ..InvOpts::default()
+        };
+        let (task, after) = groups_with(LOGISTICS, PER_INSTANCE_PROB, opts);
+        assert!(after
+            .iter()
+            .any(|g| names(&task, g).contains(&"(at v1 a)".to_string())));
+        assert!(
+            !after.iter().any(|g| {
+                let ns = names(&task, g);
+                ns.contains(&"(at v2 a)".to_string()) && ns.contains(&"(at v2 b)".to_string())
+            }),
+            "v2's own instance is not a group"
+        );
+    }
+
+    // A negative precondition compiles `(NOT (lit ?l))`, and `on` / `off`
+    // keep the pair opposite.
+    const LAMPS: &str = "(define (domain lamps)
+      (:requirements :strips :typing :negative-preconditions)
+      (:types lamp)
+      (:predicates (lit ?l - lamp) (wet ?l - lamp) (seen ?l - lamp))
+      (:action on :parameters (?l - lamp)
+        :precondition (not (lit ?l))
+        :effect (lit ?l))
+      (:action off :parameters (?l - lamp)
+        :precondition (lit ?l)
+        :effect (not (lit ?l)))
+      (:action dry :parameters (?l - lamp)
+        :precondition (not (wet ?l))
+        :effect (seen ?l))
+      (:action spoil :parameters (?l - lamp)
+        :precondition (lit ?l)
+        :effect (and (not (wet ?l)) (wet ?l))))";
+    const LAMPS_PROB: &str = "(define (problem p) (:domain lamps)
+      (:objects l1 l2 - lamp)
+      (:init (lit l2))
+      (:goal (and (lit l1) (seen l1) (seen l2))))";
+
+    #[test]
+    fn a_fact_and_its_compiled_complement_are_one_group() {
+        let (task, before) = groups_with(LAMPS, LAMPS_PROB, InvOpts::default());
+        assert!(!has_exact(&task, &before, &["(lit l1)", "(not (lit l1))"]));
+        let opts = InvOpts {
+            neg_twin: true,
+            ..InvOpts::default()
+        };
+        let (task, after) = groups_with(LAMPS, LAMPS_PROB, opts);
+        let pretty = || after.iter().map(|g| names(&task, g)).collect::<Vec<_>>();
+        for l in ["l1", "l2"] {
+            assert!(
+                has_exact(
+                    &task,
+                    &after,
+                    &[&format!("(lit {l})"), &format!("(not (lit {l}))")]
+                ),
+                "expected the lit pair of {l}; got {:?}",
+                pretty()
+            );
+        }
+        // `spoil` adds and deletes (wet l) in one op. The pair is judged on
+        // the GROUNDED op, whatever the grounder made of that: here it
+        // keeps the add and deletes the twin, so the pair holds -- and
+        // `groups_with` walked it.
+        assert!(
+            has_exact(&task, &after, &["(not (wet l1))", "(wet l1)"]),
+            "got {:?}",
+            pretty()
+        );
+    }
+
+    #[test]
+    fn the_walk_catches_a_false_group() {
+        // {at(v1,a), road(a,b)} is no mutex: both hold initially.
+        let (task, _) = groups_with(LOGISTICS, LOG_PROB, InvOpts::default());
+        let id = |n: &str| {
+            task.fact_names
+                .iter()
+                .position(|f| f.eq_ignore_ascii_case(n))
+                .map(|i| i as u32)
+        };
+        if let (Some(a), Some(b)) = (id("(at v1 a)"), id("(at pk1 b)")) {
+            let (_, bad) = violations_on_walks(&task, &[vec![a, b]], 5, 20);
+            assert!(bad > 0);
+        } else {
+            panic!("fixture facts missing: {:?}", task.fact_names);
+        }
     }
 
     fn names(task: &PackedTask, g: &[u32]) -> Vec<String> {

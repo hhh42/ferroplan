@@ -113,10 +113,10 @@ fn the_routes_ground_one_task() {
         return;
     }
 
-    // (a) Under the meter the plain route is untouched: the default grounds
+    // (a) Under the meter the plain route is untouched: the route switched on grounds
     // the hatch's task, in order.
     let hatch = child("plain", &[("FF_NO_FIXPOINT_OVERFLOW", "1")]);
-    let default = child("plain", &[]);
+    let default = child("plain", &[("FF_FIXPOINT_OVERFLOW", "1")]);
     assert!(
         hatch.iter().any(|l| l.starts_with("OP STEP")) && hatch.len() > 100,
         "the fixture grounds: {} lines",
@@ -126,7 +126,13 @@ fn the_routes_ground_one_task() {
 
     // (b) Over it (the meter set to 50 candidates) the fixpoint enumeration
     // grounds the same ops and the same facts.
-    let over = child("plain", &[("FF_FIXPOINT_CANDIDATES", "50")]);
+    let over = child(
+        "plain",
+        &[
+            ("FF_FIXPOINT_OVERFLOW", "1"),
+            ("FF_FIXPOINT_CANDIDATES", "50"),
+        ],
+    );
     assert_ne!(over, hatch, "the meter at 50 must re-route this task");
     assert_eq!(
         sorted(over),

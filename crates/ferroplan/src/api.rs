@@ -830,37 +830,39 @@ fn vars_debug(domain: &crate::types::Domain, task: &crate::packed::PackedTask) {
     let t0 = crate::clock::Clock::now();
     let groups = crate::invariants::synthesize(domain, task);
     let secs = t0.elapsed_secs();
-    // A greedy disjoint cover, largest group first: the variables a SAS+
-    // translation would take, with every uncovered fact its own binary
+    // The cover `vars.rs` would take (so `FF_INV_TRIM` shows here too):
+    // disjoint groups, largest first, every uncovered fact its own binary
     // variable.
-    let mut covered = vec![false; task.n_facts];
-    let mut order: Vec<&Vec<u32>> = groups.iter().collect();
-    order.sort_by_key(|g| std::cmp::Reverse(g.len()));
-    let mut vars = 0usize;
-    let mut largest = 0usize;
-    for g in order {
-        if g.iter().any(|&f| covered[f as usize]) {
-            continue;
-        }
-        for &f in g {
-            covered[f as usize] = true;
-        }
-        vars += 1;
-        largest = largest.max(g.len());
-    }
-    let in_groups = covered.iter().filter(|c| **c).count();
+    let cover = crate::vars::Variables::from_groups(task.n_facts, &groups);
+    let multi: Vec<&Vec<u32>> = cover.vars.iter().filter(|v| v.len() >= 2).collect();
+    let in_groups: usize = multi.iter().map(|v| v.len()).sum();
+    let largest = multi.iter().map(|v| v.len()).max().unwrap_or(0);
     let singletons = task.n_facts - in_groups;
     eprintln!(
         "vars: {} groups, {} disjoint ({} facts of {} covered, largest {}), {} singletons, {} variables, {:.3}s",
         groups.len(),
-        vars,
+        multi.len(),
         in_groups,
         task.n_facts,
         largest,
         singletons,
-        vars + singletons,
+        multi.len() + singletons,
         secs
     );
+    // THE SOUNDNESS FIXTURE (0.32 Lane V.0, `FF_INV_CHECK=1`): every group
+    // at-most-one in every state of a batch of random walks.
+    if std::env::var("FF_INV_CHECK").is_ok() {
+        let (states, bad) = crate::invariants::violations_on_walks(task, &groups, 20, 200);
+        eprintln!(
+            "inv check: {} groups, {} states, {} violations",
+            groups.len(),
+            states,
+            bad
+        );
+    }
+    if std::env::var("FF_VARS_DEBUG").is_ok_and(|v| v == "exit") {
+        std::process::exit(0);
+    }
 }
 
 /// THE GROUNDER'S BYTES-PER-OP RECEIPT (0.31 Phase 0.6, `FF_GROUND_DEBUG=1`):
