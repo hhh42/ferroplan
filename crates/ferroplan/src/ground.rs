@@ -1620,6 +1620,244 @@ fn sort_survivors(v: &mut Vec<Vec<u32>>, tick: &mut WallTick) -> bool {
 /// producer predicates (statics are never added), so checking BOTH literal
 /// kinds against the union set is exact. Stratum-1 callers pass `&[]` and
 /// the plain init set — byte-identical to the unstratified path.
+/// THE FLAT LEAF (0.32 Lane G): a binding's precondition and effect, built
+/// from templates compiled once an action instead of by walking the formula
+/// with a `String` binding map.
+///
+/// The string leaf builds every atom of every candidate as `(String,
+/// Vec<String>)` -- for the post-filter, for `to_dnf`, for the effect --
+/// hashes each with SipHash against the atom set and again into the intern
+/// table, and frees it; a sample of labyrinth 10 puts four tenths of the
+/// grounding in malloc/free/memmove/memcmp and a tenth in SipHash. A FLAT
+/// action (the precondition a conjunction of atoms, negated atoms, object
+/// equalities and comparisons; the effect a conjunction of adds, deletes
+/// and numeric updates; every variable a parameter; no atom wider than
+/// [`FLAT_KEY`]) needs none of it: an atom is a template and the objects'
+/// integer ids, and what the string leaf asked of the atom (is it in the
+/// atom set, what is its id in this chunk's table) is remembered per
+/// template under that integer key. The string atom is built once per
+/// distinct atom, at the moment the string leaf would first have interned
+/// it, so the table -- and the task -- is the same byte for byte
+/// (`benchmarks/ground-diff.py`; `FF_NO_FLAT_GROUND=1` is the hatch).
+const FLAT_KEY: usize = 8;
+type FlatKey = [u32; FLAT_KEY];
+
+#[derive(Clone)]
+enum FlatSlot {
+    Param(usize),
+    Const(u32),
+}
+
+struct FlatTmpl {
+    pred: Sym,
+    slots: Vec<FlatSlot>,
+    /// key -> is the atom in the atom set (asked lazily).
+    truth: FxHashMap<FlatKey, bool>,
+    /// key -> the atom's id in the chunk's table (interned lazily).
+    ids: FxHashMap<FlatKey, u32>,
+}
+
+impl FlatTmpl {
+    #[inline]
+    fn key(&self, vals: &[u32]) -> FlatKey {
+        let mut k = [u32::MAX; FLAT_KEY];
+        for (i, sl) in self.slots.iter().enumerate() {
+            k[i] = match sl {
+                FlatSlot::Param(p) => vals[*p],
+                FlatSlot::Const(c) => *c,
+            };
+        }
+        k
+    }
+    fn atom(&self, key: &FlatKey, names: &[Sym]) -> Atom {
+        (
+            self.pred.clone(),
+            key[..self.slots.len()]
+                .iter()
+                .map(|&i| names[i as usize].clone())
+                .collect(),
+        )
+    }
+    #[inline]
+    fn truth(&mut self, key: FlatKey, names: &[Sym], set: &HashSet<Atom>) -> bool {
+        if let Some(&t) = self.truth.get(&key) {
+            return t;
+        }
+        let t = set.contains(&self.atom(&key, names));
+        self.truth.insert(key, t);
+        t
+    }
+    #[inline]
+    fn id(&mut self, key: FlatKey, names: &[Sym], tab: &mut AtomIntern) -> u32 {
+        if let Some(&i) = self.ids.get(&key) {
+            return i;
+        }
+        let i = tab.id(self.atom(&key, names));
+        self.ids.insert(key, i);
+        i
+    }
+}
+
+enum FlatPre {
+    /// An atom leaf: template, negated, static (never added), deletable.
+    Atom(usize, bool, bool, bool),
+    /// An object (in)equality between two slots; `true` = negated.
+    Eq(FlatSlot, FlatSlot, bool),
+    /// `True`, or a preference (a classical planner ignores it).
+    True,
+    /// A numeric comparison, substituted as the string leaf does.
+    Comp(CompOp, Expr, Expr),
+}
+
+enum FlatEff {
+    Add(usize),
+    Del(usize),
+    /// A numeric effect: grounded by `ground_effect` itself.
+    Num(Effect),
+}
+
+/// Objects and constants by integer id, assigned on first sight.
+#[derive(Default)]
+struct FlatObjs {
+    ids: FxHashMap<Sym, u32>,
+    names: Vec<Sym>,
+}
+
+impl FlatObjs {
+    #[inline]
+    fn id(&mut self, o: &Sym) -> u32 {
+        if let Some(&i) = self.ids.get(o) {
+            return i;
+        }
+        let i = self.names.len() as u32;
+        self.ids.insert(o.clone(), i);
+        self.names.push(o.clone());
+        i
+    }
+}
+
+struct FlatAction {
+    objs: FlatObjs,
+    tmpls: Vec<FlatTmpl>,
+    /// The post-filter's literals (templates), in `join_lits` order.
+    join: Vec<usize>,
+    pre: Vec<FlatPre>,
+    eff: Vec<FlatEff>,
+}
+
+impl FlatAction {
+    /// `None` when the action is not flat (the string leaf has it).
+    fn compile(
+        action: &Action,
+        join_lits: &[(Sym, Vec<Term>)],
+        add_predicates: &HashSet<Sym>,
+        del_predicates: &HashSet<Sym>,
+    ) -> Option<FlatAction> {
+        let mut fa = FlatAction {
+            objs: FlatObjs::default(),
+            tmpls: Vec::new(),
+            join: Vec::new(),
+            pre: Vec::new(),
+            eff: Vec::new(),
+        };
+        for (p, a) in join_lits {
+            let t = fa.tmpl(action, p, a)?;
+            fa.join.push(t);
+        }
+        fa.pre_leaves(action, &action.precond, add_predicates, del_predicates)?;
+        fa.eff_leaves(action, &action.effect)?;
+        Some(fa)
+    }
+
+    fn slot(&mut self, action: &Action, t: &Term) -> Option<FlatSlot> {
+        Some(match t {
+            Term::Const(c) => FlatSlot::Const(self.objs.id(c)),
+            Term::Var(v) => FlatSlot::Param(action.params.iter().position(|(pv, _)| pv == v)?),
+        })
+    }
+
+    fn tmpl(&mut self, action: &Action, pred: &Sym, args: &[Term]) -> Option<usize> {
+        if args.len() > FLAT_KEY {
+            return None;
+        }
+        let mut slots = Vec::with_capacity(args.len());
+        for t in args {
+            slots.push(self.slot(action, t)?);
+        }
+        self.tmpls.push(FlatTmpl {
+            pred: pred.clone(),
+            slots,
+            truth: FxHashMap::default(),
+            ids: FxHashMap::default(),
+        });
+        Some(self.tmpls.len() - 1)
+    }
+
+    fn pre_leaves(
+        &mut self,
+        action: &Action,
+        f: &Formula,
+        add_predicates: &HashSet<Sym>,
+        del_predicates: &HashSet<Sym>,
+    ) -> Option<()> {
+        let atom = |fa: &mut FlatAction, p: &Sym, a: &[Term], neg: bool| -> Option<()> {
+            let t = fa.tmpl(action, p, a)?;
+            fa.pre.push(FlatPre::Atom(
+                t,
+                neg,
+                !add_predicates.contains(p),
+                del_predicates.contains(p),
+            ));
+            Some(())
+        };
+        match f {
+            Formula::And(fs) => {
+                for c in fs {
+                    self.pre_leaves(action, c, add_predicates, del_predicates)?;
+                }
+            }
+            Formula::Atom(p, a) => atom(self, p, a, false)?,
+            Formula::Eq(x, y) => {
+                let (x, y) = (self.slot(action, x)?, self.slot(action, y)?);
+                self.pre.push(FlatPre::Eq(x, y, false));
+            }
+            Formula::Not(inner) => match &**inner {
+                Formula::Atom(p, a) => atom(self, p, a, true)?,
+                Formula::Eq(x, y) => {
+                    let (x, y) = (self.slot(action, x)?, self.slot(action, y)?);
+                    self.pre.push(FlatPre::Eq(x, y, true));
+                }
+                _ => return None,
+            },
+            Formula::True | Formula::Pref(_, _) => self.pre.push(FlatPre::True),
+            Formula::Comp(op, l, r) => self.pre.push(FlatPre::Comp(*op, l.clone(), r.clone())),
+            _ => return None,
+        }
+        Some(())
+    }
+
+    fn eff_leaves(&mut self, action: &Action, e: &Effect) -> Option<()> {
+        match e {
+            Effect::And(es) => {
+                for c in es {
+                    self.eff_leaves(action, c)?;
+                }
+            }
+            Effect::Add(p, a) => {
+                let t = self.tmpl(action, p, a)?;
+                self.eff.push(FlatEff::Add(t));
+            }
+            Effect::Del(p, a) => {
+                let t = self.tmpl(action, p, a)?;
+                self.eff.push(FlatEff::Del(t));
+            }
+            Effect::Num(..) => self.eff.push(FlatEff::Num(e.clone())),
+            _ => return None,
+        }
+        Some(())
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn ground_action(
     action: &Action,
@@ -1656,6 +1894,12 @@ fn ground_action(
     join_lits.extend(extra_join_lits.iter().cloned());
     let mut out = Vec::new();
     let mut tab = AtomIntern::default();
+    // The flat leaf folds static literals as `to_dnf` does under
+    // `dnf_static`; with that hatched off the string leaf keeps the action.
+    let mut flat = (dnf_static && std::env::var("FF_NO_FLAT_GROUND").is_err())
+        .then(|| FlatAction::compile(action, &join_lits, add_predicates, del_predicates))
+        .flatten();
+    let mut vals: Vec<u32> = Vec::with_capacity(param_vars.len());
     let mut tick = WallTick {
         wall,
         n: 0,
@@ -1678,6 +1922,128 @@ fn ground_action(
                 if skip.contains(&args) {
                     return;
                 }
+            }
+            if let Some(fa) = flat.as_mut() {
+                // The string leaf below, step for step, on integer keys.
+                vals.clear();
+                for v in &param_vars {
+                    vals.push(fa.objs.id(&b[v]));
+                }
+                let FlatAction {
+                    objs,
+                    tmpls,
+                    join,
+                    pre,
+                    eff,
+                } = fa;
+                // the post-filter
+                for &t in join.iter() {
+                    let k = tmpls[t].key(&vals);
+                    if !tmpls[t].truth(k, &objs.names, join_atoms) {
+                        return;
+                    }
+                }
+                // the precondition: one conjunct, or statically false
+                let mut pos: Vec<(usize, FlatKey)> = Vec::new();
+                let mut neg: Vec<(usize, FlatKey)> = Vec::new();
+                let mut num_pre: Vec<RawNumPre> = Vec::new();
+                let val = |sl: &FlatSlot| match sl {
+                    FlatSlot::Param(p) => vals[*p],
+                    FlatSlot::Const(c) => *c,
+                };
+                for leaf in pre.iter() {
+                    if dnf_wall_hit() {
+                        return;
+                    }
+                    match leaf {
+                        FlatPre::True => {}
+                        FlatPre::Eq(x, y, negated) => {
+                            if (val(x) == val(y)) == *negated {
+                                return;
+                            }
+                        }
+                        FlatPre::Comp(op, l, r) => {
+                            num_pre.push((*op, subst_expr(l, b), subst_expr(r, b)));
+                        }
+                        FlatPre::Atom(t, negated, is_static, deletable) => {
+                            let k = tmpls[*t].key(&vals);
+                            if *is_static {
+                                let truth = tmpls[*t].truth(k, &objs.names, join_atoms);
+                                match (truth, *negated) {
+                                    (false, false) => return,
+                                    (false, true) => continue,
+                                    (true, false) if !deletable => continue,
+                                    (true, true) if !deletable => return,
+                                    _ => {}
+                                }
+                            }
+                            if *negated {
+                                neg.push((*t, k));
+                            } else {
+                                pos.push((*t, k));
+                            }
+                        }
+                    }
+                }
+                // the effect, interned first as the string leaf does
+                let mut add_ids: Vec<u32> = Vec::new();
+                let mut del_ids: Vec<u32> = Vec::new();
+                let mut num: Vec<RawNumEff> = Vec::new();
+                for e in eff.iter() {
+                    if let FlatEff::Num(ne) = e {
+                        let mut r = REff {
+                            add: vec![],
+                            del: vec![],
+                            num: vec![],
+                            cond: vec![],
+                        };
+                        ground_effect(ne, b, objects_of_type, &empty_conj(), &mut r, None);
+                        num.append(&mut r.num);
+                    }
+                }
+                for e in eff.iter() {
+                    if let FlatEff::Add(t) = e {
+                        let k = tmpls[*t].key(&vals);
+                        add_ids.push(tmpls[*t].id(k, &objs.names, &mut tab));
+                    }
+                }
+                for e in eff.iter() {
+                    if let FlatEff::Del(t) = e {
+                        let k = tmpls[*t].key(&vals);
+                        del_ids.push(tmpls[*t].id(k, &objs.names, &mut tab));
+                    }
+                }
+                let (n_pos, n_neg, n_add) =
+                    (pos.len() as u32, neg.len() as u32, add_ids.len() as u32);
+                let mut lits =
+                    Vec::with_capacity(pos.len() + neg.len() + add_ids.len() + del_ids.len());
+                for (t, k) in pos.into_iter().chain(neg) {
+                    lits.push(tmpls[t].id(k, &objs.names, &mut tab));
+                }
+                lits.extend_from_slice(&add_ids);
+                lits.extend_from_slice(&del_ids);
+                let mut display = String::with_capacity(
+                    action.name.len() + param_vars.iter().map(|v| b[v].len() + 1).sum::<usize>(),
+                );
+                display.push_str(&action.name);
+                for v in &param_vars {
+                    display.push(' ');
+                    display.push_str(&b[v]);
+                }
+                out.push(RawOp {
+                    display,
+                    lits,
+                    n_pos,
+                    n_neg,
+                    n_add,
+                    num_pre,
+                    num,
+                    cond: CondRows::default(),
+                    multi: false,
+                    monitored: action.monitored,
+                    tab: 0,
+                });
+                return;
             }
             // The enumeration already pruned on every static literal decidable
             // during binding; this post-filter keeps the remainder (literals
@@ -4226,6 +4592,15 @@ fn task_fingerprint_debug(t: &PackedTask) {
         }
         for (i, f) in t.fact_names.iter().enumerate() {
             eprintln!("ground fact {i}: {f}");
+        }
+        for (i, f) in t.fluent_names.iter().enumerate() {
+            eprintln!("ground fluent {i}: {f}");
+        }
+        for i in 0..t.n_ops {
+            let (np, ne) = (t.pre_num.slice(i), t.num_eff.slice(i));
+            if !np.is_empty() || !ne.is_empty() {
+                eprintln!("ground op {i} num: {np:?} / {ne:?}");
+            }
         }
     }
     // `FF_GROUND_DEBUG=exit`: the process ends here, at its first grounded

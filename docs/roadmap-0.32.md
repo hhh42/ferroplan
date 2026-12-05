@@ -433,6 +433,43 @@ literal bound FIRST (its new atoms drive the join), which is an
 enumeration-order change inside `for_each_binding`, and belongs with the
 integer rewrite, not before it.
 
+**(5) BUILT 2026-12-04: the flat leaf.** The sample said where to cut:
+the enumeration recursion is a twentieth of the time, the LEAF --
+post-filter, `to_dnf`, `ground_effect`, interning, all on `String` atoms
+-- is the rest. A flat action (precondition a conjunction of atoms,
+negated atoms, object equalities, comparisons; effect a conjunction of
+adds, deletes, numeric updates; every variable a parameter; no atom
+wider than eight arguments) now compiles once into templates, and a
+binding's atoms are a template and integer object ids: membership in
+the atom set and the atom's id in the chunk table are remembered per
+template under that key, and the string atom is built once per distinct
+atom, at the moment the string leaf would first have interned it. Other
+actions (quantifiers, conditional effects, disjunction) keep the string
+leaf. `FF_NO_FLAT_GROUND=1` is the hatch.
+
+- *Identity* (`ground-diff.py`, one build, flat against the hatch,
+  `--twice`): 1,149 of 1,168 sampled cells identical, 0 unstable, 18
+  ground under neither in 30 s, 1 grounds only flat. On the 389 routed
+  instances with the overflow route on: 313 identical, 58 neither, 17
+  ground only flat inside 40 s, 1 only string (recharging-robots 19,
+  four 4-8 GB jobs at once; alone both ground to one fingerprint, flat
+  in 19 s, string in 27 s).
+- *Seconds of CPU, grounding only:* labyrinth 10 16.6 -> 6.1; tetris 5
+  4.4 -> 1.8; tidybot 5 0.42 -> 0.21; elevator 10 0.25 -> 0.14;
+  folding 2 by the route 13 s where the plain string leaf took 119 s.
+  Caldera 3 does not move (22.5 s plain): its actions are not flat, and
+  the route is what grounds it (0.7 s).
+- *A second determinism defect, found by the differential:*
+  settlers-numeric 4 gave one binary two fingerprints. `pddl3::compile`
+  folds metric fluents into total-cost by walking a hash map, so an
+  action that increases two of them got its mirrored cost effects in a
+  different order each run. Now in name order; `ground_det.rs` pins it
+  (fails on the old code).
+- *What it does to the route's verdict:* labyrinth 10 grounds in 13 s by
+  the route and 7 s plain -- still twice, but 13 s is under the 19 s the
+  plain route cost when the A/B lost those cells. The route stays opt-in
+  until `route-ab.py` is re-read on this build.
+
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
 **Kill:** the profile names no field above a quarter of resident bytes

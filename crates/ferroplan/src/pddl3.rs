@@ -1762,7 +1762,14 @@ pub fn compile(domain: &Domain, problem: &Problem) -> Compiled {
     // monotone, under forall) are left out and surfaced via `warn_other`.
     let mut metric_other = other;
     let mut folded_metric = false;
-    for (fname, &coeff) in &others {
+    // In NAME order: `others` is a hash map, and walking it as it lies
+    // appended the mirrors -- two metric fluents one action increases, e.g.
+    // settlers' labour and resource-use -- in an order that changed from
+    // run to run, and the grounded task with it (found by the 0.32 flat
+    // leaf's differential: one binary, two fingerprints).
+    let mut folded_terms: Vec<(&String, &f64)> = others.iter().collect();
+    folded_terms.sort_by(|a, b| a.0.cmp(b.0));
+    for (fname, &coeff) in folded_terms {
         if coeff == 0.0 {
             continue;
         }
