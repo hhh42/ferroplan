@@ -304,7 +304,11 @@ fn ladder_rungs_pay_the_wall() {
             // debug fixture only recreated the false-pass, not a faster
             // one. n=30 reliably overruns on both profiles (checkpoint
             // fires 1.0-1.7 s in, every run).
-            "ground-wall" | "ground-wall-hatched" => bindstorm(30),
+            // 56 objects since 0.32 Lane G: the enumeration asks a literal
+            // by integer key, and the 30-object storm (24 M leaf checks,
+            // seconds of string building until then) grounds in 0.17 s --
+            // under the 1 s wall it was built to overrun.
+            "ground-wall" | "ground-wall-hatched" => bindstorm(56),
             other => panic!("unknown scenario {other}"),
         };
         let opts = ferroplan::Options {

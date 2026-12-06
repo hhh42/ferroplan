@@ -1,0 +1,30 @@
+# ff /Volumes/Data/Projects/ferroplan-0.32/target/int/ff (Sun Dec  6 07:18:48 2026), wall 60 s, one thread, 28 instances; arms: on (default), off (FF_NO_FIXPOINT_OVERFLOW=1)
+both     ipc-2023/labyrinth-agile/5    on solved     60.0 s len 19    off solved     60.0 s len 19
+neither  ipc-2023/labyrinth-agile/6    on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-agile/7    on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/8    on solved     60.0 s len 23    off solved     60.0 s len 23
+GAINED   ipc-2023/labyrinth-agile/9    on solved     60.0 s len 35    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/10   on solved     60.1 s len 22    off solved     60.0 s len 22
+neither  ipc-2023/labyrinth-agile/11   on unsolved   60.0 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-agile/12   on unsolved   60.0 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-agile/13   on unsolved   60.1 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-agile/14   on unsolved   60.1 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-agile/15   on unsolved   60.1 s len 0     off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/16   on solved     60.1 s len 23    off solved     60.1 s len 23
+neither  ipc-2023/labyrinth-agile/17   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-agile/18   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-agile/19   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-agile/20   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-optimal/10   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-optimal/11   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-optimal/12   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+GAINED   ipc-2023/labyrinth-optimal/13   on solved     60.0 s len 41    off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-optimal/14   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-optimal/15   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-optimal/16   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-optimal/17   on solved     60.0 s len 20    off solved     60.0 s len 20
+neither  ipc-2023/labyrinth-optimal/18   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-optimal/19   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+neither  ipc-2023/labyrinth-optimal/20   on unsolved   60.1 s len 0     off unsolved   60.1 s len 0
+both     ipc-2014/thoughtful-sequential-multi-core/2    on solved     58.3 s len 110   off solved     59.5 s len 110
+# gained 2, lost 0, solved by both 6 (their wall: 358 s on, 360 s off), by neither 20

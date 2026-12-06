@@ -1168,9 +1168,10 @@ fn mcv_order(
 /// parameter occupies (excluded from the key; a repeated parameter must
 /// read the same value at every such position to produce a candidate).
 struct LevelIndex {
-    lit: usize,
-    self_pos: Vec<bool>,
-    map: FxHashMap<Vec<Sym>, Vec<u32>>,
+    /// The literal's terms at the positions the level's own parameter does
+    /// not occupy: the key, read off the binding so far.
+    key_slots: Vec<FlatSlot>,
+    map: FxHashMap<Vec<u32>, Vec<u32>>,
 }
 
 /// Build the per-level candidate indexes for the MCV recursion. Levels
@@ -1178,13 +1179,15 @@ struct LevelIndex {
 /// grouped scan of the atom set (fixpoint-mode reached sets are large)
 /// plus per-level index fills over each chosen predicate's own atoms —
 /// paid only where `mcv` armed (typed product above the threshold, where
-/// the enumeration itself dwarfs it).
+/// the enumeration itself dwarfs it). Keys are object ids in `objs` (0.32
+/// Lane G: the enumeration no longer builds a string to ask a question).
 fn build_level_index(
     params: &[(Sym, Sym)],
     domains: &[Vec<Sym>],
     order: &[usize],
     lits_at: &[Vec<&(Sym, Vec<Term>)>],
     init_atom_set: &HashSet<(Sym, Vec<Sym>)>,
+    objs: &mut FlatObjs,
 ) -> Vec<Option<LevelIndex>> {
     let param_pos = |v: &Sym| params.iter().position(|(pv, _)| pv == v);
     // One scan of the atom set, grouped by the predicates the indexed
@@ -1210,7 +1213,7 @@ fn build_level_index(
             // here (they all contain p by the lits_at construction; ties
             // are rare and the remaining literals still filter per
             // candidate below).
-            let (li, lit) = lits_at[j].iter().enumerate().next()?;
+            let lit = lits_at[j].first()?;
             let self_pos: Vec<bool> = lit
                 .1
                 .iter()
@@ -1224,7 +1227,7 @@ fn build_level_index(
                 .enumerate()
                 .map(|(di, o)| (o, di as u32))
                 .collect();
-            let mut map: FxHashMap<Vec<Sym>, Vec<u32>> = FxHashMap::default();
+            let mut map: FxHashMap<Vec<u32>, Vec<u32>> = FxHashMap::default();
             for &args in by_pred.get(&lit.0).map(Vec::as_slice).unwrap_or(&[]) {
                 if args.len() != lit.1.len() {
                     continue;
@@ -1253,12 +1256,12 @@ fn build_level_index(
                 let Some(&di) = val_di.get(cand) else {
                     continue;
                 };
-                let key: Vec<Sym> = lit
+                let key: Vec<u32> = lit
                     .1
                     .iter()
                     .enumerate()
                     .filter(|(ti, _)| !self_pos[*ti])
-                    .map(|(ti, _)| args[ti].clone())
+                    .map(|(ti, _)| objs.id(&args[ti]))
                     .collect();
                 let bucket = map.entry(key).or_default();
                 if !bucket.contains(&di) {
@@ -1271,13 +1274,100 @@ fn build_level_index(
             for v in map.values_mut() {
                 v.sort_unstable();
             }
-            Some(LevelIndex {
-                lit: li,
-                self_pos,
-                map,
-            })
+            let key_slots: Vec<FlatSlot> = lit
+                .1
+                .iter()
+                .enumerate()
+                .filter(|(ti, _)| !self_pos[*ti])
+                .map(|(_, t)| match t {
+                    Term::Var(v) => {
+                        FlatSlot::Param(param_pos(v).expect("enum_lits vars are params"))
+                    }
+                    Term::Const(c) => FlatSlot::Const(objs.id(c)),
+                })
+                .collect();
+            Some(LevelIndex { key_slots, map })
         })
         .collect()
+}
+
+/// The binding as the string leaf wants it -- variable -> object -- built
+/// only when a leaf asks (0.32 Lane G). The enumeration hands out domain
+/// indexes; the map used to be kept current at every node of the recursion,
+/// two string copies and a hash a node, for leaves that mostly never read
+/// it.
+struct LazyBinding {
+    map: HashMap<Sym, Sym>,
+    valid: bool,
+}
+
+impl LazyBinding {
+    fn get(
+        &mut self,
+        params: &[(Sym, Sym)],
+        domains: &[Vec<Sym>],
+        idx: &[u32],
+    ) -> &HashMap<Sym, Sym> {
+        if !self.valid {
+            for (p, (v, _)) in params.iter().enumerate() {
+                let o = &domains[p][idx[p] as usize];
+                match self.map.get_mut(v) {
+                    Some(s) => s.clone_from(o),
+                    None => {
+                        self.map.insert(v.clone(), o.clone());
+                    }
+                }
+            }
+            self.valid = true;
+        }
+        &self.map
+    }
+}
+
+/// A join literal as the enumeration asks it: is this atom in the set? The
+/// answer is remembered per integer key (to a bound: past it the question
+/// is asked of the set each time, as it always was), and the string atom is
+/// built only for a key not seen before.
+struct LitCheck<'a> {
+    lit: &'a JoinLit,
+    slots: Vec<FlatSlot>,
+    memo: FxHashMap<FlatKey, bool>,
+}
+
+/// Remembered answers a literal: a million keys is some 40 MB.
+const LIT_MEMO_CAP: usize = 1 << 20;
+
+impl LitCheck<'_> {
+    fn holds(&mut self, cur: &[u32], names: &[Sym], set: &HashSet<Atom>) -> bool {
+        let val = |sl: &FlatSlot| match sl {
+            FlatSlot::Param(p) => cur[*p],
+            FlatSlot::Const(c) => *c,
+        };
+        let ask = |slots: &[FlatSlot]| {
+            set.contains(&(
+                self.lit.0.clone(),
+                slots
+                    .iter()
+                    .map(|sl| names[val(sl) as usize].clone())
+                    .collect::<Vec<Sym>>(),
+            ))
+        };
+        if self.slots.len() > FLAT_KEY {
+            return ask(&self.slots);
+        }
+        let mut key = [u32::MAX; FLAT_KEY];
+        for (i, sl) in self.slots.iter().enumerate() {
+            key[i] = val(sl);
+        }
+        if let Some(&t) = self.memo.get(&key) {
+            return t;
+        }
+        let t = ask(&self.slots);
+        if self.memo.len() < LIT_MEMO_CAP {
+            self.memo.insert(key, t);
+        }
+        t
+    }
 }
 
 /// `tick`: the wall checkpoint handle — a tripped wall abandons the
@@ -1290,7 +1380,8 @@ fn for_each_binding(
     init_atom_set: &HashSet<(Sym, Vec<Sym>)>,
     tick: &mut WallTick,
     mcv: bool,
-    mut f: impl FnMut(&HashMap<Sym, Sym>),
+    // The binding as domain indexes, one a parameter, and the map on demand.
+    mut f: impl FnMut(&[u32], &mut LazyBinding),
 ) {
     if domains.iter().any(|d| d.is_empty()) {
         return;
@@ -1324,11 +1415,42 @@ fn for_each_binding(
             _ => {} // not decidable during enumeration; the caller's post-filter has it
         }
     }
-    // For each enumerable literal: the visit-order level where it becomes
-    // fully bound (identity order reproduces the historical `lits_at`).
-    let levels_for = |order: &[usize]| -> Vec<Vec<&(Sym, Vec<Term>)>> {
-        let mut lits_at: Vec<Vec<&(Sym, Vec<Term>)>> = vec![Vec::new(); params.len()];
-        for lit in &enum_lits {
+    // INTEGERS (0.32 Lane G). The recursion used to keep a variable ->
+    // object map current at every node and ask each literal by building
+    // its atom, strings and all; on a task that is mostly real ops that
+    // was the grounder's time (labyrinth 16 by the fixpoint rounds: 27 s,
+    // three quarters of it allocation, copying and hashing of strings).
+    // Now a node holds object ids, a literal is asked by integer key, and
+    // the map is built at a leaf that reads it. What is visited, and in
+    // what order, is unchanged.
+    let mut objs = FlatObjs::default();
+    let oid: Vec<Vec<u32>> = domains
+        .iter()
+        .map(|d| d.iter().map(|o| objs.id(o)).collect())
+        .collect();
+    let mut checks: Vec<LitCheck> = enum_lits
+        .iter()
+        .map(|lit| LitCheck {
+            lit,
+            slots: lit
+                .1
+                .iter()
+                .map(|t| match t {
+                    Term::Var(v) => {
+                        FlatSlot::Param(param_pos(v).expect("enum_lits vars are params"))
+                    }
+                    Term::Const(c) => FlatSlot::Const(objs.id(c)),
+                })
+                .collect(),
+            memo: FxHashMap::default(),
+        })
+        .collect();
+    // For each enumerable literal (its index in `checks`): the visit-order
+    // level where it becomes fully bound (identity order reproduces the
+    // historical `lits_at`).
+    let levels_for = |order: &[usize]| -> Vec<Vec<usize>> {
+        let mut lits_at: Vec<Vec<usize>> = vec![Vec::new(); params.len()];
+        for (ci, lit) in enum_lits.iter().enumerate() {
             let mut level = 0usize;
             for t in &lit.1 {
                 if let Term::Var(v) = t {
@@ -1337,10 +1459,16 @@ fn for_each_binding(
                     level = level.max(at);
                 }
             }
-            lits_at[level].push(*lit);
+            lits_at[level].push(ci);
         }
         lits_at
     };
+    let mut lazy = LazyBinding {
+        map: HashMap::new(),
+        valid: false,
+    };
+    let mut cur = vec![0u32; params.len()];
+    let mut idx = vec![0u32; params.len()];
 
     if mcv {
         if let Some(order) = mcv_order(params, domains, &enum_lits) {
@@ -1365,7 +1493,11 @@ fn for_each_binding(
             // byte-safe; tests/mcv_ground.rs carries the battery).
             // `FF_NO_JOIN_INDEX=1` restores the plain domain walk.
             let jindex = if std::env::var("FF_NO_JOIN_INDEX").is_err() {
-                build_level_index(params, domains, &order, &lits_at, init_atom_set)
+                let lit_refs: Vec<Vec<&(Sym, Vec<Term>)>> = lits_at
+                    .iter()
+                    .map(|l| l.iter().map(|&ci| enum_lits[ci]).collect())
+                    .collect();
+                build_level_index(params, domains, &order, &lit_refs, init_atom_set, &mut objs)
             } else {
                 Vec::new()
             };
@@ -1375,12 +1507,13 @@ fn for_each_binding(
             fn mrec(
                 j: usize,
                 order: &[usize],
-                params: &[(Sym, Sym)],
-                domains: &[Vec<Sym>],
-                lits_at: &[Vec<&(Sym, Vec<Term>)>],
+                oid: &[Vec<u32>],
+                lits_at: &[Vec<usize>],
+                checks: &mut [LitCheck],
                 jindex: &[Option<LevelIndex>],
+                names: &[Sym],
                 init: &HashSet<(Sym, Vec<Sym>)>,
-                binding: &mut HashMap<Sym, Sym>,
+                cur: &mut [u32],
                 idx: &mut [u32],
                 tick: &mut WallTick,
                 out: &mut Vec<Vec<u32>>,
@@ -1396,39 +1529,40 @@ fn for_each_binding(
                     return true;
                 }
                 let p = order[j];
-                let var = &params[p].0;
                 if let Some(li) = jindex.get(j).and_then(|x| x.as_ref()) {
                     // Candidate walk: only values the indexed literal
                     // admits under the current bound-position key. The
                     // full lits_at check still runs per candidate (other
                     // same-level literals must hold too).
-                    let lit = lits_at[j][li.lit];
-                    let mut key: Vec<Sym> = Vec::with_capacity(lit.1.len());
-                    for (ti, t) in lit.1.iter().enumerate() {
-                        if li.self_pos[ti] {
-                            continue;
-                        }
-                        key.push(match t {
-                            Term::Var(v) => binding[v].clone(),
-                            Term::Const(c) => c.clone(),
-                        });
-                    }
+                    let key: Vec<u32> = li
+                        .key_slots
+                        .iter()
+                        .map(|sl| match sl {
+                            FlatSlot::Param(q) => cur[*q],
+                            FlatSlot::Const(c) => *c,
+                        })
+                        .collect();
                     for &di in li.map.get(&key).map(Vec::as_slice).unwrap_or(&[]) {
-                        binding.insert(var.clone(), domains[p][di as usize].clone());
+                        cur[p] = oid[p][di as usize];
                         idx[p] = di;
-                        let ok = lits_at[j].iter().all(|lit| {
-                            init.contains(&(lit.0.clone(), subst_args(&lit.1, binding)))
-                        });
+                        let mut ok = true;
+                        for &ci in &lits_at[j] {
+                            if !checks[ci].holds(cur, names, init) {
+                                ok = false;
+                                break;
+                            }
+                        }
                         if ok
                             && !mrec(
                                 j + 1,
                                 order,
-                                params,
-                                domains,
+                                oid,
                                 lits_at,
+                                checks,
                                 jindex,
+                                names,
                                 init,
-                                binding,
+                                cur,
                                 idx,
                                 tick,
                                 out,
@@ -1437,25 +1571,29 @@ fn for_each_binding(
                             return false;
                         }
                     }
-                    binding.remove(var);
                     return true;
                 }
-                for (di, o) in domains[p].iter().enumerate() {
-                    binding.insert(var.clone(), o.clone());
+                for di in 0..oid[p].len() {
+                    cur[p] = oid[p][di];
                     idx[p] = di as u32;
-                    let ok = lits_at[j]
-                        .iter()
-                        .all(|lit| init.contains(&(lit.0.clone(), subst_args(&lit.1, binding))));
+                    let mut ok = true;
+                    for &ci in &lits_at[j] {
+                        if !checks[ci].holds(cur, names, init) {
+                            ok = false;
+                            break;
+                        }
+                    }
                     if ok
                         && !mrec(
                             j + 1,
                             order,
-                            params,
-                            domains,
+                            oid,
                             lits_at,
+                            checks,
                             jindex,
+                            names,
                             init,
-                            binding,
+                            cur,
                             idx,
                             tick,
                             out,
@@ -1464,21 +1602,19 @@ fn for_each_binding(
                         return false;
                     }
                 }
-                binding.remove(var);
                 true
             }
-            let mut binding: HashMap<Sym, Sym> = HashMap::new();
-            let mut idx = vec![0u32; params.len()];
             let mut survivors: Vec<Vec<u32>> = Vec::new();
             mrec(
                 0,
                 &order,
-                params,
-                domains,
+                &oid,
                 &lits_at,
+                &mut checks,
                 &jindex,
+                &objs.names,
                 init_atom_set,
-                &mut binding,
+                &mut cur,
                 &mut idx,
                 tick,
                 &mut survivors,
@@ -1496,10 +1632,8 @@ fn for_each_binding(
                 if tick.tripped() {
                     return; // wall: the caller discards the output wholesale
                 }
-                for (p, &di) in tup.iter().enumerate() {
-                    binding.insert(params[p].0.clone(), domains[p][di as usize].clone());
-                }
-                f(&binding);
+                lazy.valid = false;
+                f(tup, &mut lazy);
             }
             return;
         }
@@ -1507,49 +1641,72 @@ fn for_each_binding(
 
     let identity: Vec<usize> = (0..params.len()).collect();
     let lits_at = levels_for(&identity);
-    let mut binding: HashMap<Sym, Sym> = HashMap::new();
     // Returns false iff the wall tripped — the whole recursion unwinds.
     #[allow(clippy::too_many_arguments)]
     fn rec(
         k: usize,
-        params: &[(Sym, Sym)],
-        domains: &[Vec<Sym>],
-        lits_at: &[Vec<&(Sym, Vec<Term>)>],
+        oid: &[Vec<u32>],
+        lits_at: &[Vec<usize>],
+        checks: &mut [LitCheck],
+        names: &[Sym],
         init: &HashSet<(Sym, Vec<Sym>)>,
-        binding: &mut HashMap<Sym, Sym>,
+        cur: &mut [u32],
+        idx: &mut [u32],
+        lazy: &mut LazyBinding,
         tick: &mut WallTick,
-        f: &mut impl FnMut(&HashMap<Sym, Sym>),
+        f: &mut impl FnMut(&[u32], &mut LazyBinding),
     ) -> bool {
         if tick.tripped() {
             return false;
         }
-        if k == params.len() {
+        if k == oid.len() {
             if tick.over_cap() {
                 return false;
             }
-            f(binding);
+            lazy.valid = false;
+            f(idx, lazy);
             return true;
         }
-        let var = &params[k].0;
-        for o in &domains[k] {
-            binding.insert(var.clone(), o.clone());
-            let ok = lits_at[k]
-                .iter()
-                .all(|lit| init.contains(&(lit.0.clone(), subst_args(&lit.1, binding))));
-            if ok && !rec(k + 1, params, domains, lits_at, init, binding, tick, f) {
+        for di in 0..oid[k].len() {
+            cur[k] = oid[k][di];
+            idx[k] = di as u32;
+            let mut ok = true;
+            for &ci in &lits_at[k] {
+                if !checks[ci].holds(cur, names, init) {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok
+                && !rec(
+                    k + 1,
+                    oid,
+                    lits_at,
+                    checks,
+                    names,
+                    init,
+                    cur,
+                    idx,
+                    lazy,
+                    tick,
+                    f,
+                )
+            {
                 return false;
             }
         }
-        binding.remove(var);
         true
     }
     rec(
         0,
-        params,
-        domains,
+        &oid,
         &lits_at,
+        &mut checks,
+        &objs.names,
         init_atom_set,
-        &mut binding,
+        &mut cur,
+        &mut idx,
+        &mut lazy,
         tick,
         &mut f,
     );
@@ -1868,7 +2025,9 @@ fn ground_action(
     del_predicates: &HashSet<Sym>,
     extra_join_lits: &[(Sym, Vec<Term>)],
     dnf_static: bool,
-    skip_bindings: Option<&FxHashSet<Vec<Sym>>>,
+    // Bindings already emitted (fixpoint rounds), each as its parameters'
+    // FIRST domain index of the object bound (`DomPos`'s first entry).
+    skip_bindings: Option<&FxHashSet<Vec<u32>>>,
     wall: Option<&GroundWall>,
     mcv_threshold: Option<f64>,
     // Bindings this call may hand out (`u64::MAX`: no cap); see `WallTick::cap`.
@@ -1900,6 +2059,25 @@ fn ground_action(
         .then(|| FlatAction::compile(action, &join_lits, add_predicates, del_predicates))
         .flatten();
     let mut vals: Vec<u32> = Vec::with_capacity(param_vars.len());
+    // domain index -> the flat leaf's object id (asked once a value).
+    let mut flat_ids: Vec<Vec<u32>> = domains.iter().map(|d| vec![u32::MAX; d.len()]).collect();
+    // domain index -> the first index of the same object (a domain may list
+    // an object twice): the key `skip_bindings` holds.
+    let canon: Vec<Vec<u32>> = if skip_bindings.is_some() {
+        domains
+            .iter()
+            .map(|d| {
+                let mut first: FxHashMap<&Sym, u32> = FxHashMap::default();
+                d.iter()
+                    .enumerate()
+                    .map(|(i, o)| *first.entry(o).or_insert(i as u32))
+                    .collect()
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let mut skip_key: Vec<u32> = Vec::with_capacity(param_vars.len());
     let mut tick = WallTick {
         wall,
         n: 0,
@@ -1913,21 +2091,26 @@ fn ground_action(
         join_atoms,
         &mut tick,
         mcv,
-        |b| {
+        |idx, lazy| {
             // Fixpoint rounds (0.12 Phase 3): a binding emitted in an earlier
             // round is final — skip it wholesale (its DNF conjuncts came
             // together), so each round pays only for NEW bindings' emission.
             if let Some(skip) = skip_bindings {
-                let args: Vec<Sym> = param_vars.iter().map(|v| b[v].clone()).collect();
-                if skip.contains(&args) {
+                skip_key.clear();
+                skip_key.extend(idx.iter().enumerate().map(|(p, &di)| canon[p][di as usize]));
+                if skip.contains(skip_key.as_slice()) {
                     return;
                 }
             }
             if let Some(fa) = flat.as_mut() {
                 // The string leaf below, step for step, on integer keys.
                 vals.clear();
-                for v in &param_vars {
-                    vals.push(fa.objs.id(&b[v]));
+                for (p, &di) in idx.iter().enumerate() {
+                    let slot = &mut flat_ids[p][di as usize];
+                    if *slot == u32::MAX {
+                        *slot = fa.objs.id(&domains[p][di as usize]);
+                    }
+                    vals.push(*slot);
                 }
                 let FlatAction {
                     objs,
@@ -1963,6 +2146,7 @@ fn ground_action(
                             }
                         }
                         FlatPre::Comp(op, l, r) => {
+                            let b = lazy.get(&action.params, &domains, idx);
                             num_pre.push((*op, subst_expr(l, b), subst_expr(r, b)));
                         }
                         FlatPre::Atom(t, negated, is_static, deletable) => {
@@ -1997,6 +2181,7 @@ fn ground_action(
                             num: vec![],
                             cond: vec![],
                         };
+                        let b = lazy.get(&action.params, &domains, idx);
                         ground_effect(ne, b, objects_of_type, &empty_conj(), &mut r, None);
                         num.append(&mut r.num);
                     }
@@ -2023,12 +2208,17 @@ fn ground_action(
                 lits.extend_from_slice(&add_ids);
                 lits.extend_from_slice(&del_ids);
                 let mut display = String::with_capacity(
-                    action.name.len() + param_vars.iter().map(|v| b[v].len() + 1).sum::<usize>(),
+                    action.name.len()
+                        + idx
+                            .iter()
+                            .enumerate()
+                            .map(|(p, &di)| domains[p][di as usize].len() + 1)
+                            .sum::<usize>(),
                 );
                 display.push_str(&action.name);
-                for v in &param_vars {
+                for (p, &di) in idx.iter().enumerate() {
                     display.push(' ');
-                    display.push_str(&b[v]);
+                    display.push_str(&domains[p][di as usize]);
                 }
                 out.push(RawOp {
                     display,
@@ -2049,6 +2239,7 @@ fn ground_action(
             // during binding; this post-filter keeps the remainder (literals
             // with quantified/unknown variables) AND stays the semantic oracle
             // for the pruning — the surviving set is identical by construction.
+            let b = lazy.get(&action.params, &domains, idx);
             for (p, a) in &join_lits {
                 let ga = subst_args(a, b);
                 if !join_atoms.contains(&(p.clone(), ga)) {
@@ -2720,7 +2911,7 @@ fn ground_v(
     // the restricted domains), which is the order the full re-enumeration
     // emitted them in: the op stream is the same, op for op.
     let route_rounds_dbg = std::env::var("FF_GROUND_DEBUG").is_ok();
-    let run_fixpoint = |tabs: &mut Vec<Vec<Atom>>| -> Vec<RawOp> {
+    let run_fixpoint = |tabs: &mut Vec<Vec<Atom>>, canon: bool| -> Vec<RawOp> {
         const MARK: &str = "\u{1}new ";
         let semi = std::env::var("FF_NO_SEMINAIVE").is_err();
         let dyn_lits: Vec<Vec<(Sym, Vec<Term>)>> = domain
@@ -2732,13 +2923,32 @@ fn ground_v(
         // again under the marked name.
         let mut reached = init_atom_set.clone();
         let mut delta: Vec<Atom> = Vec::new();
-        let mut emitted: Vec<FxHashSet<Vec<Sym>>> =
+        let mut emitted: Vec<FxHashSet<Vec<u32>>> =
             (0..n_actions).map(|_| FxHashSet::default()).collect();
         let mut per_action: Vec<Vec<RawOp>> = (0..n_actions).map(|_| Vec::new()).collect();
         // Per action, per parameter: object -> its index in the restricted
         // domain (the binding order's key). Built on the first round that
         // needs it.
-        let mut dom_pos: Option<Vec<DomPos>> = None;
+        let build_dom_pos = || -> Vec<DomPos> {
+            domain
+                .actions
+                .iter()
+                .map(|a| {
+                    let sl = static_top_atoms(&a.precond, &add_predicates);
+                    restricted_domains(a, &objects_of_type, &init_unary, &sl)
+                        .iter()
+                        .map(|d| {
+                            let mut m: FxHashMap<Sym, Vec<u32>> = FxHashMap::default();
+                            for (i, o) in d.iter().enumerate() {
+                                m.entry(o.clone()).or_default().push(i as u32);
+                            }
+                            m
+                        })
+                        .collect()
+                })
+                .collect()
+        };
+        let dom_pos: Vec<DomPos> = build_dom_pos();
         let mut round = 0usize;
         loop {
             round += 1;
@@ -2787,6 +2997,7 @@ fn ground_v(
                     u64::MAX,
                 )
             });
+            let enum_secs = round_t0.elapsed().as_secs_f64();
             let mut next_delta: Vec<Atom> = Vec::new();
             let mut round_ops: Vec<Vec<RawOp>> = (0..n_actions).map(|_| Vec::new()).collect();
             for ((ai, _), chunk) in jobs.iter().zip(chunks) {
@@ -2806,12 +3017,20 @@ fn ground_v(
                 // conjuncts are several ops with one binding, and all of
                 // them are kept; the same binding from a later literal's
                 // pass is a repeat, and none are.
-                let mut fresh: FxHashSet<Vec<Sym>> = FxHashSet::default();
+                let mut fresh: FxHashSet<Vec<u32>> = FxHashSet::default();
                 for mut op in ops {
+                    // ... as each word's first index in its parameter's
+                    // domain, the key `ground_action` skips by.
                     let words: Vec<&str> = op.display.split_whitespace().collect();
-                    let args: Vec<Sym> = words[words.len().saturating_sub(n_params)..]
+                    let args: Vec<u32> = words[words.len().saturating_sub(n_params)..]
                         .iter()
-                        .map(|s| s.to_string())
+                        .zip(&dom_pos[ai])
+                        .map(|(w, m)| {
+                            m.get(*w)
+                                .and_then(|l| l.first())
+                                .copied()
+                                .unwrap_or(u32::MAX)
+                        })
                         .collect();
                     if !fresh.contains(&args) {
                         if !emitted[ai].insert(args.clone()) {
@@ -2832,32 +3051,13 @@ fn ground_v(
             }
             for (ai, mut ops) in round_ops.into_iter().enumerate() {
                 if incremental && !ops.is_empty() {
-                    let pos = dom_pos.get_or_insert_with(|| {
-                        domain
-                            .actions
-                            .iter()
-                            .map(|a| {
-                                let sl = static_top_atoms(&a.precond, &add_predicates);
-                                restricted_domains(a, &objects_of_type, &init_unary, &sl)
-                                    .iter()
-                                    .map(|d| {
-                                        let mut m: FxHashMap<Sym, Vec<u32>> = FxHashMap::default();
-                                        for (i, o) in d.iter().enumerate() {
-                                            m.entry(o.clone()).or_default().push(i as u32);
-                                        }
-                                        m
-                                    })
-                                    .collect()
-                            })
-                            .collect()
-                    });
-                    ops = in_binding_order(ops, domain.actions[ai].params.len(), &pos[ai]);
+                    ops = in_binding_order(ops, domain.actions[ai].params.len(), &dom_pos[ai]);
                 }
                 per_action[ai].extend(ops);
             }
             if route_rounds_dbg {
                 eprintln!(
-                    "ground round {round}: {} ({} jobs), {} ops so far, {} reached, {} new atoms, {:.2} s",
+                    "ground round {round}: {} ({} jobs), {} ops so far, {} reached, {} new atoms, {:.2} s ({enum_secs:.2} enumerating)",
                     if incremental { "incremental" } else { "full" },
                     jobs.len(),
                     per_action.iter().map(Vec::len).sum::<usize>(),
@@ -2879,11 +3079,26 @@ fn ground_v(
             }
             delta = next_delta;
         }
+        // THE PLAIN ORDER (0.32 Lane G, the overflow route only). Rounds
+        // order an action's ops by when they became reachable, and a task
+        // whose ops are the plain route's in another order is searched
+        // differently: the second A/B (`route-ab2.txt`) gained labyrinth 7,
+        // 9 and 13 and lost labyrinth 16 and thoughtful 2 that way, every
+        // one of them the same in three passes, none of them grounding
+        // time. So an action's ops, all rounds together, are put back in
+        // binding order -- the order the plain enumeration emits the same
+        // bindings in -- and the route hands the search the plain task.
+        if canon {
+            for (ai, ops) in per_action.iter_mut().enumerate() {
+                let n = domain.actions[ai].params.len();
+                *ops = in_binding_order(std::mem::take(ops), n, &dom_pos[ai]);
+            }
+        }
         per_action.into_iter().flatten().collect::<Vec<RawOp>>()
     };
     let fix_on = std::env::var("FF_NO_FIXPOINT_GROUND").is_err();
     let fixpoint_raws: Option<Vec<RawOp>> =
-        (routed_fixpoint || (fixpoint && fix_on)).then(|| run_fixpoint(&mut tabs));
+        (routed_fixpoint || (fixpoint && fix_on)).then(|| run_fixpoint(&mut tabs, false));
     // THE OVERFLOW ROUTE (0.32 Lane G). The plain enumeration keeps every
     // binding its static literals admit; the reachability pass then keeps
     // the few that can ever fire -- caldera 3 keeps 2.1M candidates for
@@ -3069,7 +3284,7 @@ fn ground_v(
             Some(r) => r,
             None => {
                 tabs.clear();
-                let r = run_fixpoint(&mut tabs);
+                let r = run_fixpoint(&mut tabs, std::env::var("FF_NO_ROUTE_ORDER").is_err());
                 route_dbg(&format!(
                     "fixpoint, on overflow (the plain enumeration passed {n} candidates; \
                      the reached-restricted one kept {})",

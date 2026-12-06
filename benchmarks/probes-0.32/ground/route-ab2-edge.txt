@@ -1,0 +1,27 @@
+# ff /Volumes/Data/Projects/ferroplan-0.32/target/ab2/ff (Fri Dec  4 20:32:46 2026), wall 60 s, one thread, 7 instances; arms: on (default), off (FF_NO_FIXPOINT_OVERFLOW=1)
+LOST     ipc-2014/thoughtful-sequential-multi-core/2    on unsolved   60.0 s len 0     off solved     45.9 s len 110
+GAINED   ipc-2023/labyrinth-agile/7    on solved     60.0 s len 47    off unsolved   60.0 s len 0
+GAINED   ipc-2023/labyrinth-agile/9    on solved     60.0 s len 35    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/10   on solved     60.0 s len 22    off solved     60.0 s len 22
+LOST     ipc-2023/labyrinth-agile/16   on unsolved   60.1 s len 0     off solved     60.1 s len 23
+GAINED   ipc-2023/labyrinth-optimal/13   on solved     60.0 s len 41    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-optimal/17   on solved     60.0 s len 20    off solved     60.0 s len 20
+# gained 3, lost 2, solved by both 2 (their wall: 120 s on, 120 s off), by neither 0
+# ff /Volumes/Data/Projects/ferroplan-0.32/target/ab2/ff (Fri Dec  4 20:32:46 2026), wall 60 s, one thread, 7 instances; arms: on (default), off (FF_NO_FIXPOINT_OVERFLOW=1)
+LOST     ipc-2014/thoughtful-sequential-multi-core/2    on unsolved   60.0 s len 0     off solved     48.5 s len 110
+GAINED   ipc-2023/labyrinth-agile/7    on solved     60.0 s len 47    off unsolved   60.0 s len 0
+GAINED   ipc-2023/labyrinth-agile/9    on solved     60.0 s len 35    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/10   on solved     60.0 s len 22    off solved     60.0 s len 22
+LOST     ipc-2023/labyrinth-agile/16   on unsolved   60.1 s len 0     off solved     60.1 s len 23
+GAINED   ipc-2023/labyrinth-optimal/13   on solved     60.0 s len 41    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-optimal/17   on solved     60.0 s len 20    off solved     60.0 s len 20
+# gained 3, lost 2, solved by both 2 (their wall: 120 s on, 120 s off), by neither 0
+# ff /Volumes/Data/Projects/ferroplan-0.32/target/ab2/ff (Fri Dec  4 20:32:46 2026), wall 60 s, one thread, 7 instances; arms: on (default), off (FF_NO_FIXPOINT_OVERFLOW=1)
+LOST     ipc-2014/thoughtful-sequential-multi-core/2    on unsolved   60.0 s len 0     off solved     49.1 s len 110
+GAINED   ipc-2023/labyrinth-agile/7    on solved     60.0 s len 47    off unsolved   60.0 s len 0
+GAINED   ipc-2023/labyrinth-agile/9    on solved     60.0 s len 35    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/10   on solved     60.0 s len 22    off solved     60.0 s len 22
+LOST     ipc-2023/labyrinth-agile/16   on unsolved   60.0 s len 0     off solved     60.1 s len 23
+GAINED   ipc-2023/labyrinth-optimal/13   on solved     60.0 s len 41    off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-optimal/17   on solved     60.0 s len 20    off solved     60.0 s len 20
+# gained 3, lost 2, solved by both 2 (their wall: 120 s on, 120 s off), by neither 0

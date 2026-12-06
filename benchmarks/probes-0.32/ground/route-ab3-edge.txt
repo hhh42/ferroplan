@@ -1,0 +1,9 @@
+# ff /Volumes/Data/Projects/ferroplan-0.32/target/ab3/ff (Sun Dec  6 07:02:20 2026), wall 60 s, one thread, 7 instances; arms: on (default), off (FF_NO_FIXPOINT_OVERFLOW=1)
+both     ipc-2014/thoughtful-sequential-multi-core/2    on solved     46.9 s len 110   off solved     48.9 s len 110
+neither  ipc-2023/labyrinth-agile/7    on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+neither  ipc-2023/labyrinth-agile/9    on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-agile/10   on solved     60.0 s len 22    off solved     60.0 s len 22
+LOST     ipc-2023/labyrinth-agile/16   on unsolved   60.1 s len 0     off solved     60.0 s len 23
+neither  ipc-2023/labyrinth-optimal/13   on unsolved   60.0 s len 0     off unsolved   60.0 s len 0
+both     ipc-2023/labyrinth-optimal/17   on solved     60.0 s len 20    off solved     60.0 s len 20
+# gained 0, lost 1, solved by both 3 (their wall: 167 s on, 169 s off), by neither 3

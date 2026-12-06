@@ -470,6 +470,52 @@ leaf. `FF_NO_FLAT_GROUND=1` is the hatch.
   plain route cost when the A/B lost those cells. The route stays opt-in
   until `route-ab.py` is re-read on this build.
 
+**(6) BUILT 2026-12-06: the re-read, the plain order, and the integer
+enumeration.**
+
+- *The re-read (`route-ab2.txt`, the flat-leaf build):* gained 23, lost
+  3, both-solved wall 4,004 s on against 4,341 s off. Labyrinth turned
+  from 3 lost to 5 gained and 2 lost -- and three passes of the seven
+  edge cells on a quiet box (`route-ab2-edge.txt`) gave the same answer
+  every time. Not noise, and not grounding time either: the route built
+  the same ops and facts in ANOTHER ORDER (rounds order an action's ops
+  by when they became reachable), and the search broke its ties
+  differently. Labyrinth 7, 9, 13 were won that way and labyrinth 16 and
+  thoughtful 2 lost that way.
+- *The plain order:* on the overflow route an action's ops, all rounds
+  together, are put back in binding order (`in_binding_order`, the
+  routine the incremental rounds already used; `FF_NO_ROUTE_ORDER=1` is
+  the hatch). Labyrinth then grounds to the SAME fingerprint by either
+  route. Where the plain enumeration keeps candidates the route never
+  sees (thoughtful: 348,260 candidates for 8,295 ops) the ops are in the
+  plain order but the facts are still numbered by the route's own first
+  references -- the plain numbering depends on candidates that are never
+  ops, and the route exists not to enumerate them. Read on this build
+  (`route-ab3-edge.txt`): thoughtful 2 back, the three order-won
+  labyrinth cells gone with the order, labyrinth 16 still lost -- now
+  purely on time, 31 s of grounding by the route against 16 s plain.
+- *The integer enumeration:* a sample of that 31 s was allocation,
+  copying and SipHash of strings: `for_each_binding` kept a variable ->
+  object map current at every node, asked each join literal by building
+  its atom, and the leaf cloned the binding to ask whether a round had
+  emitted it. Now a node holds object ids, a literal is asked by integer
+  key (answers remembered to a bound, the string atom built once a key),
+  the MCV level index is keyed on ids, the emitted set holds domain-index
+  tuples, and the map is built only at a leaf that reads it (the string
+  leaf, a flat action's numeric rows). Labyrinth 16: 5.1 s plain (15.8),
+  9.1 s by the route (31); labyrinth 7: 0.7 s (2.0). `ground-diff`
+  against a425f7d, three a variant plus the 389 routed cells: 1,097
+  identical, 0 different, 23 more ground inside its 10 s wall.
+  The two binding-storm fixtures (`ladder_wall`, `tground_wall`) were 30
+  objects, 24 M leaf checks built to overrun a 1 s wall; they ground in
+  0.17 s now and were raised to 56 and 44.
+- *The edge again (`route-ab4-edge.txt`, every labyrinth cell and
+  thoughtful 2):* gained 2, lost 0 -- labyrinth 16 and thoughtful 2 are
+  solved by both. The route's standing rule (no lost cell) is met on the
+  cells that broke it; the default waits only on the whole 389 read on
+  this build (`route-ab5.txt`), since the plain order changes what the
+  other 360 are searched in.
+
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.
 **Kill:** the profile names no field above a quarter of resident bytes

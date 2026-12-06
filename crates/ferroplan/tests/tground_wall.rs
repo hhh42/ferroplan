@@ -116,9 +116,11 @@ fn temporal_grounding_pays_the_wall() {
         };
         match scenario.as_str() {
             "twall" | "twall-hatched" => {
-                // n=30 is ladder_wall.rs's calibration: the n^5 walk
-                // reliably overruns a 1 s wall on both build profiles.
-                let (dom, prb) = tbindstorm(30);
+                // n=44, as ladder_wall.rs calibrates its own: the n^5 walk
+                // reliably overruns a 1 s wall on both build profiles
+                // (30 until 0.32 Lane G's integer enumeration walked
+                // that one in a third of a second).
+                let (dom, prb) = tbindstorm(44);
                 let sol = ferroplan::solve(&dom, &prb, &opts).unwrap();
                 println!("CHILD-{scenario}-SOLVED:{}", sol.solved);
             }
