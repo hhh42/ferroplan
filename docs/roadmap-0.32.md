@@ -515,6 +515,17 @@ enumeration.**
   cells that broke it; the default waits only on the whole 389 read on
   this build (`route-ab5.txt`), since the plain order changes what the
   other 360 are searched in.
+- *The whole read (`route-ab5.txt`, 2026-12-06, 389 instances, 60 s):*
+  **gained 14, lost 0**, both-solved wall 3,949 s on against 4,382 s
+  off. Caldera 8, organic-synthesis 6. Fewer gains than the re-read's 23
+  because the off arm is better too: the integer enumeration alone took
+  solved-by-both from 133 to 138 and the labyrinth and snake cells with
+  it. **The route is the default.** `FF_NO_FIXPOINT_OVERFLOW=1` is the
+  hatch. Standing beside it: the plain arm on folding still grounds past
+  its memory budget and its wall (folding-agile 12 and 13: 151 s and
+  130 s of a 60 s wall, 17 GB on a 16 GB box); the route arm ends at
+  60 s on the same cells. That is Phase 0.6's folding fixture, not this
+  read's.
 
 **Band:** grounding class +15 to +30 of ~50; `night32` median
 seconds-to-first-expansion down ≥ 25 % on the cells above 5 s.

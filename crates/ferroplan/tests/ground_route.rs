@@ -116,7 +116,7 @@ fn the_routes_ground_one_task() {
     // (a) Under the meter the plain route is untouched: the route switched on grounds
     // the hatch's task, in order.
     let hatch = child("plain", &[("FF_NO_FIXPOINT_OVERFLOW", "1")]);
-    let default = child("plain", &[("FF_FIXPOINT_OVERFLOW", "1")]);
+    let default = child("plain", &[]);
     assert!(
         hatch.iter().any(|l| l.starts_with("OP STEP")) && hatch.len() > 100,
         "the fixture grounds: {} lines",
