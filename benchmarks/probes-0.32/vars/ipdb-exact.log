@@ -1,0 +1,18 @@
+480 cells in 22 variants, wall 60 s, arms ['inv', 'exact']
+  50/480
+  100/480
+  150/480
+  200/480
+  250/480
+  300/480
+  350/480
+  400/480
+  450/480
+Traceback (most recent call last):
+  File "/Volumes/Data/Projects/ferroplan-0.32/benchmarks/probes-0.32/vars/ipdb.py", line 159, in <module>
+    main()
+  File "/Volumes/Data/Projects/ferroplan-0.32/benchmarks/probes-0.32/vars/ipdb.py", line 148, in main
+    won = [o for o in full if arm(o, j)["proven"] == "1" and arm(o, i)["proven"] != "1"]
+  File "/Volumes/Data/Projects/ferroplan-0.32/benchmarks/probes-0.32/vars/ipdb.py", line 148, in <listcomp>
+    won = [o for o in full if arm(o, j)["proven"] == "1" and arm(o, i)["proven"] != "1"]
+KeyError: 'proven'

@@ -680,6 +680,23 @@ with `FF_INV=all`.
   exactly-one variable (a fifteenth of the states on that pattern, and
   on every pattern of such variables: more variables under the same
   cap); and the build's budget on a larger cover (below).
+- **The `none` value, BUILT and READ 2026-12-07 (`FF_PDB_EXACT=1`, off
+  by default; `ipdb-exact.tsv`, the same 480 cells, new cover with and
+  without it):** proven 237 -> 238 (tidybot 5 back, nothing lost), no
+  cost the two arms disagree on in 237 cells proven by both; on those,
+  wall 2,372 s -> 2,209 s and evaluated 107.1 M -> 103.8 M. h(init)
+  rises on 106 of the 417 cells that build a collection and falls on one
+  (snake 3, 9 -> 8, both builds cut by the deadline). It moves where the
+  mutex groups are exactly-one -- peg-solitaire, quantum-layout, tidybot,
+  snake, petri-net, slitherlink -- and not at all on openstacks,
+  woodworking, genome-edit or floor-tile. A small, sound, free
+  strengthening: it rides with `FF_INV=all` when that is read on the
+  boards. (The 237 against the first read's 235 on the same arm is two
+  cells at the 60 s edge on a quieter box.)
+- **What the same table shows of the build budget:** on snake every one
+  of 20 builds runs to the deadline (15.0 s), cells included that the
+  search then closes in 26 to 7,600 evaluations: the climb is spending
+  its quarter-wall whether or not the next pattern pays.
 - **The one loss is the build budget:** tidybot 5 and 13 -- the new
   cover's collection takes the whole quarter-wall (15.0 s) where the old
   one takes 4 to 7, and the search runs out of the rest. Peg-solitaire

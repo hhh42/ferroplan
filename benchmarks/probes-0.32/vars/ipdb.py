@@ -144,7 +144,7 @@ def main():
     print(f"\n{len(full)} cells read")
     for i, (a, _) in enumerate(ARMS):
         print(f"  {a:5} proven {sum(arm(o, i)['proven'] == '1' for o in full)}")
-    for i, j in ((0, 1), (0, 2), (1, 2)):
+    for i, j in [(i, j) for i in range(len(ARMS)) for j in range(i + 1, len(ARMS))]:
         won = [o for o in full if arm(o, j)["proven"] == "1" and arm(o, i)["proven"] != "1"]
         lost = [o for o in full if arm(o, i)["proven"] == "1" and arm(o, j)["proven"] != "1"]
         print(f"  {ARMS[j][0]} against {ARMS[i][0]}: gained {len(won)}, lost {len(lost)}")

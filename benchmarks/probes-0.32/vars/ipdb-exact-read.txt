@@ -1,0 +1,15 @@
+480 cells read (target/v1b/ff, 60 s, -j 2, 2026-12-07 05:50 -> ~10:00)
+  inv   proven 237
+  exact proven 238
+  exact against inv: gained 1 (tidybot-sequential-optimal 5), lost 0
+  cost disagreements between arms (a soundness failure): 0 of 237 proven by both
+  proven by both: wall 2,372 s inv -> 2,209 s exact; evaluated 107.1 M -> 103.8 M
+  h(init) on the 417 cells with a collection: higher on 106, lower on 1
+    (snake 3, 9 -> 8: both builds end on the 15 s deadline), equal on 310
+  where it moves: peg-solitaire (25 of 50 cells, both-proven wall 700 -> 630 s),
+    quantum-layout 17 of 20 (202 -> 172 s), tidybot 16 of 20 (228 -> 208 s, +1),
+    snake 13 of 20 (208 -> 185 s), petri-net 19 of 20, slitherlink 9 of 17
+  where it does not: openstacks (80 cells), woodworking (50), genome-edit, delivery,
+    rainbow, ricochet, floor-tile -- no h(init) changes
+  (the summary printed by ipdb.py stopped after the first pair: its pair list was
+   written for three arms; fixed to every pair of the arms given)
