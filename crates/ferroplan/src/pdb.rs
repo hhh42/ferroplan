@@ -763,6 +763,16 @@ pub fn ipdb(
     // climb is one candidate table a pattern).
     type Best = Option<(usize, Vec<u32>, Arc<Pdb>)>;
     let mut cache: std::collections::HashMap<Vec<u32>, Best> = std::collections::HashMap::new();
+    let dbg = std::env::var("FF_PDB_DEBUG").is_ok();
+    if dbg {
+        for (vi, pv) in preds.iter().enumerate() {
+            eprintln!(
+                "ipdb var {vi}: {} value(s), {} causal predecessor(s)",
+                space(&vars, &[vi as u32]),
+                pv.len()
+            );
+        }
+    }
     rc.stop = "no candidate improves".into();
     'climb: loop {
         let total: u128 = patterns.iter().map(|p| space(&vars, p)).sum();
@@ -804,6 +814,15 @@ pub fn ipdb(
                     .iter()
                     .filter(|b| cand.h(b) > old.h(b) + 1e-9)
                     .count();
+                if dbg {
+                    eprintln!(
+                        "ipdb cand: {:?} + {v} -> gain {gain} of {}, h(init) {} (was {})",
+                        pat,
+                        samples.len(),
+                        cand.h(&s0.bits),
+                        old.h(&s0.bits)
+                    );
+                }
                 if best.as_ref().map_or(true, |b| gain > b.0) {
                     best = Some((gain, np, Arc::new(cand)));
                 }

@@ -662,13 +662,24 @@ with `FF_INV=all`.
   here in 60 s** on the `FF_INV=all` arm (woodworking 27, data-network,
   delivery-numeric, rainbowttles one each); 12 on the old cover; none by
   base.
-- **Openstacks does not move, and not for the cover:** on all 80 cells
-  the climb ends at its start, singletons and h(init) 0, both covers,
-  the evaluated count identical to base's. The climb grows a pattern by
-  ONE variable and takes a step only if h rises on a sample; with every
-  action but `open-new-stack` free, no single variable raises anything.
-  The cover went from 12 % to 70 % and the climb cannot use it. That is
-  the next build: a start or a step the zero-cost plateau does not stop.
+- **Openstacks does not move, and no climb would move it:** on all 80
+  cells the collection is the goal singletons, h(init) 0, both covers,
+  the evaluated count identical to base's. Read with `FF_PDB_DEBUG=1`
+  (every candidate, its gain, h(init)): an order's variable with the
+  stack counter still reads 0, because shipping ANY order outside the
+  pattern raises the counter for free -- its `started` precondition is
+  projected away. The first pattern with h > 0 holds every order and the
+  counter: 4^9 x 11 = 2.9 M abstract states on instance 5 as `vars.rs`
+  counts them (3^9 x 10 = 197 k without the `none` values), 3^20 and up
+  on the cells that are unsolved. (First written here as a plateau the
+  climb's one-variable step could not cross; the debug read says
+  otherwise, and a wider step would have bought nothing.) Openstacks is
+  the symbolic search's domain, as Torralba's table has it: V.2's, not
+  this lever's.
+- **What that leaves V.1 to build:** dropping the `none` value of an
+  exactly-one variable (a fifteenth of the states on that pattern, and
+  on every pattern of such variables: more variables under the same
+  cap); and the build's budget on a larger cover (below).
 - **The one loss is the build budget:** tidybot 5 and 13 -- the new
   cover's collection takes the whole quarter-wall (15.0 s) where the old
   one takes 4 to 7, and the search runs out of the rest. Peg-solitaire
