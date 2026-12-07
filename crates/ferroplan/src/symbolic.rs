@@ -1,0 +1,828 @@
+//! Symbolic bidirectional uniform-cost search (0.32 Lane V.2).
+//!
+//! Blind search over SETS of states held as BDDs ([`crate::bdd`]), from
+//! the initial state forward and from the goal backward, meeting in the
+//! middle (Torralba et al., AIJ 2017). No heuristic: what it has instead
+//! is that a set of 10^9 states is sometimes a BDD of 10^4 nodes -- which
+//! is the openstacks finding of V.1 turned over (any useful pattern there
+//! is the whole problem; a symbolic search holds the whole problem).
+//!
+//! The encoding is the variable layer's (Lane V.0): a variable of `n`
+//! values takes `ceil(log2 n)` bits, each bit a current level and a
+//! primed level beside it. An operator's transition relation mentions
+//! only the variables it reads or writes, so an image is one relational
+//! product and one renaming; relations over the same written variables
+//! and of the same cost are merged by disjunction.
+//!
+//! SOUNDNESS. A variable is a mutex group, and the encoding says "adding
+//! one value replaces the other" where STRIPS says nothing: the two agree
+//! on every reachable state, and the forward sets hold only reachable
+//! states. A backward set may hold states no plan visits; a plan is read
+//! only through a state of a forward set, from which every encoded step
+//! is a real one. And the plan found is REPLAYED on the task itself
+//! before it is returned -- a failed replay is a refusal, never a plan.
+//!
+//! SCOPE (this build): STRIPS with action costs. Conditional effects,
+//! numeric conditions and non-integer costs are refused with the reason,
+//! and the caller's A* runs as before.
+//!
+//! DETERMINISM. The direction is the one whose last step made fewer BDD
+//! nodes -- the published rule is the last step's seconds, and nodes
+//! made is that without a clock: the same task gives the same plan. A
+//! step is allowed the nodes the other direction's last step
+//! made (never under 2^18); past that it is UNDONE and counted at its
+//! allowance, so one side that blows up (the backward side of openstacks,
+//! with no mutex to hold it) cannot spend the search.
+
+use crate::bdd::{Bdd, Renaming, VarSet, FALSE};
+use crate::packed::PackedTask;
+use crate::vars::Variables;
+use std::collections::BTreeMap;
+
+/// What a run returns.
+#[derive(Debug, Default)]
+pub struct Outcome {
+    /// The plan, when one was found and replayed.
+    pub ops: Option<Vec<u32>>,
+    pub cost: f64,
+    /// The search ended: `ops` is optimal, or (with no `ops`) there is no plan.
+    pub proven: bool,
+    /// Out of scope, or stopped by a budget: the reason.
+    pub stopped: Option<String>,
+    pub images: usize,
+    pub peak_nodes: usize,
+    pub layers: (usize, usize),
+    pub bits: usize,
+    pub relations: usize,
+    /// Steps undone for passing their allowance.
+    pub undone: usize,
+}
+
+/// Which directions search.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Direction {
+    Forward,
+    Backward,
+    Both,
+}
+
+/// Budgets and switches.
+pub struct Config {
+    pub max_nodes: usize,
+    pub direction: Direction,
+    /// A merged relation stops growing past this many nodes.
+    pub relation_cap: usize,
+    /// Asked between images and every 2^16 nodes made; true ends the search.
+    pub out_of_time: std::rc::Rc<dyn Fn() -> bool>,
+}
+
+#[derive(Clone, Debug)]
+enum Eff {
+    Set(u32),
+    /// The variable falls to `none` if it holds one of these values.
+    ClearIf(Vec<u32>),
+}
+
+/// An operator on the variables.
+#[derive(Clone, Debug)]
+struct XOp {
+    pre: Vec<(u32, u32)>,
+    eff: Vec<(u32, Eff)>,
+}
+
+struct Enc {
+    base: Vec<u32>,
+    nbits: Vec<u32>,
+    nvals: Vec<u32>,
+    bits: u32,
+}
+
+impl Enc {
+    fn new(vars: &Variables) -> Enc {
+        let mut e = Enc {
+            base: Vec::new(),
+            nbits: Vec::new(),
+            nvals: Vec::new(),
+            bits: 0,
+        };
+        for v in 0..vars.len() {
+            let n = vars.states(v).max(2);
+            let nb = 32 - (n - 1).leading_zeros();
+            e.base.push(e.bits);
+            e.nbits.push(nb);
+            e.nvals.push(n);
+            e.bits += nb;
+        }
+        e
+    }
+
+    fn lits(&self, v: u32, w: u32, primed: bool, out: &mut Vec<(u32, bool)>) {
+        let v = v as usize;
+        for j in 0..self.nbits[v] {
+            out.push((2 * (self.base[v] + j) + primed as u32, w >> j & 1 == 1));
+        }
+    }
+
+    fn state_lits(&self, s: &[u32]) -> Vec<(u32, bool)> {
+        let mut out = Vec::with_capacity(self.bits as usize);
+        for (v, &w) in s.iter().enumerate() {
+            self.lits(v as u32, w, false, &mut out);
+        }
+        out
+    }
+
+    /// A state from one satisfying path: a level the path leaves free is 0.
+    fn decode(&self, path: &[(u32, bool)]) -> Vec<u32> {
+        let mut bit = vec![false; self.bits as usize];
+        for &(l, val) in path {
+            if l % 2 == 0 {
+                bit[(l / 2) as usize] = val;
+            }
+        }
+        (0..self.base.len())
+            .map(|v| {
+                (0..self.nbits[v]).fold(0u32, |w, j| {
+                    w | (bit[(self.base[v] + j) as usize] as u32) << j
+                })
+            })
+            .collect()
+    }
+}
+
+fn applicable(x: &XOp, s: &[u32]) -> bool {
+    x.pre.iter().all(|&(v, w)| s[v as usize] == w)
+}
+
+fn apply(x: &XOp, s: &[u32], enc: &Enc) -> Vec<u32> {
+    let mut t = s.to_vec();
+    for (v, e) in &x.eff {
+        let v = *v as usize;
+        match e {
+            Eff::Set(w) => t[v] = *w,
+            Eff::ClearIf(ds) => {
+                if ds.contains(&s[v]) {
+                    t[v] = enc.nvals[v] - 1;
+                }
+            }
+        }
+    }
+    t
+}
+
+/// The operator on the variables: `Ok(None)` when it can never apply or
+/// changes nothing.
+fn xop(task: &PackedTask, vars: &Variables, oi: usize) -> Result<Option<XOp>, String> {
+    let at = |f: u32| (vars.fact_var[f as usize], vars.fact_val[f as usize]);
+    let mut pre: Vec<(u32, u32)> = Vec::new();
+    for &f in task.pre_pos.slice(oi) {
+        let (v, w) = at(f);
+        match pre.iter().find(|p| p.0 == v) {
+            Some(p) if p.1 != w => return Ok(None),
+            Some(_) => {}
+            None => pre.push((v, w)),
+        }
+    }
+    let mut set: Vec<(u32, u32)> = Vec::new();
+    for &f in task.add.slice(oi) {
+        let (v, w) = at(f);
+        match set.iter().find(|p| p.0 == v) {
+            Some(p) if p.1 != w => {
+                return Err(format!(
+                    "op `{}` adds two values of one variable",
+                    task.op_display[oi]
+                ))
+            }
+            Some(_) => {}
+            None => set.push((v, w)),
+        }
+    }
+    let mut clear: Vec<(u32, Vec<u32>)> = Vec::new();
+    for &f in task.del.slice(oi) {
+        let (v, w) = at(f);
+        if set.iter().any(|p| p.0 == v) {
+            continue; // the add writes the variable whatever it held
+        }
+        match clear.iter_mut().find(|c| c.0 == v) {
+            Some(c) => c.1.push(w),
+            None => clear.push((v, vec![w])),
+        }
+    }
+    let mut eff: Vec<(u32, Eff)> = Vec::new();
+    for (v, w) in set {
+        if !pre.contains(&(v, w)) {
+            eff.push((v, Eff::Set(w)));
+        }
+    }
+    for (v, ds) in clear {
+        let none = vars.vars[v as usize].len() as u32;
+        let held = pre.iter().find(|p| p.0 == v).map(|p| p.1);
+        if vars.exact[v as usize] && held.map_or(true, |h| ds.contains(&h)) {
+            return Err(format!(
+                "op `{}` empties a variable marked exactly-one",
+                task.op_display[oi]
+            ));
+        }
+        match held {
+            Some(h) if ds.contains(&h) => eff.push((v, Eff::Set(none))),
+            Some(_) => {}
+            None => eff.push((v, Eff::ClearIf(ds))),
+        }
+    }
+    if eff.is_empty() {
+        return Ok(None);
+    }
+    eff.sort_by_key(|e| e.0);
+    Ok(Some(XOp { pre, eff }))
+}
+
+/// One merged transition relation: operators of one cost writing one set
+/// of variables.
+struct Tr {
+    cost: u64,
+    bdd: u32,
+    ops: Vec<u32>,
+    q_cur: VarSet,
+    q_primed: VarSet,
+    to_cur: Renaming,
+    to_primed: Renaming,
+}
+
+#[derive(Default, Clone)]
+struct Dir {
+    open: BTreeMap<u64, u32>,
+    closed: u32,
+    layers: Vec<(u64, u32)>,
+}
+
+struct Sym<'a> {
+    b: Bdd,
+    enc: Enc,
+    xops: Vec<Option<XOp>>,
+    trs: Vec<Tr>,
+    f: Dir,
+    r: Dir,
+    best: u64,
+    meet: Option<(Vec<u32>, u64, u64)>,
+    images: usize,
+    peak: usize,
+    /// Nodes the last step of each direction made (forward, backward).
+    effort: (u64, u64),
+    undone: usize,
+    cfg: &'a Config,
+}
+
+impl Sym<'_> {
+    fn tr_bdd(&mut self, x: &XOp) -> Option<u32> {
+        let mut lits = Vec::new();
+        for &(v, w) in &x.pre {
+            self.enc.lits(v, w, false, &mut lits);
+        }
+        for (v, e) in &x.eff {
+            if let Eff::Set(w) = e {
+                self.enc.lits(*v, *w, true, &mut lits);
+            }
+        }
+        let mut t = self.b.cube(&lits)?;
+        for (v, e) in &x.eff {
+            if let Eff::ClearIf(ds) = e {
+                let n = self.enc.nvals[*v as usize];
+                let mut u = FALSE;
+                for w in 0..n {
+                    let to = if ds.contains(&w) { n - 1 } else { w };
+                    let mut l = Vec::new();
+                    self.enc.lits(*v, w, false, &mut l);
+                    self.enc.lits(*v, to, true, &mut l);
+                    let c = self.b.cube(&l)?;
+                    u = self.b.or(u, c)?;
+                }
+                t = self.b.and(t, u)?;
+            }
+        }
+        Some(t)
+    }
+
+    fn image(&mut self, s: u32, ti: usize) -> Option<u32> {
+        self.images += 1;
+        let tr = &self.trs[ti];
+        let x = self.b.and_exists(s, tr.bdd, &tr.q_cur)?;
+        self.b.rename(x, &tr.to_cur)
+    }
+
+    fn preimage(&mut self, s: u32, ti: usize) -> Option<u32> {
+        self.images += 1;
+        let tr = &self.trs[ti];
+        let p = self.b.rename(s, &tr.to_primed)?;
+        self.b.and_exists(p, tr.bdd, &tr.q_primed)
+    }
+
+    fn step_set(&mut self, s: u32, ti: usize, forward: bool) -> Option<u32> {
+        if forward {
+            self.image(s, ti)
+        } else {
+            self.preimage(s, ti)
+        }
+    }
+
+    /// A newly generated set of one direction against everything the
+    /// other has generated: a cheaper meeting replaces the best.
+    fn meet_check(&mut self, set: u32, g: u64, forward: bool) -> Option<()> {
+        let other = if forward { &self.r } else { &self.f };
+        let mut seen: Vec<(u64, u32)> = other.layers.clone();
+        seen.extend(other.open.iter().map(|(k, v)| (*k, *v)));
+        for (go, l) in seen {
+            if g.saturating_add(go) >= self.best {
+                continue;
+            }
+            let x = self.b.and(set, l)?;
+            if x != FALSE {
+                let path = self.b.pick(x, |_| false)?;
+                let m = self.enc.decode(&path);
+                self.best = g + go;
+                self.meet = Some(if forward { (m, g, go) } else { (m, go, g) });
+            }
+        }
+        Some(())
+    }
+
+    /// Expand the cheapest open set of one direction.
+    fn step(&mut self, forward: bool) -> Option<()> {
+        let d = if forward { &mut self.f } else { &mut self.r };
+        let (&g, &s) = d.open.iter().next()?;
+        d.open.remove(&g);
+        let closed = d.closed;
+        let mut frontier = self.b.diff(s, closed)?;
+        if frontier == FALSE {
+            return Some(());
+        }
+        // The zero-cost closure, a sublayer a step, so that a plan can be
+        // read back through layers of strictly falling index.
+        let mut total = FALSE;
+        loop {
+            let d = if forward { &mut self.f } else { &mut self.r };
+            d.layers.push((g, frontier));
+            let closed = d.closed;
+            let closed = self.b.or(closed, frontier)?;
+            if forward {
+                self.f.closed = closed;
+            } else {
+                self.r.closed = closed;
+            }
+            total = self.b.or(total, frontier)?;
+            let mut z = FALSE;
+            for ti in 0..self.trs.len() {
+                if self.trs[ti].cost != 0 {
+                    continue;
+                }
+                let i = self.step_set(frontier, ti, forward)?;
+                z = self.b.or(z, i)?;
+            }
+            z = self.b.diff(z, closed)?;
+            if z == FALSE {
+                break;
+            }
+            self.meet_check(z, g, forward)?;
+            frontier = z;
+            if (self.cfg.out_of_time)() {
+                return None;
+            }
+        }
+        // The costed steps, a bucket a cost.
+        let mut by_cost: BTreeMap<u64, u32> = BTreeMap::new();
+        for ti in 0..self.trs.len() {
+            let c = self.trs[ti].cost;
+            if c == 0 {
+                continue;
+            }
+            let i = self.step_set(total, ti, forward)?;
+            if i == FALSE {
+                continue;
+            }
+            let e = by_cost.entry(c).or_insert(FALSE);
+            *e = self.b.or(*e, i)?;
+            if (self.cfg.out_of_time)() {
+                return None;
+            }
+        }
+        for (c, set) in by_cost {
+            let closed = if forward {
+                self.f.closed
+            } else {
+                self.r.closed
+            };
+            let set = self.b.diff(set, closed)?;
+            if set == FALSE {
+                continue;
+            }
+            self.meet_check(set, g + c, forward)?;
+            let d = if forward { &mut self.f } else { &mut self.r };
+            let e = d.open.entry(g + c).or_insert(FALSE);
+            let old = *e;
+            let merged = self.b.or(old, set)?;
+            let d = if forward { &mut self.f } else { &mut self.r };
+            d.open.insert(g + c, merged);
+        }
+        self.peak = self.peak.max(self.b.live());
+        Some(())
+    }
+
+    fn roots(&self) -> Vec<u32> {
+        let mut r: Vec<u32> = self.trs.iter().map(|t| t.bdd).collect();
+        for d in [&self.f, &self.r] {
+            r.push(d.closed);
+            r.extend(d.open.values());
+            r.extend(d.layers.iter().map(|l| l.1));
+        }
+        r
+    }
+
+    /// The operators from `m` (at distance `g` in this direction) to the
+    /// direction's root, in walking order.
+    fn walk(&mut self, forward: bool, mut m: Vec<u32>, mut g: u64) -> Option<Vec<u32>> {
+        let layers: Vec<(u64, u32)> = if forward {
+            self.f.layers.clone()
+        } else {
+            self.r.layers.clone()
+        };
+        let mut bound = layers.len();
+        {
+            let lits = self.enc.state_lits(&m);
+            let cube = self.b.cube(&lits)?;
+            for (i, &(gi, l)) in layers.iter().enumerate() {
+                if gi == g && self.b.and(cube, l)? != FALSE {
+                    bound = i;
+                    break;
+                }
+            }
+        }
+        let mut out = Vec::new();
+        while bound > 0 {
+            let lits = self.enc.state_lits(&m);
+            let cube = self.b.cube(&lits)?;
+            let mut found = None;
+            'find: for ti in 0..self.trs.len() {
+                let c = self.trs[ti].cost;
+                if c > g {
+                    continue;
+                }
+                // Walking the forward layers back is a preimage; walking
+                // the backward layers toward the goal is an image.
+                let set = self.step_set(cube, ti, !forward)?;
+                if set == FALSE {
+                    continue;
+                }
+                for (j, &(gj, l)) in layers.iter().enumerate().take(bound) {
+                    if gj + c != g {
+                        continue;
+                    }
+                    let p = self.b.and(set, l)?;
+                    if p != FALSE {
+                        found = Some((ti, j, p));
+                        break 'find;
+                    }
+                }
+            }
+            let (ti, j, p) = found?;
+            let path = self.b.pick(p, |_| false)?;
+            let n = self.enc.decode(&path);
+            let op = self.trs[ti].ops.iter().copied().find(|&o| {
+                let x = self.xops[o as usize].as_ref().expect("an op of a relation");
+                if forward {
+                    applicable(x, &n) && apply(x, &n, &self.enc) == m
+                } else {
+                    applicable(x, &m) && apply(x, &m, &self.enc) == n
+                }
+            })?;
+            out.push(op);
+            g -= self.trs[ti].cost;
+            m = n;
+            bound = j;
+        }
+        Some(out)
+    }
+}
+
+/// Does the task fit this build's scope? `Err` is the reason it does not.
+pub fn in_scope(task: &PackedTask, cf: Option<usize>, costs: &[f64]) -> Result<(), String> {
+    if !task.goal_num.is_empty() {
+        return Err("a numeric goal".into());
+    }
+    for oi in 0..task.n_ops {
+        if task.n_cond_effs(oi) != 0 {
+            return Err(format!(
+                "op `{}` has a conditional effect",
+                task.op_display[oi]
+            ));
+        }
+        if !task.pre_num.slice(oi).is_empty() {
+            return Err(format!(
+                "op `{}` has a numeric condition",
+                task.op_display[oi]
+            ));
+        }
+        if task
+            .num_eff
+            .slice(oi)
+            .iter()
+            .any(|ne| Some(ne.target as usize) != cf)
+        {
+            return Err(format!(
+                "op `{}` writes a fluent that is not the cost",
+                task.op_display[oi]
+            ));
+        }
+        let c = costs[oi];
+        if !(c >= 0.0 && c.is_finite() && (c - c.round()).abs() < 1e-9) {
+            return Err(format!(
+                "op `{}` has cost {c}, not a non-negative integer",
+                task.op_display[oi]
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// The search. `costs` is per operator ([`crate::optimal::op_costs`]).
+pub fn solve(
+    task: &PackedTask,
+    vars: &Variables,
+    cf: Option<usize>,
+    costs: &[f64],
+    cfg: &Config,
+) -> Outcome {
+    let mut out = Outcome::default();
+    if let Err(why) = in_scope(task, cf, costs) {
+        out.stopped = Some(format!("out of scope: {why}"));
+        return out;
+    }
+    let enc = Enc::new(vars);
+    out.bits = enc.bits as usize;
+    let mut xops: Vec<Option<XOp>> = Vec::with_capacity(task.n_ops);
+    for oi in 0..task.n_ops {
+        match xop(task, vars, oi) {
+            Ok(x) => xops.push(x),
+            Err(why) => {
+                out.stopped = Some(format!("out of scope: {why}"));
+                return out;
+            }
+        }
+    }
+    let mut sym = Sym {
+        b: Bdd::new(cfg.max_nodes),
+        enc,
+        xops,
+        trs: Vec::new(),
+        f: Dir::default(),
+        r: Dir::default(),
+        best: u64::MAX,
+        meet: None,
+        images: 0,
+        peak: 0,
+        effort: (0, 0),
+        undone: 0,
+        cfg,
+    };
+    {
+        let stop = cfg.out_of_time.clone();
+        sym.b.set_stop(Box::new(move || stop()));
+    }
+    let full = |sym: &Sym, what: &str| {
+        if sym.b.stopped() || (sym.cfg.out_of_time)() {
+            format!("wall reached {what}")
+        } else {
+            format!("node budget ({} nodes) reached {what}", sym.b.max_nodes())
+        }
+    };
+
+    // The relations: operators grouped by cost and written variables.
+    let mut groups: BTreeMap<(u64, Vec<u32>), Vec<u32>> = BTreeMap::new();
+    for (oi, x) in sym.xops.iter().enumerate() {
+        if let Some(x) = x {
+            let written: Vec<u32> = x.eff.iter().map(|e| e.0).collect();
+            groups
+                .entry((costs[oi].round() as u64, written))
+                .or_default()
+                .push(oi as u32);
+        }
+    }
+    for ((cost, written), ops) in groups {
+        let mut cur_levels = Vec::new();
+        let mut pairs_home = Vec::new();
+        let mut pairs_away = Vec::new();
+        for &v in &written {
+            for j in 0..sym.enc.nbits[v as usize] {
+                let l = 2 * (sym.enc.base[v as usize] + j);
+                cur_levels.push(l);
+                pairs_home.push((l + 1, l));
+                pairs_away.push((l, l + 1));
+            }
+        }
+        let primed_levels: Vec<u32> = cur_levels.iter().map(|l| l + 1).collect();
+        let mut acc = FALSE;
+        let mut acc_ops: Vec<u32> = Vec::new();
+        let n = ops.len();
+        for (k, &oi) in ops.iter().enumerate() {
+            let x = sym.xops[oi as usize].clone().expect("grouped");
+            let Some(t) = sym.tr_bdd(&x) else {
+                out.stopped = Some(full(&sym, "building the relations"));
+                return out;
+            };
+            let Some(u) = sym.b.or(acc, t) else {
+                out.stopped = Some(full(&sym, "building the relations"));
+                return out;
+            };
+            acc = u;
+            acc_ops.push(oi);
+            let last = k + 1 == n;
+            if last || (acc_ops.len() % 8 == 0 && sym.b.size(acc) > cfg.relation_cap) {
+                let q_cur = sym.b.varset(&cur_levels);
+                let q_primed = sym.b.varset(&primed_levels);
+                let to_cur = sym.b.renaming(&pairs_home);
+                let to_primed = sym.b.renaming(&pairs_away);
+                sym.trs.push(Tr {
+                    cost,
+                    bdd: acc,
+                    ops: std::mem::take(&mut acc_ops),
+                    q_cur,
+                    q_primed,
+                    to_cur,
+                    to_primed,
+                });
+                acc = FALSE;
+            }
+        }
+    }
+    out.relations = sym.trs.len();
+
+    // The initial state, and the goal over the valid codes.
+    let s0 = task.initial();
+    let init: Vec<u32> = (0..vars.len())
+        .map(|v| vars.value(v, &s0.bits).min(sym.enc.nvals[v] - 1))
+        .collect();
+    let build = (|| {
+        let lits = sym.enc.state_lits(&init);
+        let i = sym.b.cube(&lits)?;
+        let mut gl = Vec::new();
+        let mut seen: Vec<(u32, u32)> = Vec::new();
+        for &f in &task.goal_pos {
+            let (v, w) = (vars.fact_var[f as usize], vars.fact_val[f as usize]);
+            if seen.iter().any(|p| p.0 == v && p.1 != w) {
+                return Some((i, FALSE)); // two values of one variable
+            }
+            seen.push((v, w));
+            sym.enc.lits(v, w, false, &mut gl);
+        }
+        let mut g = sym.b.cube(&gl)?;
+        for v in 0..vars.len() {
+            let n = sym.enc.nvals[v];
+            if n.is_power_of_two() {
+                continue;
+            }
+            let mut u = FALSE;
+            for w in 0..n {
+                let mut l = Vec::new();
+                sym.enc.lits(v as u32, w, false, &mut l);
+                let c = sym.b.cube(&l)?;
+                u = sym.b.or(u, c)?;
+            }
+            g = sym.b.and(g, u)?;
+        }
+        Some((i, g))
+    })();
+    let Some((init_bdd, goal_bdd)) = build else {
+        out.stopped = Some(full(&sym, "building the goal"));
+        return out;
+    };
+    sym.f.open.insert(0, init_bdd);
+    sym.r.open.insert(0, goal_bdd);
+    if sym.b.and(init_bdd, goal_bdd).is_some_and(|x| x != FALSE) {
+        sym.best = 0;
+        sym.meet = Some((init.clone(), 0, 0));
+    }
+
+    // The search.
+    // (The loop ends by itself when one side has seen all it can reach.)
+    while let (Some(&lf), Some(&lr)) = (sym.f.open.keys().next(), sym.r.open.keys().next()) {
+        if lf.saturating_add(lr) >= sym.best {
+            break;
+        }
+        if (cfg.out_of_time)() {
+            out.stopped = Some(full(&sym, "in the search"));
+            break;
+        }
+        if sym.b.live() * 2 > sym.b.max_nodes() {
+            let roots = sym.roots();
+            sym.b.gc(roots);
+        }
+        let forward = match cfg.direction {
+            Direction::Forward => true,
+            Direction::Backward => false,
+            Direction::Both => sym.effort.0 <= sym.effort.1,
+        };
+        let before = sym.b.made();
+        let allowance = (cfg.direction == Direction::Both).then(|| {
+            let other = if forward { sym.effort.1 } else { sym.effort.0 };
+            other.max(1 << 18)
+        });
+        let saved = allowance.map(|_| {
+            (
+                if forward {
+                    sym.f.clone()
+                } else {
+                    sym.r.clone()
+                },
+                sym.best,
+                sym.meet.clone(),
+            )
+        });
+        sym.b.allow(allowance);
+        let stepped = sym.step(forward);
+        let over = sym.b.over_allowance();
+        sym.b.allow(None);
+        let mut made = sym.b.made() - before;
+        if let (None, true, Some((dir, best, meet))) = (stepped, over, saved) {
+            // Undone: the direction as it was. (A meeting the half-step
+            // found is real, but is dropped with it: the step will be
+            // taken again or the other side will find it.)
+            if forward {
+                sym.f = dir;
+            } else {
+                sym.r = dir;
+            }
+            sym.best = best;
+            sym.meet = meet;
+            sym.undone += 1;
+            made = allowance.unwrap_or(made).saturating_mul(2);
+        }
+        if forward {
+            sym.effort.0 = made;
+        } else {
+            sym.effort.1 = made;
+        }
+        if stepped.is_none() && over {
+            continue;
+        }
+        if stepped.is_none() {
+            // One retry on a clean table: the step's own garbage may
+            // have been the whole overrun. The open set it popped is
+            // gone from `open` only if the pop happened, so put the
+            // search back by re-running from the roots is not possible:
+            // a budget hit mid-step is a stop.
+            out.stopped = Some(full(&sym, "in the search"));
+            break;
+        }
+        // Stepping a direction that the switch froze would never end.
+        if cfg.direction == Direction::Forward && sym.f.open.is_empty() {
+            break;
+        }
+        if cfg.direction == Direction::Backward && sym.r.open.is_empty() {
+            break;
+        }
+    }
+    out.images = sym.images;
+    out.undone = sym.undone;
+    out.peak_nodes = sym.peak.max(sym.b.live());
+    out.layers = (sym.f.layers.len(), sym.r.layers.len());
+    if out.stopped.is_some() {
+        return out;
+    }
+    let Some((m, gf, gr)) = sym.meet.clone() else {
+        out.proven = true; // no meeting and a side exhausted: no plan
+        return out;
+    };
+
+    // The plan: back to the start, on to the goal, and replayed.
+    let roots = sym.roots();
+    sym.b.gc(roots);
+    let (Some(mut head), Some(tail)) = (sym.walk(true, m.clone(), gf), sym.walk(false, m, gr))
+    else {
+        out.stopped = Some("the plan could not be read back from the layers".into());
+        return out;
+    };
+    head.reverse();
+    head.extend(tail);
+    let mut s = task.initial();
+    let mut total = 0.0;
+    for &o in &head {
+        if !task.op_applicable(o as usize, &s) {
+            out.stopped = Some(format!(
+                "the plan failed its replay at `{}`",
+                task.op_display[o as usize]
+            ));
+            return out;
+        }
+        s = task.apply(o as usize, &s);
+        total += costs[o as usize];
+    }
+    if !task.goal_met(&s) || (total - sym.best as f64).abs() > 1e-6 {
+        out.stopped = Some(format!(
+            "the plan failed its replay (cost {total} against {}, goal {})",
+            sym.best,
+            task.goal_met(&s)
+        ));
+        return out;
+    }
+    out.cost = total;
+    out.ops = Some(head);
+    out.proven = true;
+    out
+}

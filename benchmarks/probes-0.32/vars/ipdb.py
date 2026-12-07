@@ -40,6 +40,14 @@ ALL_ARMS = [
     ("ipdb", {"FF_OPT_PDB": "ipdb"}),
     ("inv", {"FF_OPT_PDB": "ipdb", "FF_INV": "all"}),
     ("exact", {"FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    # the climb's score and sampler (read 2026-12-07 in ipdb-climb.tsv, when the new
+    # behaviour was the default and `old` switched it off; both lost and are now opt-in)
+    ("sum", {"FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1", "FF_PDB_SUM_SCORE": "1"}),
+    ("walk", {"FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1", "FF_PDB_SUM_SCORE": "1", "FF_PDB_LONG_WALKS": "1"}),
+    # V.2, the symbolic search ahead of the A* (both ends, forward, backward)
+    ("sym", {"FF_OPT_SYM": "1", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    ("symfw", {"FF_OPT_SYM": "fw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    ("symbw", {"FF_OPT_SYM": "bw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
 ]
 ARMS = ALL_ARMS[:3]
 PDB_RE = re.compile(r"pdb: iPDB (\d+) pattern\(s\).*?sizes \[([\d,]*)\].*?h\(init\) (\d+), built in ([\d.]+)s")

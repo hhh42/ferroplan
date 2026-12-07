@@ -697,6 +697,20 @@ with `FF_INV=all`.
   of 20 builds runs to the deadline (15.0 s), cells included that the
   search then closes in 26 to 7,600 evaluations: the climb is spending
   its quarter-wall whether or not the next pattern pays.
+- **The climb's score and sampler, READ 2026-12-07 and NEGATIVE
+  (`ipdb-climb.tsv`, 160 cells in the eight variants where h moves).**
+  The debug trace found two things wrong on paper: every sample sits a
+  step or two from the start (the walk length follows the max goal
+  singleton, 1 or 2), and so every candidate raises all 200 samples and
+  the first one tried is taken. Built: score by total raise, and walks
+  that follow the collection's summed estimate, resampled as it doubles.
+  Read: proven 77 old, 76 with the score, 76 with both (quantum-layout
+  loses one cell to each, nothing gained); wall on the 76 proven by all,
+  1,143 s / 1,141 s / 1,214 s. The longer walks do evaluate fewer states
+  (11.5 M against 13.0 M) and pay more than that back in build. Both are
+  opt-in (`FF_PDB_SUM_SCORE=1`, `FF_PDB_LONG_WALKS=1`), not defaults. The
+  build budget itself is untouched: the quarter-wall is what cuts these
+  builds, and at a board's wall it is four to thirty times longer.
 - **The one loss is the build budget:** tidybot 5 and 13 -- the new
   cover's collection takes the whole quarter-wall (15.0 s) where the old
   one takes 4 to 7, and the search runs out of the rest. Peg-solitaire
@@ -716,6 +730,41 @@ orders. Priced first (a Rust BDD crate against a small in-house one),
 its band written then from Torralba et al.'s domain table against our
 opt loss lists. The largest single pool the engine has never had a lane
 on (~1,215 unsolved proof rows) — and the largest build in this file.
+
+**V.2, FIRST BUILD 2026-12-07 (`FF_OPT_SYM=1|fw|bw`, off by default).**
+
+- *Priced:* OxiDD is the one serious Rust crate (apply-exists, a node
+  capacity that refuses) and is a concurrent framework with its own
+  worker pool; biodivine-lib-bdd has no shared node table; CUDD is C.
+  In-house, `bdd.rs`: unique table, lossy cache, and/or/not/diff, the
+  relational product, an order-preserving rename, a node budget that
+  refuses, mark-and-sweep from named roots, a stop asked every 2^16
+  nodes (so one operation cannot run through the wall), and an allowance
+  for one piece of work. No complement edges, no reordering.
+- *Built,* `symbolic.rs`: uniform-cost search over BDD state sets from
+  both ends on the variable layer's encoding (a variable of n values in
+  ceil(log2 n) bits, a primed bit beside each); a relation per (cost,
+  written variables), merged by disjunction; zero-cost closure a sublayer
+  a step; the plan read back through the layers and REPLAYED on the task
+  before it is returned (a failed replay is a refusal). Scope: STRIPS
+  with integer costs; anything else is a note and the A* runs.
+  Deterministic: the direction is the one whose last step made fewer
+  nodes, and a step that passes the other side's last effort is undone.
+- *Fixtures* (`tests/symbolic.rs`): the A*'s cost on the ring, a costed
+  gripper with a free action, and lamps whose deletes stand alone, in
+  all three directions; no-plan proven; a conditional effect refused; a
+  200-node budget is a stop with its reason.
+- *By hand, 60 s, before the read:* every cost the A* proves is the
+  cost found. Floor-tile 3, proven by no arm of V.1 in 60 s, in 14 s;
+  peg-solitaire 20 in 0.3 s for 15; tidybot 5 in 26 s for 41; openstacks
+  13 in 14 s forward-only for 28 (48 s from both ends: the backward side
+  has no mutex to hold it and is undone seven times). Woodworking 5 is
+  lost to the wall where the A* takes 0.5 s -- the two are complements,
+  which is the published finding too.
+- *Open:* the variable order is the variable layer's as it comes (no
+  ordering pass yet -- the first lever), mutexes are not conjoined into
+  the backward side, relations are not merged across written-variable
+  sets, and the search does not yet share the wall with the A*.
 
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a

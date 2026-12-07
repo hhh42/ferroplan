@@ -1047,6 +1047,93 @@ fn solve_optimal(
     } else {
         None
     };
+    // THE SYMBOLIC SEARCH (0.32 Lane V.2, `crate::symbolic`), ahead of the
+    // A*: `FF_OPT_SYM=1` (both directions), `fw` or `bw`. In scope --
+    // STRIPS with integer action costs, no compiled constraint -- it
+    // either proves (a plan replayed on the task, or no plan) or stops at
+    // its node budget or the wall, and a stop is a note: the A* below
+    // runs on whatever wall is left. Off by default until it is read.
+    let sym_mode = std::env::var("FF_OPT_SYM")
+        .ok()
+        .map(|v| v.trim().to_ascii_lowercase())
+        .filter(|v| v == "1" || v == "fw" || v == "bw");
+    if let (Some(mode), false) = (sym_mode, constrained) {
+        let t0 = crate::clock::Clock::now();
+        let vars = crate::vars::Variables::from_task(domain, &task);
+        match crate::optimal::op_costs(&task, cf) {
+            Err(why) => pdb_notes.push(format!("symbolic: not run ({why})")),
+            Ok(costs) => {
+                // A node is 12 bytes, its table slot 4 to 8, its cache
+                // line 16 at a quarter of the table: 48 keeps it honest.
+                let cfg = crate::symbolic::Config {
+                    max_nodes: std::env::var("FF_OPT_SYM_NODES")
+                        .ok()
+                        .and_then(|v| v.trim().parse::<usize>().ok())
+                        .unwrap_or(crate::search::retained_bytes_budget() / 48)
+                        .min(u32::MAX as usize / 2),
+                    direction: match mode.as_str() {
+                        "fw" => crate::symbolic::Direction::Forward,
+                        "bw" => crate::symbolic::Direction::Backward,
+                        _ => crate::symbolic::Direction::Both,
+                    },
+                    relation_cap: 100_000,
+                    out_of_time: std::rc::Rc::new(|| {
+                        crate::search::wall_remaining_secs().is_some_and(|r| r <= 0.5)
+                    }),
+                };
+                let o = crate::symbolic::solve(&task, &vars, cf, &costs, &cfg);
+                let receipt = format!(
+                    "{} bits, {} relation(s), {} image(s), layers {}+{}, {} step(s) undone, peak {} nodes, {:.3}s",
+                    o.bits,
+                    o.relations,
+                    o.images,
+                    o.layers.0,
+                    o.layers.1,
+                    o.undone,
+                    o.peak_nodes,
+                    t0.elapsed_secs()
+                );
+                let stats = Statistics {
+                    grounded_facts: task.fact_names.len(),
+                    grounded_actions: task.n_ops,
+                    evaluated_states: o.images,
+                    threads,
+                };
+                match (o.proven, o.ops) {
+                    (true, Some(ops)) => {
+                        let ops: Vec<usize> = ops.iter().map(|&o| o as usize).collect();
+                        let steps = steps_of(&task, &ops, None);
+                        pdb_notes.push(format!(
+                            "PROVEN OPTIMAL: cost {} certified by symbolic search ({receipt})",
+                            o.cost
+                        ));
+                        return Ok(Solution {
+                            solved: true,
+                            mode: Mode::Optimal,
+                            plan: Some(Plan {
+                                length: steps.len(),
+                                steps,
+                                metric: cf.map(|_| o.cost),
+                                makespan: None,
+                            }),
+                            statistics: stats,
+                            notes: pdb_notes,
+                        });
+                    }
+                    (true, None) => {
+                        pdb_notes.push(format!(
+                            "PROVEN UNSOLVABLE: the symbolic search exhausted a side ({receipt})"
+                        ));
+                        return Ok(unsolved(Mode::Optimal, stats, pdb_notes));
+                    }
+                    _ => pdb_notes.push(format!(
+                        "symbolic: stopped ({}; {receipt})",
+                        o.stopped.unwrap_or_default()
+                    )),
+                }
+            }
+        }
+    }
     // The optimal ladder's OWN byte model (0.22 Phase 2 lever 2): its
     // best_g memo retains a full StateKey per stored node, which the
     // satisficing model never counted — see `opt_per_node_model_bytes`.

@@ -760,12 +760,34 @@ pub fn ipdb(
             pos.iter().sum::<f64>() / pos.len() as f64
         }
     };
-    let h0_steps = if h0.is_finite() {
-        (h0 / mean_cost).ceil() as usize
-    } else {
-        10
+    // The walk length follows the max of the goal singletons, which is 1
+    // or 2 on most tasks: every sample sits beside the start. Following
+    // the SUM over the patterns instead (inadmissible, and only a
+    // length), sampled again each time it doubles, was read and LOST
+    // (`ipdb-climb.tsv`, 2026-12-07: one cell lost, none gained, 6 % more
+    // wall on the cells every arm proves -- the climb finds more to do
+    // and the build runs to its deadline more often). Kept behind
+    // `FF_PDB_LONG_WALKS=1`: a recorded negative, not the default.
+    let short_walks = std::env::var("FF_PDB_LONG_WALKS").is_err();
+    let estimate = |tables: &[Arc<Pdb>]| -> f64 {
+        if short_walks {
+            return h0;
+        }
+        tables
+            .iter()
+            .map(|p| p.h(&s0.bits))
+            .filter(|h| h.is_finite())
+            .sum()
     };
-    let samples = sample_states(task, h0_steps, cfg.samples, &mut rng);
+    let steps_of = |h: f64| {
+        if h.is_finite() {
+            (h / mean_cost).ceil() as usize
+        } else {
+            10
+        }
+    };
+    let mut sampled_at = estimate(&tables);
+    let mut samples = sample_states(task, steps_of(sampled_at), cfg.samples, &mut rng);
     let preds = causal_preds(task, &vars);
 
     // Per pattern, its best extension P ∪ {v} (gain on the samples, the
@@ -773,7 +795,26 @@ pub fn ipdb(
     // changes one pattern, so the others' candidates are scored once, not
     // once a step. Only the best per pattern is kept (the memory of the
     // climb is one candidate table a pattern).
-    type Best = Option<(usize, Vec<u32>, Arc<Pdb>)>;
+    // A candidate's score is (samples raised, total raise). The count is
+    // the threshold (`min_improvement`) and what is climbed; it saturates
+    // (on snake and tidybot every candidate raises all 200 samples and
+    // the first one tried is taken), and climbing the total instead was
+    // read and bought nothing (`ipdb-climb.tsv`, 2026-12-07: 160 cells,
+    // one lost, none gained) -- kept behind `FF_PDB_SUM_SCORE=1`.
+    type Best = Option<((usize, f64), Vec<u32>, Arc<Pdb>)>;
+    let count_score = std::env::var("FF_PDB_SUM_SCORE").is_err();
+    let clip = if h0.is_finite() {
+        h0 + mean_cost
+    } else {
+        10.0 * mean_cost
+    };
+    let better = |a: (usize, f64), b: (usize, f64)| {
+        if count_score {
+            a.0 > b.0
+        } else {
+            a.1 > b.1 + 1e-9
+        }
+    };
     let mut cache: std::collections::HashMap<Vec<u32>, Best> = std::collections::HashMap::new();
     let dbg = std::env::var("FF_PDB_DEBUG").is_ok();
     if dbg {
@@ -822,20 +863,31 @@ pub fn ipdb(
                     }
                 };
                 let old = &tables[pi];
-                let gain = samples
-                    .iter()
-                    .filter(|b| cand.h(b) > old.h(b) + 1e-9)
-                    .count();
+                let mut gain = (0usize, 0.0f64);
+                for b in &samples {
+                    let (hc, ho) = (cand.h(b), old.h(b));
+                    if hc > ho + 1e-9 {
+                        gain.0 += 1;
+                        // A dead end found is worth a full h, not infinity.
+                        gain.1 += if hc.is_finite() {
+                            (hc - ho).min(clip)
+                        } else {
+                            clip
+                        };
+                    }
+                }
                 if dbg {
                     eprintln!(
-                        "ipdb cand: {:?} + {v} -> gain {gain} of {}, h(init) {} (was {})",
+                        "ipdb cand: {:?} + {v} -> gain {} of {} (+{:.1}), h(init) {} (was {})",
                         pat,
+                        gain.0,
                         samples.len(),
+                        gain.1,
                         cand.h(&s0.bits),
                         old.h(&s0.bits)
                     );
                 }
-                if best.as_ref().map_or(true, |b| gain > b.0) {
+                if best.as_ref().map_or(true, |b| better(gain, b.0)) {
                     best = Some((gain, np, Arc::new(cand)));
                 }
             }
@@ -843,26 +895,53 @@ pub fn ipdb(
         }
         // The step: the best gain over every pattern's best extension that
         // still fits the collection's cap.
-        let mut step: Option<(usize, usize)> = None; // (gain, pi)
+        let mut step: Option<((usize, f64), usize)> = None; // (gain, pi)
         for (pi, pat) in patterns.iter().enumerate() {
             if let Some(Some((gain, np, _))) = cache.get(pat) {
                 let fits =
                     total - space(&vars, pat) + space(&vars, np) <= cfg.collection_cap as u128;
-                if fits && *gain >= cfg.min_improvement && step.map_or(true, |(g, _)| *gain > g) {
+                if fits
+                    && gain.0 >= cfg.min_improvement
+                    && step.map_or(true, |(g, _)| better(*gain, g))
+                {
                     step = Some((*gain, pi));
                 }
             }
         }
-        let Some((_, pi)) = step else {
+        let Some((step_gain, pi)) = step else {
             break;
         };
         let old = patterns[pi].clone();
+        if dbg {
+            eprintln!(
+                "ipdb step {}: {:?} gains {} of {} (+{:.1}) at {:.2}s, {} built",
+                rc.steps + 1,
+                old,
+                step_gain.0,
+                samples.len(),
+                step_gain.1,
+                t0.elapsed_secs(),
+                rc.candidates_built
+            );
+        }
         let Some(Some((_, np, table))) = cache.remove(&old) else {
             break;
         };
         patterns[pi] = np;
         tables[pi] = table;
         rc.steps += 1;
+        let est = estimate(&tables);
+        if est >= 2.0 * sampled_at.max(mean_cost) {
+            sampled_at = est;
+            samples = sample_states(task, steps_of(est), cfg.samples, &mut rng);
+            cache.clear();
+            if dbg {
+                eprintln!(
+                    "ipdb resample: estimate {est}, walks to {} steps",
+                    2 * steps_of(est)
+                );
+            }
+        }
     }
     // Two patterns may have grown into one: keep the first.
     {

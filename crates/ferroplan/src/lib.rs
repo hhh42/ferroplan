@@ -44,6 +44,7 @@
 //! classic Metric-FF / IPC output and back the `ff` binary.
 
 // engine (data-oriented core)
+pub mod bdd;
 pub mod bitset;
 pub mod clock;
 pub mod derived;
@@ -70,6 +71,7 @@ pub mod pdb;
 pub mod redblack;
 pub mod resource;
 pub mod search;
+pub mod symbolic;
 pub mod types;
 pub mod vars;
 

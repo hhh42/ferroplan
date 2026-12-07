@@ -1,0 +1,12 @@
+
+160 cells read
+  old   proven 77
+  sum   proven 76
+  walk  proven 76
+  sum against old: gained 0, lost 1
+     quantum-layout-optimal -1
+  walk against old: gained 0, lost 1
+     quantum-layout-optimal -1
+  walk against sum: gained 0, lost 0
+     
+  cost disagreements between arms (a soundness failure): 0
