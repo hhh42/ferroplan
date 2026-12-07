@@ -831,6 +831,39 @@ never in rows.
 
 ---
 
+## Side track — domain profiles (asked for 2026-12-07; NOT a contest entry)
+
+A domain rarely changes; its problems do. A tool that takes a domain
+and a few example problems, finds the settings that run them best, and
+writes that down beside the domain, so that similar problems are solved
+with it afterwards. The evidence it would work is this file's own: the
+winner is decided by the domain (woodworking is the A*'s with pattern
+databases, floor-tile and peg-solitaire the symbolic search's,
+openstacks the symbolic search forward-only, caldera the grounder
+route's).
+
+- **Kept out of the contest space.** No board row, no cut gate and no
+  declared measure is ever run with a profile; a profile is used only
+  when the caller supplies one. The boards stay the default engine's.
+- **The shape.** (1) A static pass that costs no run: is the domain in
+  the symbolic search's scope, does the cover gain, are its variables
+  exactly-one, does it carry costs / constraints / preferences. (2) A
+  race of a small NAMED menu of presets on the examples under a time
+  budget -- not an open parameter search (the probes' arms are this
+  already). (3) A profile file: the preset chosen, the evidence, and the
+  instance sizes it was read on.
+- **What it must say and not hide.** Size matters (a setting that wins
+  small can lose large): the profile records the sizes it saw and the
+  planner says so when a problem is far outside them. In optimal mode
+  every preset proves the same cost, so a profile changes only time; in
+  satisficing mode it can change plan quality, so the race reports
+  quality beside time.
+- **Needs first:** a configuration layer (the levers are environment
+  switches today), and a menu worth choosing from -- which is what
+  Lanes V and S build. Opens after them.
+
+---
+
 ## Anti-pots — priced at zero, standing
 
 Everything 0.28–0.31 listed, plus:
