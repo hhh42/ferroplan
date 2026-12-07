@@ -1,0 +1,12 @@
+
+480 cells read
+  base  proven 204
+  ipdb  proven 215
+  inv   proven 235
+  ipdb against base: gained 14, lost 3
+     woodworking-sequential-optimal +5, woodworking-sequential-optimal-strips +4, tidybot-sequential-optimal +1, genome-edit-distances-sequential-optimal +1, data-network-sequential-optimal +1, delivery-numeric-satisficing +1, rainbowttles-opt-numeric-2026 +1, peg-solitaire-sequential-optimal-strips -1, peg-solitaire-sequential-optimal -1, snake-sequential-optimal -1
+  inv against base: gained 32, lost 1
+     woodworking-sequential-optimal-strips +15, woodworking-sequential-optimal +13, genome-edit-distances-sequential-optimal +1, data-network-sequential-optimal +1, delivery-numeric-satisficing +1, rainbowttles-opt-numeric-2026 +1, tidybot-sequential-optimal -1
+  inv against ipdb: gained 22, lost 2
+     woodworking-sequential-optimal-strips +11, woodworking-sequential-optimal +8, peg-solitaire-sequential-optimal-strips +1, peg-solitaire-sequential-optimal +1, snake-sequential-optimal +1, tidybot-sequential-optimal -2
+  cost disagreements between arms (a soundness failure): 0

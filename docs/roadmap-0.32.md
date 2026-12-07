@@ -641,6 +641,47 @@ semantics (outside conditions followed, numeric black variables) through
 the matrix, judged on unique solves and on the consumption charge's five
 cells.
 
+**V.1, iPDB: READ 2026-12-06 (`vars/ipdb.py`, `ipdb.tsv`,
+`ipdb-read.txt`).** 480 cells (the 22 variants of `cover.tsv` whose
+covered share rises ten points; optimal mode, 60 s, one thread), three
+arms: LM-cut as shipped, `FF_OPT_PDB=ipdb` on the old cover, the same
+with `FF_INV=all`.
+
+| | proven | against base |
+|---|---|---|
+| base | 204 | |
+| iPDB, old cover | 215 | +14 / -3 |
+| iPDB, `FF_INV=all` | 235 | +32 / -1 |
+
+- **No cost two arms disagree on** (0 of 480).
+- **The cover is the difference, and it is woodworking's:** 18 of 50
+  proven by base, 27 by iPDB on the old cover, 46 with the new one (the
+  evaluated states on cells both prove: 0.2 of base, then under 0.01).
+  Against the old cover `FF_INV=all` gains 22 and loses 2.
+- **30 cells the baseline board never proved at its own wall are proven
+  here in 60 s** on the `FF_INV=all` arm (woodworking 27, data-network,
+  delivery-numeric, rainbowttles one each); 12 on the old cover; none by
+  base.
+- **Openstacks does not move, and not for the cover:** on all 80 cells
+  the climb ends at its start, singletons and h(init) 0, both covers,
+  the evaluated count identical to base's. The climb grows a pattern by
+  ONE variable and takes a step only if h rises on a sample; with every
+  action but `open-new-stack` free, no single variable raises anything.
+  The cover went from 12 % to 70 % and the climb cannot use it. That is
+  the next build: a start or a step the zero-cost plateau does not stop.
+- **The one loss is the build budget:** tidybot 5 and 13 -- the new
+  cover's collection takes the whole quarter-wall (15.0 s) where the old
+  one takes 4 to 7, and the search runs out of the rest. Peg-solitaire
+  shows the same lean (evaluated 0.55 of base against 0.37) without
+  losing a cell.
+- Nothing to read on the three numeric variants with no propositional
+  goal variable (pathways-metric, coins, line-exchange: no collection).
+
+So `FF_INV=all` is worth more than iPDB alone on these cells, and both
+stay off by default until the proof boards are read whole: this was 22
+variants chosen for the cover, and the lane's band is counted on the four
+boards.
+
 **V.2 — symbolic bidirectional blind search (0.31's C.2).** Gated on
 V.0: the variable order is the whole game and the cover is what it
 orders. Priced first (a Rust BDD crate against a small in-house one),
