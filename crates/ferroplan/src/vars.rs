@@ -32,13 +32,80 @@ pub struct Variables {
     pub fact_var: Vec<u32>,
     /// fact -> its value index in its variable.
     pub fact_val: Vec<u32>,
+    /// Per variable: EXACTLY one of its facts is true in every reachable
+    /// state, so `none` is a value it never takes ([`Self::mark_exact`];
+    /// all false until that is asked). A consumer that counts states may
+    /// then leave `none` out ([`Self::states`]); `size` and `none` do not
+    /// change, so one that does not ask sees nothing.
+    pub exact: Vec<bool>,
 }
 
 impl Variables {
     /// The cover from the task's mutex groups.
     pub fn from_task(domain: &Domain, task: &PackedTask) -> Variables {
         let groups = crate::invariants::synthesize(domain, task);
-        Variables::from_groups(task.n_facts, &groups)
+        let mut v = Variables::from_groups(task.n_facts, &groups);
+        if std::env::var("FF_PDB_EXACT").is_ok_and(|x| x != "0") {
+            v.mark_exact(task);
+        }
+        v
+    }
+
+    /// Mark the variables that are exactly-one (0.32 Lane V.1,
+    /// `FF_PDB_EXACT=1`). A variable is at-most-one already (its facts are
+    /// a mutex group); it is exactly-one when the initial state holds one
+    /// of its facts and no operator can leave it empty: every operator
+    /// that deletes one of its facts adds one, unconditionally, and no
+    /// conditional effect (the shared monitor block included) touches it
+    /// at all. Judged on the grounded operators, and conservatively: a
+    /// variable this refuses keeps its `none`.
+    pub fn mark_exact(&mut self, task: &PackedTask) {
+        let mut ok: Vec<bool> = self
+            .vars
+            .iter()
+            .map(|g| {
+                g.len() >= 2
+                    && g.iter()
+                        .filter(|&&f| bitset::test(&task.init_bits, f as usize))
+                        .count()
+                        == 1
+            })
+            .collect();
+        let mut dels: Vec<u32> = Vec::new();
+        for oi in 0..task.n_ops {
+            for ce in task.cond_effs(oi) {
+                for &f in ce.add.iter().chain(ce.del.iter()) {
+                    ok[self.fact_var[f as usize] as usize] = false;
+                }
+            }
+            dels.clear();
+            dels.extend(
+                task.del
+                    .slice(oi)
+                    .iter()
+                    .map(|&f| self.fact_var[f as usize]),
+            );
+            dels.sort_unstable();
+            dels.dedup();
+            for &v in &dels {
+                if ok[v as usize]
+                    && !task
+                        .add
+                        .slice(oi)
+                        .iter()
+                        .any(|&f| self.fact_var[f as usize] == v)
+                {
+                    ok[v as usize] = false;
+                }
+            }
+        }
+        self.exact = ok;
+    }
+
+    /// How many values a state-counting consumer gives variable `v`: its
+    /// facts, and `none` unless the variable is exactly-one.
+    pub fn states(&self, v: usize) -> u32 {
+        self.vars[v].len() as u32 + u32::from(!self.exact[v])
     }
 
     /// The cover from any family of sound groups: a greedy disjoint
@@ -136,10 +203,12 @@ impl Variables {
                 fact_val[f as usize] = i as u32;
             }
         }
+        let exact = vec![false; vars.len()];
         Variables {
             vars,
             fact_var,
             fact_val,
+            exact,
         }
     }
 

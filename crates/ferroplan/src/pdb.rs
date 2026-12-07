@@ -140,11 +140,11 @@ impl Pdb {
             .collect();
         gv.sort_unstable();
         gv.dedup();
-        gv.sort_by_key(|&v| (vars.size(v as usize), v));
+        gv.sort_by_key(|&v| (vars.states(v as usize), v));
         let mut pattern = Vec::new();
         let mut product: u128 = 1;
         for v in gv {
-            let next = product * vars.size(v as usize) as u128;
+            let next = product * vars.states(v as usize) as u128;
             if next > max_states as u128 {
                 break;
             }
@@ -171,7 +171,11 @@ impl Pdb {
         for (i, &v) in pattern.iter().enumerate() {
             pos[v as usize] = i as u32;
         }
-        let sizes: Vec<u32> = pattern.iter().map(|&v| vars.size(v as usize)).collect();
+        // An exactly-one variable has no `none` (`Variables::states`): a
+        // delete of its value is always followed by the same op's add, so
+        // the clear below is skipped for it and its last index is a fact.
+        let sizes: Vec<u32> = pattern.iter().map(|&v| vars.states(v as usize)).collect();
+        let exact: Vec<bool> = pattern.iter().map(|&v| vars.exact[v as usize]).collect();
         let mut strides = vec![1u64; pattern.len()];
         let mut n: u128 = 1;
         for i in 0..pattern.len() {
@@ -210,7 +214,7 @@ impl Pdb {
             let mut adds: Vec<(u32, Eff)> = Vec::new();
             for &f in task.del.slice(oi) {
                 let p = pos[vars.fact_var[f as usize] as usize];
-                if p != u32::MAX {
+                if p != u32::MAX && !exact[p as usize] {
                     dels.push((p, Eff::ClearIf(vars.fact_val[f as usize])));
                 }
             }
@@ -275,7 +279,7 @@ impl Pdb {
                     }
                     for &f in &ce.del {
                         let p = pos[vars.fact_var[f as usize] as usize];
-                        if p != u32::MAX {
+                        if p != u32::MAX && !exact[p as usize] {
                             v.dels.push((p, Eff::ClearIf(vars.fact_val[f as usize])));
                         }
                     }
@@ -470,7 +474,13 @@ impl Pdb {
         self.pattern
             .iter()
             .zip(&self.strides)
-            .map(|(&v, &s)| self.vars.value(v as usize, bits) as u64 * s)
+            .map(|(&v, &s)| {
+                let val = self.vars.value(v as usize, bits);
+                // An exactly-one variable never reads `none` in a reachable
+                // state; were one handed in, stay inside the table.
+                debug_assert!(val < self.vars.states(v as usize));
+                val.min(self.vars.states(v as usize) - 1) as u64 * s
+            })
             .sum::<u64>() as usize
     }
 
@@ -660,7 +670,9 @@ fn causal_preds(task: &PackedTask, vars: &Variables) -> Vec<Vec<u32>> {
 }
 
 fn space(vars: &Variables, pat: &[u32]) -> u128 {
-    pat.iter().map(|&v| vars.size(v as usize) as u128).product()
+    pat.iter()
+        .map(|&v| vars.states(v as usize) as u128)
+        .product()
 }
 
 /// Random walks from the initial state, Haslum et al.'s sampler: a walk
@@ -987,5 +999,59 @@ mod tests {
             *w = 0;
         }
         assert!(pdb.h(&none.bits).is_infinite());
+    }
+
+    /// The chain's variable is exactly-one (`Variables::mark_exact`): its
+    /// database has five states where it had six, and the same distances.
+    /// A fact an operator can delete without adding another keeps `none`.
+    #[test]
+    fn an_exactly_one_variable_has_no_none() {
+        let (d, t) = task(
+            "(define (domain chain) (:predicates (at ?l) (next ?a ?b) (lit ?l))
+               (:action s :parameters (?a ?b)
+                 :precondition (and (at ?a) (next ?a ?b))
+                 :effect (and (at ?b) (not (at ?a))))
+               (:action dim :parameters (?a ?b)
+                 :precondition (and (lit ?a) (next ?a ?b))
+                 :effect (and (not (lit ?a)))))",
+            "(define (problem c) (:domain chain) (:objects l0 l1 l2 l3 l4)
+               (:init (at l0) (lit l0) (lit l1)
+                      (next l0 l1) (next l1 l2) (next l2 l3) (next l3 l4))
+               (:goal (at l4)))",
+        );
+        let plain = Arc::new(Variables::from_task(&d, &t));
+        let mut marked = (*plain).clone();
+        marked.mark_exact(&t);
+        let v = marked.fact_var[t.goal_pos[0] as usize] as usize;
+        assert!(marked.exact[v], "the chain's variable is exactly-one");
+        assert_eq!(marked.states(v), 5);
+        assert_eq!(marked.size(v), 6, "`size` is not what changed");
+        assert_eq!(
+            marked.exact.iter().filter(|&&e| e).count(),
+            1,
+            "`lit` can be deleted with nothing added: it keeps its none"
+        );
+        let marked = Arc::new(marked);
+        let costs = vec![1.0; t.n_ops];
+        let build = |vars: &Arc<Variables>| {
+            let pattern = Pdb::goal_pattern(vars, &t, 1 << 16);
+            Pdb::build(&t, vars.clone(), pattern, &costs, &Limits::default()).unwrap()
+        };
+        let (a, b) = (build(&plain), build(&marked));
+        assert_eq!((a.n_states, b.n_states), (6, 5));
+        let mut s = t.initial();
+        for want in [4.0, 3.0, 2.0, 1.0, 0.0] {
+            assert_eq!(a.h(&s.bits), want);
+            assert_eq!(b.h(&s.bits), want);
+            let mut ops = Vec::new();
+            t.applicable_ops(&s, &mut ops);
+            let Some(&o) = ops
+                .iter()
+                .find(|&&o| t.op_display[o as usize].starts_with("S "))
+            else {
+                break;
+            };
+            s = t.apply(o as usize, &s);
+        }
     }
 }

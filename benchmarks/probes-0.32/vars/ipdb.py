@@ -9,6 +9,8 @@ cover-read.txt names. Each is solved in optimal mode on three arms:
     base   no pattern database (LM-cut as shipped)
     ipdb   FF_OPT_PDB=ipdb on today's cover
     inv    FF_OPT_PDB=ipdb FF_INV=all
+    exact  inv, and FF_PDB_EXACT=1 (no `none` value on an exactly-one
+           variable); not in the default set -- `--arms inv,exact`
 
 One row a cell: board, variant, label, whether the baseline solved it at the
 board wall, then per arm proven (1/0), seconds, cost, evaluated states, and
@@ -33,7 +35,13 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-ARMS = [("base", {}), ("ipdb", {"FF_OPT_PDB": "ipdb"}), ("inv", {"FF_OPT_PDB": "ipdb", "FF_INV": "all"})]
+ALL_ARMS = [
+    ("base", {}),
+    ("ipdb", {"FF_OPT_PDB": "ipdb"}),
+    ("inv", {"FF_OPT_PDB": "ipdb", "FF_INV": "all"}),
+    ("exact", {"FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+]
+ARMS = ALL_ARMS[:3]
 PDB_RE = re.compile(r"pdb: iPDB (\d+) pattern\(s\).*?sizes \[([\d,]*)\].*?h\(init\) (\d+), built in ([\d.]+)s")
 COST_RE = re.compile(r"PROVEN OPTIMAL: cost ([\d.]+)")
 
@@ -83,10 +91,14 @@ def main():
     ap.add_argument("--corpus", default=os.environ.get("FERROPLAN_IPC_CORPUS") or os.path.expanduser("~/ferroplan/benchmarks/.ipc-corpus"))
     ap.add_argument("--gain", type=float, default=0.10, help="keep variants whose mean covered share rises this much")
     ap.add_argument("--variant", action="append", default=[], help="only these variants (repeatable)")
+    ap.add_argument("--arms", help="comma list of arm names (default base,ipdb,inv)")
     ap.add_argument("--wall", type=int, default=60)
     ap.add_argument("--out", required=True)
     ap.add_argument("-j", type=int, default=2)
     args = ap.parse_args()
+    global ARMS
+    if args.arms:
+        ARMS = [a for a in ALL_ARMS if a[0] in args.arms.split(",")]
 
     rows = list(csv.DictReader(open(args.cover), delimiter="\t"))
     num = lambda r, k: int(r[k]) if r.get(k) not in (None, "-", "?", "missing") else None
