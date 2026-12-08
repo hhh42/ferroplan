@@ -766,6 +766,38 @@ on (~1,215 unsolved proof rows) — and the largest build in this file.
   the backward side, relations are not merged across written-variable
   sets, and the search does not yet share the wall with the A*.
 
+**V.2, READ 2026-12-07** (`sym.tsv`; 480 cells, 60 s, the same cover and
+box as `ipdb-exact.tsv`, whose `exact` arm is the comparison):
+
+| arm | proven | gained on `exact` | lost | cost disagreements |
+|---|---|---|---|---|
+| `exact` (A* + iPDB) | 238 | | | |
+| `sym` (both ends) | 187 | 5 | 56 | 0 of 182 |
+| `symfw` (forward) | 183 | 2 | 57 | 0 of 181 |
+| any of the three | 243 | | | |
+
+- *Sound:* no cost disagreement, between the two symbolic arms or
+  against the A*.
+- *Not a replacement, a complement:* alone it proves 51 fewer cells; with
+  the A* it proves 5 more (floor-tile 2, openstacks 2 of the two
+  encodings, peg-solitaire-strips 1). Where both prove, the forward
+  search is the faster on 100 of 181 cells (1,184 s for 1,530 s).
+- *Where it loses:* woodworking, 30 of the 56 (19 -> 6 and 27 -> 10);
+  then quantum-layout 5, tidybot 3, petri-net 3, snake 3. Both ends beat
+  forward on floor-tile (4 for 0), data-network and petri-net; forward
+  beats both ends on snake, openstacks and quantum-layout -- the
+  undoable step is not yet choosing the side well.
+- *What the read cannot say:* the arm takes the whole wall, and the A*
+  behind it is the default one (no iPDB), run only where the symbolic
+  search refuses at once -- the numeric variants and conditional
+  effects. The table does not record which engine proved a cell;
+  `ipdb.py` now writes `symbolic` in the build column when it was.
+- *Verdict:* the first build earns its keep only beside the A*, so the
+  wall share is not a detail but the thing that turns 187 into something
+  near 243. Order of work: (1) share the wall -- a slice for the symbolic
+  search, the rest for the A* with iPDB -- and read that against `exact`;
+  (2) the variable ordering pass; (3) mutexes on the backward side.
+
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a
 different substrate, not a better heuristic.

@@ -87,6 +87,9 @@ def run(ff, dom, prb, wall, extra):
     else:
         r = re.search(r"pdb: ([^|]*)", notes)
         pdb = ["-", "-", "-", (r.group(1).strip()[:60] if r else "-")]
+    # which engine proved it: the sym read of 2026-12-07 could not say
+    if "certified by symbolic search" in notes or "symbolic search exhausted" in notes:
+        pdb[3] = "symbolic"
     proven = "1" if d.get("solved") and c else "0"
     ev = str((d.get("statistics") or {}).get("evaluated_states", "-"))
     return [proven, f"{secs:.1f}", c.group(1) if c else "-", ev] + pdb

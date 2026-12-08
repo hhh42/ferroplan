@@ -1,0 +1,7 @@
+
+480 cells read
+  sym   proven 187
+  symfw proven 183
+  symfw against sym: gained 6, lost 10
+     snake-sequential-optimal +2, openstacks-sequential-optimal-adl +1, openstacks-sequential-optimal-strips +1, openstacks-sequential-optimal +1, quantum-layout-optimal +1, peg-solitaire-sequential-optimal-strips -1, woodworking-sequential-optimal-strips -1, woodworking-sequential-optimal -1, petri-net-alignment-sequential-optimal -1, data-network-sequential-optimal -2, floor-tile-sequential-optimal -4
+  cost disagreements between arms (a soundness failure): 0
