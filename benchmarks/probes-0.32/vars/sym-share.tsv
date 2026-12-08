@@ -1,0 +1,481 @@
+board	variant	label	solved	fw10.proven	fw10.secs	fw10.cost	fw10.evaluated	fw10.patterns	fw10.pdb_states	fw10.h_init	fw10.build	fw25.proven	fw25.secs	fw25.cost	fw25.evaluated	fw25.patterns	fw25.pdb_states	fw25.h_init	fw25.build
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	1	1	1	0.9	2	203	-	-	-	symbolic	1	0.0	2	203	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	10	1	1	1.1	3	1684	-	-	-	symbolic	1	0.2	3	1684	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	11	1	1	1.0	4	2555	-	-	-	symbolic	1	1.0	4	2555	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	12	1	1	1.2	3	1988	-	-	-	symbolic	1	1.2	3	1988	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	13	1	1	22.2	4	3179016	17	17	0	0.004	1	8.2	4	3099	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	14	1	1	3.8	4	3533	-	-	-	symbolic	1	3.5	4	3533	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	15	0	0	56.0	-	7719548	19	19	0	0.005	0	56.8	-	6252135	19	19	0	0.005
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	16	1	1	5.7	4	3805	-	-	-	symbolic	1	5.9	4	3805	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	17	0	0	56.6	-	6713694	21	21	0	0.007	0	57.1	-	5681714	21	21	0	0.007
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	18	1	1	3.5	3	3876	-	-	-	symbolic	1	3.6	3	3876	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	19	0	0	57.0	-	5323516	23	23	0	0.010	0	57.6	-	4332350	23	23	0	0.011
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	2	1	1	0.0	2	303	-	-	-	symbolic	1	0.0	2	303	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	20	0	0	56.9	-	5541455	24	24	0	0.013	0	57.5	-	4519066	24	24	0	0.011
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	21	0	0	57.2	-	5017690	25	25	0	0.013	0	57.7	-	4157211	25	25	0	0.015
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	22	1	1	4.6	4	5361	-	-	-	symbolic	1	4.6	4	5361	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	23	0	0	57.7	-	4188998	27	27	0	0.016	0	58.1	-	3427606	27	27	0	0.019
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	24	0	0	57.5	-	4522273	28	28	0	0.020	0	57.9	-	3852198	28	28	0	0.024
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	25	0	0	57.6	-	4036647	29	29	0	0.023	0	58.0	-	3375619	29	29	0	0.021
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	26	0	0	58.0	-	3576933	30	30	0	0.024	0	58.3	-	2997534	30	30	0	0.024
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	27	0	0	58.1	-	3327334	31	31	0	0.027	0	58.3	-	2751732	31	31	0	0.028
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	28	0	0	57.9	-	3393044	32	32	0	0.034	0	58.4	-	2775781	32	32	0	0.033
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	29	0	0	58.1	-	3277890	33	33	0	0.042	0	58.4	-	2694609	33	33	0	0.041
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	3	1	1	0.0	2	409	-	-	-	symbolic	1	0.0	2	409	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	30	0	0	58.3	-	2895783	34	34	0	0.040	0	58.5	-	2486219	34	34	0	0.040
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	4	1	1	0.0	3	612	-	-	-	symbolic	1	0.0	3	612	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	5	1	1	0.0	4	869	-	-	-	symbolic	1	0.0	4	869	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	6	1	1	0.0	2	703	-	-	-	symbolic	1	0.0	2	703	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	7	1	1	0.0	5	1392	-	-	-	symbolic	1	0.0	5	1392	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	8	1	1	0.1	5	1734	-	-	-	symbolic	1	0.2	5	1734	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-adl	9	1	1	0.1	3	1512	-	-	-	symbolic	1	0.1	3	1512	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	1	1	1	0.0	2	203	-	-	-	symbolic	1	0.0	2	203	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	10	1	1	0.1	3	1684	-	-	-	symbolic	1	0.1	3	1684	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	11	1	1	0.7	4	2555	-	-	-	symbolic	1	0.7	4	2555	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	12	1	1	0.9	3	1988	-	-	-	symbolic	1	1.0	3	1988	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	13	1	1	34.1	4	4758160	17	17	0	0.004	1	15.2	4	3099	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	14	1	1	4.0	4	3533	-	-	-	symbolic	1	4.0	4	3533	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	15	0	0	56.2	-	7305402	19	19	0	0.006	0	56.9	-	6189812	19	19	0	0.006
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	16	0	1	2.4	4	3805	-	-	-	symbolic	1	2.4	4	3805	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	17	0	0	56.8	-	6357251	21	21	0	0.007	0	57.3	-	5244757	21	21	0	0.008
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	18	1	1	3.0	3	3876	-	-	-	symbolic	1	2.9	3	3876	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	19	0	0	56.7	-	6046154	23	23	0	0.010	0	57.2	-	5087874	23	23	0	0.010
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	2	1	1	0.0	2	303	-	-	-	symbolic	1	0.0	2	303	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	20	0	0	57.1	-	5147308	24	24	0	0.011	0	57.6	-	4357067	24	24	0	0.011
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	21	0	0	57.1	-	5216404	25	25	0	0.014	0	57.7	-	4447279	25	25	0	0.014
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	22	1	1	38.1	4	2732084	26	26	0	0.015	1	6.8	4	5361	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	23	0	0	57.7	-	4235103	27	27	0	0.017	0	58.2	-	3522090	27	27	0	0.016
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	24	0	0	57.7	-	4352644	28	28	0	0.018	0	58.0	-	3562662	28	28	0	0.021
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	25	0	0	57.8	-	3746250	29	29	0	0.024	0	58.3	-	3137939	29	29	0	0.022
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	26	0	0	57.8	-	3820876	30	30	0	0.023	0	58.2	-	3257484	30	30	0	0.024
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	27	0	0	58.0	-	3337970	31	31	0	0.027	0	58.6	-	2788093	31	31	0	0.032
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	28	0	0	58.1	-	3211420	32	32	0	0.037	0	58.4	-	2673067	32	32	0	0.035
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	29	0	0	58.2	-	3119614	33	33	0	0.034	0	58.7	-	2488443	33	33	0	0.040
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	3	1	1	0.0	2	409	-	-	-	symbolic	1	0.0	2	409	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	30	0	0	58.3	-	2817939	34	34	0	0.039	0	58.5	-	2465436	34	34	0	0.038
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	4	1	1	0.0	3	612	-	-	-	symbolic	1	0.0	3	612	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	5	1	1	0.0	4	869	-	-	-	symbolic	1	0.0	4	869	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	6	1	1	0.0	2	703	-	-	-	symbolic	1	0.0	2	703	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	7	1	1	0.2	5	1392	-	-	-	symbolic	1	0.2	5	1392	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	8	1	1	0.1	5	1734	-	-	-	symbolic	1	0.1	5	1734	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal-strips	9	1	1	0.1	3	1512	-	-	-	symbolic	1	0.1	3	1512	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	1	1	1	0.0	2	134	-	-	-	symbolic	1	0.0	2	134	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	10	1	1	0.0	6	1398	-	-	-	symbolic	1	0.0	6	1398	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	11	1	1	0.0	7	1670	-	-	-	symbolic	1	0.0	7	1670	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	12	1	1	0.1	8	1786	-	-	-	symbolic	1	0.1	8	1786	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	13	1	1	0.0	9	1863	-	-	-	symbolic	1	0.0	9	1863	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	14	1	1	0.1	7	1943	-	-	-	symbolic	1	0.1	7	1943	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	15	1	1	0.1	8	2176	-	-	-	symbolic	1	0.1	8	2176	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	16	1	1	0.0	8	2176	-	-	-	symbolic	1	0.0	8	2176	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	17	1	1	0.3	10	2564	-	-	-	symbolic	1	0.4	10	2564	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	18	1	1	0.1	7	1904	-	-	-	symbolic	1	0.1	7	1904	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	19	1	1	0.2	8	1942	-	-	-	symbolic	1	0.2	8	1942	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	2	1	1	0.0	5	736	-	-	-	symbolic	1	0.0	5	736	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	20	1	1	0.3	7	1982	-	-	-	symbolic	1	0.3	7	1982	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	21	1	1	0.5	8	2059	-	-	-	symbolic	1	0.4	8	2059	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	22	1	1	0.1	6	1788	-	-	-	symbolic	1	0.1	6	1788	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	23	1	1	0.8	8	2098	-	-	-	symbolic	1	0.8	8	2098	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	24	1	1	0.8	8	2293	-	-	-	symbolic	1	0.8	8	2293	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	25	1	1	0.8	8	2215	-	-	-	symbolic	1	0.8	8	2215	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	26	1	1	4.9	9	2682	-	-	-	symbolic	1	4.5	9	2682	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	27	1	1	1.5	7	2567	-	-	-	symbolic	1	1.5	7	2567	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	28	0	0	57.5	-	4981087	25	98	9	13.498	0	57.9	-	4198399	25	81	9	11.249
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	29	0	0	58.2	-	4248565	28	211	6	13.495	0	58.5	-	3550019	28	203	6	11.249
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	3	1	1	0.0	4	698	-	-	-	symbolic	1	0.0	4	698	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	30	0	0	58.2	-	4480296	25	99	9	13.499	0	58.5	-	3725799	25	82	9	11.242
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	4	1	1	0.0	4	620	-	-	-	symbolic	1	0.0	4	620	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	5	1	1	0.0	4	353	-	-	-	symbolic	1	0.0	4	353	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	6	1	1	0.0	4	893	-	-	-	symbolic	1	0.0	4	893	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	7	1	1	0.0	3	660	-	-	-	symbolic	1	0.0	3	660	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	8	1	1	0.0	6	1242	-	-	-	symbolic	1	0.0	6	1242	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal-strips	9	1	1	0.0	5	1438	-	-	-	symbolic	1	0.0	5	1438	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	1	1	1	0.0	170	2720	-	-	-	symbolic	1	0.0	170	2720	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	10	0	0	59.2	-	2161963	27	111	515	3.155	0	59.4	-	1747683	27	111	515	3.495
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	11	1	1	0.0	130	1716	-	-	-	symbolic	1	0.0	130	1716	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	12	1	1	1.4	225	8424	-	-	-	symbolic	1	1.4	225	8424	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	13	1	1	6.2	215	194	12	51	215	0.148	1	15.2	215	194	12	51	215	0.158
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	14	1	1	6.3	225	12004	16	69	215	0.158	1	15.3	225	12004	16	69	215	0.141
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	15	0	1	6.3	270	422	17	55	270	0.194	1	15.3	270	422	17	55	270	0.215
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	16	0	1	6.3	315	2689	22	72	305	0.227	1	15.3	315	2689	22	72	305	0.205
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	17	0	1	11.9	290	432915	23	90	270	0.653	1	20.0	290	360532	23	90	270	0.670
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	18	0	1	6.7	455	1458	22	83	445	0.617	1	15.7	455	1458	22	83	445	0.585
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	19	0	0	58.9	-	2583171	24	91	405	0.805	0	59.2	-	2122194	24	91	405	0.970
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	2	1	1	0.1	185	4500	-	-	-	symbolic	1	0.1	185	4500	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	20	0	1	9.3	490	2345	30	121	480	3.216	1	18.3	490	2345	30	121	480	3.160
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	21	1	1	0.0	95	1078	-	-	-	symbolic	1	0.0	95	1078	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	22	1	1	0.3	185	3720	-	-	-	symbolic	1	0.3	185	3720	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	23	1	1	1.9	195	5282	-	-	-	symbolic	1	1.9	195	5282	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	24	1	1	6.1	245	310	18	60	245	0.116	1	15.2	245	310	18	60	245	0.115
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	25	1	1	6.2	380	826	17	67	380	0.165	1	15.3	380	826	17	67	380	0.193
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	26	0	1	6.5	240	546	20	78	240	0.484	1	15.7	240	546	20	78	240	0.500
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	27	0	1	6.7	350	15956	22	89	340	0.463	1	16.0	350	15956	22	89	340	0.542
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	28	0	0	58.9	-	3167476	25	102	515	0.937	0	59.0	-	2663097	25	102	515	0.918
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	29	0	1	12.2	545	325615	25	88	525	0.925	1	21.2	545	268796	25	88	525	0.969
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	3	1	1	6.1	275	293	11	37	275	0.060	1	13.8	275	11730	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	30	0	1	7.3	650	2683	30	101	650	1.169	1	16.2	650	2683	30	101	650	1.109
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	4	0	1	6.4	280	301	13	52	280	0.326	1	15.4	280	301	13	52	280	0.331
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	5	0	1	6.5	270	454	17	66	260	0.453	1	15.5	270	454	17	66	260	0.436
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	6	0	1	6.4	430	663	19	67	430	0.371	1	15.7	430	663	19	67	430	0.480
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	7	0	1	6.6	400	2326	24	77	390	0.486	1	15.6	400	2326	24	77	390	0.533
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	8	0	1	7.8	430	1122	25	79	430	1.673	1	16.2	430	1122	25	79	430	1.147
+ipc-opt-2008-11	woodworking-sequential-optimal-strips	9	0	1	6.3	445	993	34	78	445	0.242	1	15.3	445	993	34	78	445	0.244
+ipc-opt-2008-11	floor-tile-sequential-optimal	1	1	1	20.3	49	1553041	6	42	27	5.434	1	29.0	49	1298607	6	42	27	5.772
+ipc-opt-2008-11	floor-tile-sequential-optimal	10	0	0	58.4	-	4515942	17	119	50	13.498	0	58.8	-	3609926	17	105	15	11.251
+ipc-opt-2008-11	floor-tile-sequential-optimal	11	0	0	58.7	-	3802987	19	121	15	13.502	0	59.0	-	3107861	19	91	15	11.251
+ipc-opt-2008-11	floor-tile-sequential-optimal	12	0	0	58.7	-	3759958	18	115	15	13.501	0	59.0	-	3056295	19	96	15	11.249
+ipc-opt-2008-11	floor-tile-sequential-optimal	13	0	0	59.0	-	2553087	19	67	16	13.499	0	59.1	-	2101487	21	61	16	11.251
+ipc-opt-2008-11	floor-tile-sequential-optimal	14	0	0	58.9	-	2483295	24	78	15	13.500	0	59.1	-	2220177	24	66	15	11.241
+ipc-opt-2008-11	floor-tile-sequential-optimal	15	0	0	59.0	-	2231478	25	66	15	13.493	0	59.2	-	1850589	26	59	15	11.190
+ipc-opt-2008-11	floor-tile-sequential-optimal	16	0	0	59.0	-	2233828	28	80	15	13.502	0	59.2	-	1901725	30	76	15	11.240
+ipc-opt-2008-11	floor-tile-sequential-optimal	17	0	0	59.1	-	1891229	36	95	15	13.501	0	59.3	-	1545359	36	77	15	11.235
+ipc-opt-2008-11	floor-tile-sequential-optimal	18	0	0	59.2	-	1870210	35	83	15	13.501	0	59.3	-	1572220	35	69	15	11.251
+ipc-opt-2008-11	floor-tile-sequential-optimal	19	0	0	59.1	-	1675197	43	97	15	13.505	0	59.3	-	1387169	43	82	15	11.240
+ipc-opt-2008-11	floor-tile-sequential-optimal	2	1	1	24.9	52	1799925	6	42	26	6.049	1	32.9	52	1545968	6	42	26	5.896
+ipc-opt-2008-11	floor-tile-sequential-optimal	20	0	0	59.2	-	1592363	41	87	14	13.500	0	59.3	-	1332341	43	83	14	11.252
+ipc-opt-2008-11	floor-tile-sequential-optimal	3	0	0	57.9	-	7915268	9	64	34	6.564	0	58.3	-	6467421	9	64	34	6.384
+ipc-opt-2008-11	floor-tile-sequential-optimal	4	0	0	57.7	-	8768147	8	56	31	5.756	0	58.1	-	6951661	8	56	31	6.054
+ipc-opt-2008-11	floor-tile-sequential-optimal	5	0	0	58.2	-	6436177	10	70	36	8.134	0	58.3	-	5093660	10	70	36	8.399
+ipc-opt-2008-11	floor-tile-sequential-optimal	6	0	0	57.8	-	6852943	9	63	34	8.075	0	58.1	-	5649131	9	63	34	7.824
+ipc-opt-2008-11	floor-tile-sequential-optimal	7	0	0	58.2	-	5396778	13	91	43	11.084	0	58.5	-	4369452	13	91	43	10.734
+ipc-opt-2008-11	floor-tile-sequential-optimal	8	0	0	58.0	-	5589250	10	70	42	8.946	0	58.3	-	4497649	10	70	42	8.665
+ipc-opt-2008-11	floor-tile-sequential-optimal	9	0	0	58.3	-	4867135	12	84	50	11.108	0	58.7	-	3777548	12	84	50	11.249
+ipc-opt-2008-11	openstacks-sequential-optimal	1	1	1	0.0	2	703	-	-	-	symbolic	1	0.0	2	703	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	10	1	1	37.9	4	2732084	26	26	0	0.015	1	6.5	4	5361	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	11	0	0	56.3	-	7233478	19	19	0	0.005	0	56.9	-	6028893	19	19	0	0.005
+ipc-opt-2008-11	openstacks-sequential-optimal	12	0	1	2.4	4	3805	-	-	-	symbolic	1	2.4	4	3805	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	13	0	0	56.8	-	6191079	21	21	0	0.007	0	57.3	-	5198165	21	21	0	0.007
+ipc-opt-2008-11	openstacks-sequential-optimal	14	1	1	3.0	3	3876	-	-	-	symbolic	1	2.9	3	3876	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	15	0	0	56.6	-	6064777	23	23	0	0.010	0	57.2	-	5021643	23	23	0	0.010
+ipc-opt-2008-11	openstacks-sequential-optimal	16	0	0	57.1	-	5213738	25	25	0	0.013	0	57.5	-	4494630	25	25	0	0.014
+ipc-opt-2008-11	openstacks-sequential-optimal	17	0	0	57.1	-	5125258	24	24	0	0.014	0	57.6	-	4280009	24	24	0	0.011
+ipc-opt-2008-11	openstacks-sequential-optimal	18	0	0	57.7	-	4232199	27	27	0	0.017	0	58.0	-	3490388	27	27	0	0.017
+ipc-opt-2008-11	openstacks-sequential-optimal	19	0	0	57.7	-	4254061	28	28	0	0.019	0	58.0	-	3554345	28	28	0	0.019
+ipc-opt-2008-11	openstacks-sequential-optimal	2	1	1	0.1	5	1392	-	-	-	symbolic	1	0.1	5	1392	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	20	0	0	57.8	-	3692101	29	29	0	0.021	0	58.1	-	3167542	29	29	0	0.022
+ipc-opt-2008-11	openstacks-sequential-optimal	3	1	1	0.1	5	1734	-	-	-	symbolic	1	0.1	5	1734	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	4	1	1	0.1	3	1512	-	-	-	symbolic	1	0.1	3	1512	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	5	1	1	0.1	3	1684	-	-	-	symbolic	1	0.1	3	1684	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	6	1	1	0.7	4	2555	-	-	-	symbolic	1	0.7	4	2555	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	7	1	1	0.9	3	1988	-	-	-	symbolic	1	0.9	3	1988	-	-	-	symbolic
+ipc-opt-2008-11	openstacks-sequential-optimal	8	1	1	34.0	4	4758160	17	17	0	0.004	1	42.8	4	4758160	17	17	0	0.004
+ipc-opt-2008-11	openstacks-sequential-optimal	9	1	1	4.3	4	3533	-	-	-	symbolic	1	4.8	4	3533	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	1	1	1	0.0	3	1089	-	-	-	symbolic	1	0.0	3	1089	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	10	1	1	0.4	8	2059	-	-	-	symbolic	1	0.4	8	2059	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	11	1	1	0.1	6	1788	-	-	-	symbolic	1	0.1	6	1788	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	12	1	1	0.0	11	2407	-	-	-	symbolic	1	0.0	11	2407	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	13	1	1	0.8	8	2098	-	-	-	symbolic	1	0.8	8	2098	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	14	1	1	0.8	8	2293	-	-	-	symbolic	1	0.8	8	2293	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	15	1	1	0.9	8	2215	-	-	-	symbolic	1	0.9	8	2215	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	16	1	1	5.6	9	2682	-	-	-	symbolic	1	4.6	9	2682	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	17	1	1	1.5	7	2567	-	-	-	symbolic	1	1.5	7	2567	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	18	0	0	57.4	-	4977937	25	98	9	13.498	0	57.9	-	4176806	25	81	9	11.244
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	19	0	0	58.3	-	4167996	28	211	6	13.491	0	58.5	-	3540380	28	204	6	11.247
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	2	1	1	0.3	10	2564	-	-	-	symbolic	1	0.3	10	2564	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	20	0	0	58.2	-	4475878	25	100	9	13.496	0	58.5	-	3726844	25	79	9	11.237
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	3	1	1	0.1	7	1904	-	-	-	symbolic	1	0.1	7	1904	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	4	1	1	0.2	8	1942	-	-	-	symbolic	1	0.2	8	1942	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	5	1	1	0.1	12	2445	-	-	-	symbolic	1	0.1	12	2445	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	6	1	1	0.2	9	2097	-	-	-	symbolic	1	0.2	9	2097	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	7	1	1	0.2	7	1982	-	-	-	symbolic	1	0.1	7	1982	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	8	1	1	0.3	7	1982	-	-	-	symbolic	1	0.3	7	1982	-	-	-	symbolic
+ipc-opt-2008-11	peg-solitaire-sequential-optimal	9	1	1	0.3	8	2176	-	-	-	symbolic	1	0.3	8	2176	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	1	1	1	0.0	4	180	-	-	-	symbolic	1	0.0	4	180	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	10	1	1	31.9	29	112179	4	12	9	13.490	1	38.9	29	112179	4	12	9	11.230
+ipc-opt-2008-11	tidybot-sequential-optimal	11	1	1	30.9	29	46923	4	12	9	13.472	1	37.1	29	39850	4	12	9	11.226
+ipc-opt-2008-11	tidybot-sequential-optimal	12	0	0	59.8	-	291091	4	12	9	13.472	0	59.8	-	248895	4	12	9	11.242
+ipc-opt-2008-11	tidybot-sequential-optimal	13	0	0	59.8	-	266310	4	12	9	13.482	0	59.9	-	219311	4	12	9	11.245
+ipc-opt-2008-11	tidybot-sequential-optimal	14	1	1	33.4	25	78567	4	11	6	13.310	1	43.3	25	80004	4	11	6	11.230
+ipc-opt-2008-11	tidybot-sequential-optimal	15	0	0	59.9	-	194474	4	11	6	13.444	0	59.9	-	160148	4	11	6	11.210
+ipc-opt-2008-11	tidybot-sequential-optimal	16	0	0	59.9	-	210123	4	17	8	13.460	0	59.9	-	169021	4	15	8	11.218
+ipc-opt-2008-11	tidybot-sequential-optimal	17	0	0	59.9	-	212059	4	11	6	13.452	0	59.9	-	170120	4	11	6	11.232
+ipc-opt-2008-11	tidybot-sequential-optimal	18	0	0	59.9	-	173383	4	11	7	13.472	0	59.9	-	146311	4	11	7	11.228
+ipc-opt-2008-11	tidybot-sequential-optimal	19	0	0	59.8	-	207167	4	17	8	13.463	0	59.9	-	165286	4	17	8	11.195
+ipc-opt-2008-11	tidybot-sequential-optimal	2	1	1	3.8	33	27654	-	-	-	symbolic	1	3.9	33	27654	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	20	0	0	59.9	-	216587	4	11	8	13.458	0	59.9	-	186841	4	11	8	11.215
+ipc-opt-2008-11	tidybot-sequential-optimal	3	1	1	3.2	16	13344	-	-	-	symbolic	1	3.0	16	13344	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	4	1	1	3.5	32	26816	-	-	-	symbolic	1	3.6	32	26816	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	5	1	1	45.4	38	326139	4	13	10	13.497	1	50.2	38	324488	4	13	10	11.232
+ipc-opt-2008-11	tidybot-sequential-optimal	6	1	1	20.9	32	19000	4	13	10	13.450	1	13.6	32	78048	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	7	1	1	4.0	17	41463	-	-	-	symbolic	1	3.9	17	41463	-	-	-	symbolic
+ipc-opt-2008-11	tidybot-sequential-optimal	8	1	1	30.2	37	184287	4	13	10	13.492	1	36.9	37	184287	4	13	10	11.240
+ipc-opt-2008-11	tidybot-sequential-optimal	9	1	1	23.3	27	33642	4	19	9	13.466	1	30.8	27	42832	4	17	8	11.222
+ipc-opt-2008-11	woodworking-sequential-optimal	1	1	1	1.9	195	5282	-	-	-	symbolic	1	1.9	195	5282	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal	10	0	1	6.3	270	422	17	55	270	0.229	1	15.3	270	422	17	55	270	0.218
+ipc-opt-2008-11	woodworking-sequential-optimal	11	0	1	6.5	240	546	20	78	240	0.417	1	15.5	240	546	20	78	240	0.414
+ipc-opt-2008-11	woodworking-sequential-optimal	12	0	1	6.4	315	2689	22	72	305	0.270	1	15.4	315	2689	22	72	305	0.256
+ipc-opt-2008-11	woodworking-sequential-optimal	13	0	1	6.4	430	663	19	67	430	0.333	1	15.4	430	663	19	67	430	0.355
+ipc-opt-2008-11	woodworking-sequential-optimal	14	0	1	6.8	350	15956	22	89	340	0.470	1	15.7	350	15956	22	89	340	0.480
+ipc-opt-2008-11	woodworking-sequential-optimal	15	0	1	12.0	290	449404	23	90	270	0.737	1	20.0	290	371247	23	90	270	0.649
+ipc-opt-2008-11	woodworking-sequential-optimal	16	0	1	6.5	400	2326	24	77	390	0.405	1	15.5	400	2326	24	77	390	0.427
+ipc-opt-2008-11	woodworking-sequential-optimal	17	0	0	58.9	-	3160741	25	102	515	0.916	0	59.1	-	2581835	25	102	515	0.996
+ipc-opt-2008-11	woodworking-sequential-optimal	18	0	1	6.8	455	1458	22	83	445	0.691	1	16.9	455	1458	22	83	445	0.695
+ipc-opt-2008-11	woodworking-sequential-optimal	19	0	1	7.4	430	1122	25	79	430	1.313	1	16.4	430	1122	25	79	430	1.330
+ipc-opt-2008-11	woodworking-sequential-optimal	2	1	1	1.4	225	8424	-	-	-	symbolic	1	1.4	225	8424	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal	20	0	1	12.2	545	347870	25	88	525	0.938	1	20.3	545	264962	25	88	525	0.962
+ipc-opt-2008-11	woodworking-sequential-optimal	3	1	1	6.2	215	194	12	51	215	0.146	1	15.2	215	194	12	51	215	0.142
+ipc-opt-2008-11	woodworking-sequential-optimal	4	1	1	6.1	275	293	11	37	275	0.069	1	14.4	275	11730	-	-	-	symbolic
+ipc-opt-2008-11	woodworking-sequential-optimal	5	1	1	6.3	245	310	18	60	245	0.109	1	15.4	245	310	18	60	245	0.110
+ipc-opt-2008-11	woodworking-sequential-optimal	6	0	1	6.4	280	301	13	52	280	0.334	1	15.4	280	301	13	52	280	0.297
+ipc-opt-2008-11	woodworking-sequential-optimal	7	1	1	6.4	225	12004	16	69	215	0.154	1	15.3	225	12004	16	69	215	0.154
+ipc-opt-2008-11	woodworking-sequential-optimal	8	1	1	6.2	380	826	17	67	380	0.167	1	15.2	380	826	17	67	380	0.169
+ipc-opt-2008-11	woodworking-sequential-optimal	9	0	1	6.6	270	454	17	66	260	0.501	1	15.6	270	454	17	66	260	0.486
+ipc2014-opt	genome-edit-distances-sequential-optimal	1	1	1	0.0	1	449	-	-	-	symbolic	1	0.0	1	449	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	10	1	1	0.1	3	8995	-	-	-	symbolic	1	0.1	3	8995	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	11	1	1	44.9	5	3869380	13	27	1	0.433	1	55.2	5	3869380	13	27	1	0.430
+ipc2014-opt	genome-edit-distances-sequential-optimal	12	1	1	0.0	2	3071	-	-	-	symbolic	1	0.0	2	3071	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	13	1	1	45.3	5	3874555	13	27	1	0.467	1	54.5	5	3874555	13	27	1	0.476
+ipc2014-opt	genome-edit-distances-sequential-optimal	14	0	0	58.1	-	3099143	17	36	1	1.793	0	58.4	-	2530093	17	36	1	1.963
+ipc2014-opt	genome-edit-distances-sequential-optimal	15	1	1	11.0	4	459759	13	26	1	0.400	1	20.2	4	459759	13	26	1	0.396
+ipc2014-opt	genome-edit-distances-sequential-optimal	16	1	1	5.4	4	26200	-	-	-	symbolic	1	5.5	4	26200	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	17	1	1	11.0	4	459705	13	26	1	0.397	1	20.1	4	459705	13	26	1	0.430
+ipc2014-opt	genome-edit-distances-sequential-optimal	18	0	0	58.1	-	3123942	17	27	1	0.787	0	58.4	-	2541956	17	27	1	0.822
+ipc2014-opt	genome-edit-distances-sequential-optimal	19	0	0	58.1	-	3036525	17	30	1	1.111	0	58.4	-	2596049	17	30	1	1.209
+ipc2014-opt	genome-edit-distances-sequential-optimal	2	1	1	2.2	4	21327	-	-	-	symbolic	1	2.3	4	21327	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	20	0	0	58.1	-	3095595	17	35	1	1.575	0	58.5	-	2474162	17	35	1	2.231
+ipc2014-opt	genome-edit-distances-sequential-optimal	3	1	1	0.0	1	449	-	-	-	symbolic	1	0.0	1	449	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	4	1	1	10.9	4	459701	13	26	1	0.407	1	20.1	4	459701	13	26	1	0.453
+ipc2014-opt	genome-edit-distances-sequential-optimal	5	1	1	0.0	1	449	-	-	-	symbolic	1	0.0	1	449	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	6	1	1	0.1	3	8995	-	-	-	symbolic	1	0.1	3	8995	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	7	1	1	0.0	2	3071	-	-	-	symbolic	1	0.0	2	3071	-	-	-	symbolic
+ipc2014-opt	genome-edit-distances-sequential-optimal	8	0	0	58.1	-	2998003	17	33	1	1.471	0	58.5	-	2575805	17	33	1	1.496
+ipc2014-opt	genome-edit-distances-sequential-optimal	9	1	1	2.5	4	21327	-	-	-	symbolic	1	2.5	4	21327	-	-	-	symbolic
+ipc2018-opt	data-network-sequential-optimal	1	1	1	0.1	105	4858	-	-	-	symbolic	1	0.1	105	4858	-	-	-	symbolic
+ipc2018-opt	data-network-sequential-optimal	10	1	1	9.9	105	253903	2	13	56	0.054	1	18.6	105	253903	2	13	56	0.061
+ipc2018-opt	data-network-sequential-optimal	11	1	1	0.1	47	6932	-	-	-	symbolic	1	0.1	47	6932	-	-	-	symbolic
+ipc2018-opt	data-network-sequential-optimal	12	1	1	6.1	62	400	1	6	42	0.032	1	15.1	62	400	1	6	42	0.034
+ipc2018-opt	data-network-sequential-optimal	13	1	1	7.2	104	62509	2	10	35	0.019	1	16.3	104	62509	2	10	35	0.020
+ipc2018-opt	data-network-sequential-optimal	14	0	0	59.0	-	1650393	6	33	142	0.143	0	59.2	-	1365123	6	33	142	0.152
+ipc2018-opt	data-network-sequential-optimal	15	1	1	6.1	50	100	1	3	20	0.002	1	15.1	50	100	1	3	20	0.002
+ipc2018-opt	data-network-sequential-optimal	16	0	0	59.0	-	1718660	2	4	20	0.002	0	59.1	-	1468345	2	4	20	0.002
+ipc2018-opt	data-network-sequential-optimal	17	0	0	58.9	-	1578991	2	4	16	0.002	0	59.1	-	1293333	2	4	16	0.002
+ipc2018-opt	data-network-sequential-optimal	18	0	0	59.1	-	1461426	3	10	37	0.041	0	59.2	-	1200758	3	10	37	0.045
+ipc2018-opt	data-network-sequential-optimal	19	0	0	59.1	-	1155583	3	15	46	2.978	0	59.3	-	949776	3	15	46	3.238
+ipc2018-opt	data-network-sequential-optimal	2	1	1	0.1	73	5310	-	-	-	symbolic	1	0.1	73	5310	-	-	-	symbolic
+ipc2018-opt	data-network-sequential-optimal	20	0	0	59.3	-	1013877	3	7	42	0.009	0	59.5	-	853914	3	7	42	0.008
+ipc2018-opt	data-network-sequential-optimal	3	1	1	6.3	78	20576	2	8	33	0.007	1	15.5	78	20576	2	8	33	0.008
+ipc2018-opt	data-network-sequential-optimal	4	0	1	12.2	121	250880	3	31	70	2.347	1	21.5	121	250880	3	31	70	2.284
+ipc2018-opt	data-network-sequential-optimal	5	1	1	19.5	104	876272	3	18	48	0.135	1	28.4	104	876272	3	18	48	0.143
+ipc2018-opt	data-network-sequential-optimal	6	0	0	58.5	-	2684597	2	6	21	0.003	0	58.8	-	2202937	2	6	21	0.003
+ipc2018-opt	data-network-sequential-optimal	7	0	0	58.9	-	2159077	3	21	52	0.114	0	59.1	-	1787791	3	21	52	0.131
+ipc2018-opt	data-network-sequential-optimal	8	0	0	58.6	-	2286077	3	37	78	4.803	0	58.9	-	1814851	3	37	78	5.171
+ipc2018-opt	data-network-sequential-optimal	9	1	1	0.8	73	10056	-	-	-	symbolic	1	0.8	73	10056	-	-	-	symbolic
+ipc2018-opt	nurikabe-sequential-optimal	1	1	1	0.0	7	16	2	7	7	0.016	1	0.0	7	16	2	7	7	0.017
+ipc2018-opt	nurikabe-sequential-optimal	10	1	1	53.2	45	429401	8	11	7	14.933	1	54.1	45	428674	8	11	7	14.926
+ipc2018-opt	nurikabe-sequential-optimal	11	0	0	59.8	-	200279	8	10	8	14.807	0	59.8	-	197656	8	10	8	14.787
+ipc2018-opt	nurikabe-sequential-optimal	12	0	0	59.8	-	191186	10	13	8	14.738	0	59.8	-	195234	10	13	8	14.714
+ipc2018-opt	nurikabe-sequential-optimal	13	0	0	59.9	-	111279	10	12	10	14.600	0	59.9	-	109500	10	12	10	14.563
+ipc2018-opt	nurikabe-sequential-optimal	14	0	0	59.9	-	111467	11	13	5	14.562	0	59.9	-	111426	11	13	5	14.527
+ipc2018-opt	nurikabe-sequential-optimal	15	0	0	59.9	-	61860	15	19	12	13.947	0	59.9	-	61873	15	19	12	13.884
+ipc2018-opt	nurikabe-sequential-optimal	16	0	0	59.9	-	55266	13	17	9	14.070	0	59.9	-	54889	13	17	9	14.092
+ipc2018-opt	nurikabe-sequential-optimal	17	0	0	60.0	-	30328	14	20	13	13.080	0	60.0	-	30749	14	20	13	13.004
+ipc2018-opt	nurikabe-sequential-optimal	18	0	0	59.9	-	33940	17	20	8	13.288	0	60.0	-	34241	17	20	8	13.285
+ipc2018-opt	nurikabe-sequential-optimal	19	0	0	60.0	-	16172	21	24	9	11.355	0	60.0	-	16818	21	24	9	11.491
+ipc2018-opt	nurikabe-sequential-optimal	2	1	1	0.0	9	17	1	5	9	0.023	1	0.0	9	17	1	5	9	0.023
+ipc2018-opt	nurikabe-sequential-optimal	20	0	0	60.0	-	16747	19	21	5	12.037	0	60.0	-	17805	19	21	5	12.033
+ipc2018-opt	nurikabe-sequential-optimal	3	1	1	0.2	11	25	2	7	9	0.191	1	0.2	11	25	2	7	9	0.190
+ipc2018-opt	nurikabe-sequential-optimal	4	1	1	2.8	16	54	3	18	14	2.770	1	2.8	16	54	3	18	14	2.751
+ipc2018-opt	nurikabe-sequential-optimal	5	1	1	0.1	15	65	2	4	10	0.019	1	0.1	15	65	2	4	10	0.019
+ipc2018-opt	nurikabe-sequential-optimal	6	1	1	15.1	27	1167	5	20	21	14.991	1	15.1	27	1167	5	21	21	14.991
+ipc2018-opt	nurikabe-sequential-optimal	7	1	1	15.3	29	3206	5	10	15	14.983	1	15.2	29	3206	5	10	15	14.982
+ipc2018-opt	nurikabe-sequential-optimal	8	1	1	15.8	38	19379	7	12	13	14.959	1	15.9	38	19379	7	12	13	14.957
+ipc2018-opt	nurikabe-sequential-optimal	9	1	1	19.7	38	56225	6	10	12	14.917	1	19.5	38	56225	6	10	12	14.935
+ipc2018-opt	petri-net-alignment-sequential-optimal	1	1	1	20.0	16	33753	264	275	10	13.502	1	26.8	16	33753	264	275	10	11.266
+ipc2018-opt	petri-net-alignment-sequential-optimal	10	0	0	58.8	-	2726414	268	273	8	13.511	0	59.0	-	2208596	268	272	6	11.257
+ipc2018-opt	petri-net-alignment-sequential-optimal	11	0	0	59.0	-	2915165	268	273	9	13.509	0	59.2	-	2369964	268	273	9	11.258
+ipc2018-opt	petri-net-alignment-sequential-optimal	12	0	0	58.1	-	3089425	268	272	9	13.514	0	58.5	-	2515546	268	272	9	11.260
+ipc2018-opt	petri-net-alignment-sequential-optimal	13	0	0	58.9	-	2652823	268	273	7	13.511	0	59.1	-	2152090	268	272	5	11.256
+ipc2018-opt	petri-net-alignment-sequential-optimal	14	0	0	58.8	-	2608771	268	273	7	13.509	0	59.1	-	2113839	268	273	7	11.263
+ipc2018-opt	petri-net-alignment-sequential-optimal	15	0	0	58.8	-	2686857	268	273	8	13.509	0	59.0	-	2174953	268	273	8	11.252
+ipc2018-opt	petri-net-alignment-sequential-optimal	16	0	0	58.6	-	3232387	268	272	8	13.502	0	58.8	-	2737912	268	272	8	11.255
+ipc2018-opt	petri-net-alignment-sequential-optimal	17	0	0	58.3	-	3005431	268	272	8	13.515	0	58.6	-	2400567	268	272	8	11.261
+ipc2018-opt	petri-net-alignment-sequential-optimal	18	0	0	58.7	-	2334558	268	273	9	13.545	0	58.9	-	1967411	268	273	9	11.261
+ipc2018-opt	petri-net-alignment-sequential-optimal	19	0	0	58.9	-	2496987	268	272	5	13.510	0	59.1	-	2124131	268	272	5	11.143
+ipc2018-opt	petri-net-alignment-sequential-optimal	2	1	1	5.4	35	59996	-	-	-	symbolic	1	5.4	35	59996	-	-	-	symbolic
+ipc2018-opt	petri-net-alignment-sequential-optimal	20	0	0	59.1	-	2683504	268	272	9	13.513	0	59.2	-	2297564	268	272	9	11.261
+ipc2018-opt	petri-net-alignment-sequential-optimal	3	1	1	20.1	64	33743	268	274	9	13.510	1	26.9	64	33743	268	273	7	11.261
+ipc2018-opt	petri-net-alignment-sequential-optimal	4	1	1	25.7	79	465259	268	274	7	13.509	1	32.2	79	465259	268	273	6	11.260
+ipc2018-opt	petri-net-alignment-sequential-optimal	5	1	0	58.5	-	3887314	268	275	7	13.506	0	58.7	-	3273934	268	274	6	11.255
+ipc2018-opt	petri-net-alignment-sequential-optimal	6	1	1	22.8	95	251317	268	273	7	13.510	1	29.6	95	251317	268	273	7	11.257
+ipc2018-opt	petri-net-alignment-sequential-optimal	7	1	1	26.0	106	591815	268	274	6	13.508	1	32.6	106	591815	268	273	5	11.260
+ipc2018-opt	petri-net-alignment-sequential-optimal	8	0	0	58.9	-	3107627	268	273	6	13.506	0	59.1	-	2527016	268	273	6	11.261
+ipc2018-opt	petri-net-alignment-sequential-optimal	9	0	0	58.8	-	3029827	268	274	7	13.506	0	59.0	-	2537737	268	273	6	11.253
+ipc2018-opt	snake-sequential-optimal	1	1	1	21.2	24	21671	14	39	10	13.491	1	6.1	24	165312	-	-	-	symbolic
+ipc2018-opt	snake-sequential-optimal	10	1	1	34.2	27	142093	14	19	13	13.519	1	47.7	27	152629	14	19	13	11.290
+ipc2018-opt	snake-sequential-optimal	11	0	0	59.9	-	209130	17	25	7	13.458	0	59.9	-	173611	17	23	7	11.222
+ipc2018-opt	snake-sequential-optimal	12	0	0	59.9	-	195434	23	28	13	13.456	0	59.9	-	167589	23	26	13	11.224
+ipc2018-opt	snake-sequential-optimal	13	0	0	59.9	-	229816	28	32	10	13.487	0	59.9	-	194540	28	31	7	11.233
+ipc2018-opt	snake-sequential-optimal	14	0	0	59.9	-	218353	34	37	8	13.465	0	59.9	-	175826	34	37	8	11.247
+ipc2018-opt	snake-sequential-optimal	15	1	1	45.4	25	124193	12	20	4	13.460	1	52.1	25	122839	12	20	4	11.211
+ipc2018-opt	snake-sequential-optimal	16	0	0	59.9	-	178487	21	24	7	13.486	0	59.9	-	157085	21	24	7	11.243
+ipc2018-opt	snake-sequential-optimal	17	0	0	59.9	-	179008	27	30	10	13.514	0	59.9	-	147378	27	30	10	11.249
+ipc2018-opt	snake-sequential-optimal	18	0	0	59.9	-	165910	33	37	12	13.524	0	59.9	-	140786	33	37	12	11.273
+ipc2018-opt	snake-sequential-optimal	19	0	0	59.9	-	160119	40	43	9	13.523	0	59.9	-	130435	40	42	5	11.273
+ipc2018-opt	snake-sequential-optimal	2	1	0	59.7	-	520855	19	50	6	13.505	0	59.7	-	437750	19	45	4	11.253
+ipc2018-opt	snake-sequential-optimal	20	0	0	59.9	-	185571	14	17	8	13.499	0	59.9	-	155338	14	17	8	11.192
+ipc2018-opt	snake-sequential-optimal	3	0	0	59.7	-	501607	22	26	8	13.513	0	59.7	-	434070	22	26	8	11.273
+ipc2018-opt	snake-sequential-optimal	4	1	1	0.5	12	77568	-	-	-	symbolic	1	0.5	12	77568	-	-	-	symbolic
+ipc2018-opt	snake-sequential-optimal	5	1	1	1.3	17	112404	-	-	-	symbolic	1	1.3	17	112404	-	-	-	symbolic
+ipc2018-opt	snake-sequential-optimal	6	0	0	59.8	-	364525	19	35	4	13.488	0	59.8	-	310636	19	33	4	11.239
+ipc2018-opt	snake-sequential-optimal	7	0	0	59.8	-	294337	23	29	11	13.484	0	59.9	-	241876	23	27	11	11.237
+ipc2018-opt	snake-sequential-optimal	8	0	0	59.8	-	268425	28	36	10	13.594	0	59.9	-	228405	28	36	10	11.196
+ipc2018-opt	snake-sequential-optimal	9	1	1	3.1	20	194820	-	-	-	symbolic	1	2.7	20	194820	-	-	-	symbolic
+ipc2023-numeric-opt	delivery-numeric-satisficing	1	1	1	0.0	22	1549	4	12	19	0.003	1	0.0	22	1549	4	12	19	0.004
+ipc2023-numeric-opt	delivery-numeric-satisficing	10	0	0	57.0	-	1847355	24	48	51	0.073	0	57.0	-	1856310	24	48	51	0.076
+ipc2023-numeric-opt	delivery-numeric-satisficing	11	0	0	56.3	-	2194784	22	22	44	0.052	0	56.3	-	2208912	22	22	44	0.049
+ipc2023-numeric-opt	delivery-numeric-satisficing	12	0	0	56.1	-	2009298	26	26	52	0.074	0	56.3	-	1970261	26	26	52	0.074
+ipc2023-numeric-opt	delivery-numeric-satisficing	13	0	0	56.4	-	1885632	28	28	52	0.087	0	56.4	-	1863671	28	28	52	0.093
+ipc2023-numeric-opt	delivery-numeric-satisficing	14	0	0	56.7	-	1533833	30	30	44	0.136	0	56.8	-	1512570	30	30	44	0.129
+ipc2023-numeric-opt	delivery-numeric-satisficing	15	0	0	56.8	-	1502957	32	32	64	0.160	0	56.8	-	1485676	32	32	64	0.153
+ipc2023-numeric-opt	delivery-numeric-satisficing	16	0	0	57.7	-	963145	34	34	68	0.304	0	57.7	-	959330	34	34	68	0.325
+ipc2023-numeric-opt	delivery-numeric-satisficing	17	0	0	57.8	-	904203	36	36	72	0.359	0	57.8	-	905781	36	36	72	0.358
+ipc2023-numeric-opt	delivery-numeric-satisficing	18	0	0	57.8	-	872932	38	38	76	0.409	0	57.7	-	875081	38	38	76	0.440
+ipc2023-numeric-opt	delivery-numeric-satisficing	19	0	0	57.8	-	819215	40	40	80	0.465	0	57.9	-	812886	40	40	80	0.477
+ipc2023-numeric-opt	delivery-numeric-satisficing	2	1	1	0.4	34	100722	6	18	27	0.006	1	0.4	34	100722	6	18	27	0.006
+ipc2023-numeric-opt	delivery-numeric-satisficing	20	0	0	57.9	-	781193	42	42	84	0.523	0	57.9	-	802197	42	42	84	0.525
+ipc2023-numeric-opt	delivery-numeric-satisficing	3	0	1	40.2	50	4556643	8	24	35	0.008	1	40.1	50	4572918	8	24	35	0.012
+ipc2023-numeric-opt	delivery-numeric-satisficing	4	0	0	54.4	-	6215149	10	10	20	0.004	0	54.5	-	6202440	10	10	20	0.004
+ipc2023-numeric-opt	delivery-numeric-satisficing	5	0	0	53.8	-	6279873	12	12	24	0.004	0	54.0	-	6214632	12	12	24	0.004
+ipc2023-numeric-opt	delivery-numeric-satisficing	6	0	0	54.6	-	5335252	14	14	28	0.008	0	54.6	-	5296177	14	14	28	0.007
+ipc2023-numeric-opt	delivery-numeric-satisficing	7	0	0	54.6	-	4540871	16	16	32	0.011	0	54.7	-	4487286	16	16	32	0.009
+ipc2023-numeric-opt	delivery-numeric-satisficing	8	0	0	54.7	-	4066214	18	18	36	0.012	0	54.5	-	4170069	18	18	36	0.015
+ipc2023-numeric-opt	delivery-numeric-satisficing	9	0	0	55.5	-	3189476	20	20	40	0.023	0	55.5	-	3168738	20	20	40	0.021
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	1	1	1	3.1	12	1217060	-	-	-	not built (no goal variable's singleton database built)	1	3.1	12	1217060	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	10	0	0	23.4	-	1020450	-	-	-	not built (no goal variable's singleton database built)	0	22.0	-	1020450	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	11	0	0	23.1	-	925638	-	-	-	not built (no goal variable's singleton database built)	0	21.7	-	925638	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	12	0	0	21.6	-	872763	-	-	-	not built (no goal variable's singleton database built)	0	21.2	-	872763	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	13	0	0	23.0	-	732420	-	-	-	not built (no goal variable's singleton database built)	0	22.5	-	732420	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	14	0	0	23.2	-	622626	-	-	-	not built (no goal variable's singleton database built)	0	23.7	-	622626	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	15	0	0	21.7	-	601785	-	-	-	not built (no goal variable's singleton database built)	0	22.0	-	601785	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	16	0	0	28.2	-	549384	-	-	-	not built (no goal variable's singleton database built)	0	28.1	-	549384	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	17	0	0	25.3	-	534591	-	-	-	not built (no goal variable's singleton database built)	0	24.5	-	534591	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	18	0	0	23.4	-	523632	-	-	-	not built (no goal variable's singleton database built)	0	23.2	-	523632	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	19	0	0	26.0	-	432312	-	-	-	not built (no goal variable's singleton database built)	0	27.4	-	432312	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	2	0	0	26.3	-	4915815	-	-	-	not built (no goal variable's singleton database built)	0	28.3	-	4915815	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	20	0	0	34.8	-	375738	-	-	-	not built (no goal variable's singleton database built)	0	37.3	-	375738	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	3	0	0	27.1	-	3500274	-	-	-	not built (no goal variable's singleton database built)	0	28.7	-	3500274	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	4	0	0	25.6	-	1906989	-	-	-	not built (no goal variable's singleton database built)	0	25.1	-	1906989	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	5	0	0	25.1	-	1491114	-	-	-	not built (no goal variable's singleton database built)	0	24.0	-	1491114	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	6	0	0	23.5	-	1243449	-	-	-	not built (no goal variable's singleton database built)	0	21.7	-	1243449	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	7	0	0	21.1	-	1120101	-	-	-	not built (no goal variable's singleton database built)	0	21.7	-	1120101	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	8	0	0	21.9	-	1095033	-	-	-	not built (no goal variable's singleton database built)	0	22.4	-	1095033	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-numeric-opt	pathwaysmetric-numeric-satisficing	9	0	0	22.7	-	1092660	-	-	-	not built (no goal variable's singleton database built)	0	21.0	-	1092660	-	-	-	not built (no goal variable's singleton database built)
+ipc2023-opt	quantum-layout-optimal	1	1	1	7.4	10	1109	10	48	10	1.313	1	16.5	10	1109	10	48	10	1.416
+ipc2023-opt	quantum-layout-optimal	10	1	1	19.7	24	11959	22	100	13	13.506	1	26.4	24	11959	22	100	13	11.254
+ipc2023-opt	quantum-layout-optimal	11	1	1	26.6	34	457040	30	107	12	13.503	1	33.5	34	457040	30	107	12	11.250
+ipc2023-opt	quantum-layout-optimal	12	0	0	58.9	-	2177521	50	128	13	13.507	0	59.2	-	1773697	50	128	13	11.253
+ipc2023-opt	quantum-layout-optimal	13	0	0	59.5	-	801866	71	135	13	13.508	0	59.8	-	670409	71	135	13	11.262
+ipc2023-opt	quantum-layout-optimal	14	1	1	9.8	10	492	10	48	10	3.614	1	19.0	10	492	10	48	10	3.486
+ipc2023-opt	quantum-layout-optimal	15	1	1	19.7	16	242	16	80	11	13.449	1	26.3	16	242	16	78	11	11.249
+ipc2023-opt	quantum-layout-optimal	16	1	1	47.5	22	758926	22	77	11	13.513	1	54.3	22	758926	22	76	10	11.257
+ipc2023-opt	quantum-layout-optimal	17	0	0	59.6	-	527777	40	118	11	13.513	0	59.7	-	436558	40	118	11	11.262
+ipc2023-opt	quantum-layout-optimal	18	0	0	59.6	-	670542	50	105	11	13.521	0	59.7	-	547468	50	104	10	11.056
+ipc2023-opt	quantum-layout-optimal	19	0	0	59.7	-	414439	50	99	12	13.515	0	59.8	-	348894	50	98	11	11.191
+ipc2023-opt	quantum-layout-optimal	2	1	1	12.1	14	98914	11	65	11	4.816	1	21.0	14	98914	11	65	11	4.690
+ipc2023-opt	quantum-layout-optimal	20	0	0	59.8	-	243851	71	117	10	13.437	0	59.9	-	198097	71	116	10	11.213
+ipc2023-opt	quantum-layout-optimal	3	0	0	58.7	-	2255032	30	107	12	13.506	0	58.9	-	1903827	30	107	12	11.256
+ipc2023-opt	quantum-layout-optimal	4	1	1	50.4	39	1249348	34	100	12	13.508	1	56.9	39	1249348	34	100	12	11.252
+ipc2023-opt	quantum-layout-optimal	5	0	0	59.5	-	900056	40	120	13	13.506	0	59.6	-	746954	40	120	13	11.247
+ipc2023-opt	quantum-layout-optimal	6	0	0	59.6	-	768273	50	100	13	13.510	0	59.8	-	614733	50	100	13	11.263
+ipc2023-opt	quantum-layout-optimal	7	1	1	0.1	8	1120	-	-	-	symbolic	1	0.1	8	1120	-	-	-	symbolic
+ipc2023-opt	quantum-layout-optimal	8	1	1	0.1	9	2898	-	-	-	symbolic	1	0.1	9	2898	-	-	-	symbolic
+ipc2023-opt	quantum-layout-optimal	9	1	1	20.1	26	86983	16	106	13	13.499	1	27.0	26	86983	16	105	13	11.249
+ipc2023-opt	ricochet-robots-optimal	1	0	0	59.2	-	378600	2	4	2	5.114	0	59.4	-	320057	2	4	2	4.962
+ipc2023-opt	ricochet-robots-optimal	10	0	0	59.2	-	386717	2	4	2	5.329	0	59.4	-	310702	2	4	2	4.983
+ipc2023-opt	ricochet-robots-optimal	11	0	0	58.7	-	1177968	2	4	2	0.365	0	59.1	-	960344	2	4	2	0.575
+ipc2023-opt	ricochet-robots-optimal	12	0	0	59.0	-	763901	2	4	2	0.969	0	59.1	-	633159	2	4	2	0.996
+ipc2023-opt	ricochet-robots-optimal	13	0	0	59.4	-	496012	2	4	2	2.425	0	59.5	-	420535	2	4	2	2.285
+ipc2023-opt	ricochet-robots-optimal	14	0	0	59.2	-	379743	2	4	2	5.361	0	59.4	-	307691	2	4	2	5.193
+ipc2023-opt	ricochet-robots-optimal	15	1	1	25.7	6	54816	2	5	2	12.840	1	33.3	6	54816	2	5	2	11.241
+ipc2023-opt	ricochet-robots-optimal	16	0	0	59.2	-	381540	2	4	2	5.070	0	59.4	-	310641	2	4	2	4.993
+ipc2023-opt	ricochet-robots-optimal	17	0	0	59.3	-	264124	2	4	2	10.176	0	59.5	-	208266	2	4	2	10.136
+ipc2023-opt	ricochet-robots-optimal	18	0	0	59.4	-	259194	2	4	2	10.259	0	59.5	-	203752	2	4	2	10.227
+ipc2023-opt	ricochet-robots-optimal	19	0	0	59.5	-	194352	2	4	2	13.463	0	59.5	-	162281	2	4	2	11.242
+ipc2023-opt	ricochet-robots-optimal	2	0	0	59.2	-	383204	2	4	2	5.087	0	59.4	-	316454	2	4	2	5.042
+ipc2023-opt	ricochet-robots-optimal	20	0	0	59.4	-	192720	2	4	2	13.498	0	59.5	-	160294	2	4	2	11.242
+ipc2023-opt	ricochet-robots-optimal	3	0	0	59.2	-	385789	2	4	2	5.145	0	59.4	-	314787	2	4	2	5.018
+ipc2023-opt	ricochet-robots-optimal	4	0	0	59.2	-	390820	2	4	2	4.950	0	59.4	-	311095	2	4	2	5.551
+ipc2023-opt	ricochet-robots-optimal	5	0	0	59.3	-	325581	2	5	3	13.000	0	59.5	-	268245	2	5	3	11.255
+ipc2023-opt	ricochet-robots-optimal	6	0	0	59.2	-	393165	2	4	2	5.131	0	59.4	-	320278	2	4	2	4.960
+ipc2023-opt	ricochet-robots-optimal	7	0	0	59.2	-	383709	2	4	2	5.159	0	59.4	-	314895	2	4	2	5.238
+ipc2023-opt	ricochet-robots-optimal	8	0	0	59.2	-	390399	2	4	2	5.047	0	59.4	-	319047	2	4	2	4.873
+ipc2023-opt	ricochet-robots-optimal	9	0	0	59.2	-	392709	2	4	2	5.011	0	59.4	-	313717	2	4	2	5.044
+ipc2023-opt	slitherlink-optimal	1	1	1	2.6	18	1116	-	-	-	symbolic	1	2.7	18	1116	-	-	-	symbolic
+ipc2023-opt	slitherlink-optimal	10	0	0	59.6	-	681016	81	227	9	13.374	0	59.7	-	551773	84	219	9	11.148
+ipc2023-opt	slitherlink-optimal	11	0	0	59.6	-	612763	85	192	10	13.392	0	59.7	-	505330	85	191	10	11.107
+ipc2023-opt	slitherlink-optimal	12	0	0	59.6	-	531821	94	247	10	13.420	0	59.7	-	426894	94	241	10	11.075
+ipc2023-opt	slitherlink-optimal	13	0	0	59.6	-	450245	92	252	9	13.387	0	59.7	-	376481	92	249	9	11.167
+ipc2023-opt	slitherlink-optimal	14	0	0	59.6	-	441335	106	296	9	13.383	0	59.7	-	356781	106	285	9	11.148
+ipc2023-opt	slitherlink-optimal	15	0	0	59.7	-	361079	113	269	9	13.313	0	59.8	-	300041	113	268	9	11.090
+ipc2023-opt	slitherlink-optimal	16	0	0	59.6	-	360967	125	295	9	13.255	0	59.7	-	292580	125	292	9	11.024
+ipc2023-opt	slitherlink-optimal	17	0	0	59.7	-	321769	129	301	9	13.242	0	59.7	-	268533	129	294	9	11.029
+ipc2023-opt	slitherlink-optimal	18	0	0	60.3	-	0	371	371	3	0.640	0	60.0	-	0	-	-	-	-
+ipc2023-opt	slitherlink-optimal	19	0	0	60.0	-	0	-	-	-	-	0	60.0	-	0	-	-	-	-
+ipc2023-opt	slitherlink-optimal	2	1	1	19.8	24	25826	25	88	9	13.498	1	9.0	24	1824	-	-	-	symbolic
+ipc2023-opt	slitherlink-optimal	20	0	0	60.0	-	0	-	-	-	-	0	60.0	-	0	-	-	-	-
+ipc2023-opt	slitherlink-optimal	3	1	1	52.8	34	1796023	44	122	9	13.489	1	57.0	34	1725818	45	119	9	11.236
+ipc2023-opt	slitherlink-optimal	4	1	1	40.2	40	692609	49	152	11	13.400	1	44.7	40	647149	48	145	11	11.246
+ipc2023-opt	slitherlink-optimal	5	0	0	59.5	-	1532583	53	163	11	13.484	0	59.6	-	1253060	53	159	11	11.235
+ipc2023-opt	slitherlink-optimal	6	0	0	59.6	-	1465416	58	133	9	13.482	0	59.7	-	1214873	59	136	9	11.228
+ipc2023-opt	slitherlink-optimal	7	0	0	59.5	-	952519	60	171	9	13.479	0	59.6	-	791994	60	166	9	11.242
+ipc2023-opt	slitherlink-optimal	8	0	0	59.5	-	928352	70	228	9	13.461	0	59.6	-	752660	69	209	9	11.200
+ipc2023-opt	slitherlink-optimal	9	0	0	59.6	-	657428	75	169	9	13.428	0	59.7	-	537089	75	165	9	11.111
+ipc2026-opt	rainbowttles-opt-numeric-2026	11	1	1	0.0	9	183	5	5	5	0.000	1	0.0	9	183	5	5	5	0.000
+ipc2026-opt	rainbowttles-opt-numeric-2026	12	1	1	0.0	11	1888	5	5	5	0.000	1	0.0	11	1888	5	5	5	0.000
+ipc2026-opt	rainbowttles-opt-numeric-2026	13	1	1	0.0	10	925	5	5	5	0.000	1	0.0	10	925	5	5	5	0.000
+ipc2026-opt	rainbowttles-opt-numeric-2026	14	1	1	0.0	11	2095	5	5	5	0.000	1	0.0	11	2095	5	5	5	0.000
+ipc2026-opt	rainbowttles-opt-numeric-2026	15	1	1	0.0	10	479	5	5	5	0.000	1	0.0	10	479	5	5	5	0.000
+ipc2026-opt	rainbowttles-opt-numeric-2026	16	1	1	0.1	13	8451	6	6	6	0.001	1	0.1	13	8451	6	6	6	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	17	1	1	0.3	14	24359	6	6	6	0.001	1	0.3	14	24359	6	6	6	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	18	1	1	0.1	13	6041	6	6	6	0.000	1	0.1	13	6041	6	6	6	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	19	1	1	0.1	13	13752	6	6	6	0.000	1	0.1	13	13752	6	6	6	0.000
+ipc2026-opt	rainbowttles-opt-numeric-2026	20	1	1	0.1	12	10807	6	6	6	0.000	1	0.1	12	10807	6	6	6	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	21	0	0	55.6	-	2521711	8	8	8	0.001	0	55.3	-	2505156	8	8	8	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	22	0	0	54.1	-	3295890	8	8	8	0.001	0	54.1	-	3300963	8	8	8	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	23	0	0	54.7	-	2875547	8	8	8	0.001	0	54.8	-	2873436	8	8	8	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	24	0	1	42.6	16	2413000	8	8	8	0.001	1	42.5	16	2418588	8	8	8	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	25	0	0	55.0	-	2682697	8	8	8	0.001	0	55.1	-	2655673	8	8	8	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	26	0	0	55.7	-	1854866	9	9	9	0.002	0	55.8	-	1865830	9	9	9	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	27	0	0	56.1	-	1782340	9	9	9	0.001	0	56.1	-	1780394	9	9	9	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	28	0	0	55.3	-	2077422	9	9	9	0.001	0	55.4	-	2060858	9	9	9	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	29	0	0	55.6	-	1998865	9	9	9	0.001	0	55.5	-	2025793	9	9	9	0.001
+ipc2026-opt	rainbowttles-opt-numeric-2026	30	0	0	56.9	-	1547759	9	9	9	0.001	0	56.9	-	1559382	9	9	9	0.001
+ipc2026-opt-full	coins-numeric-2026	1	1	1	0.0	8	9985	-	-	-	not built (no goal variable's singleton database built)	1	0.0	8	9985	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	10	0	0	40.0	-	28633113	-	-	-	not built (no goal variable's singleton database built)	0	45.2	-	28620050	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	11	0	0	46.3	-	27235954	-	-	-	not built (no goal variable's singleton database built)	0	45.4	-	28118759	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	12	0	0	45.5	-	27234719	-	-	-	not built (no goal variable's singleton database built)	0	46.5	-	27066312	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	13	0	0	46.2	-	27463316	-	-	-	not built (no goal variable's singleton database built)	0	45.9	-	27916039	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	14	0	0	45.3	-	27337528	-	-	-	not built (no goal variable's singleton database built)	0	45.3	-	27393409	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	15	0	0	45.2	-	28142569	-	-	-	not built (no goal variable's singleton database built)	0	45.7	-	27697012	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	16	0	0	45.4	-	27488708	-	-	-	not built (no goal variable's singleton database built)	0	45.9	-	27292482	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	17	0	0	46.3	-	27527377	-	-	-	not built (no goal variable's singleton database built)	0	46.3	-	27349273	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	18	0	0	45.9	-	27117143	-	-	-	not built (no goal variable's singleton database built)	0	46.3	-	26481936	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	19	0	0	46.3	-	26857682	-	-	-	not built (no goal variable's singleton database built)	0	47.9	-	25528831	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	2	1	1	0.0	13	44685	-	-	-	not built (no goal variable's singleton database built)	1	0.0	13	44685	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	20	0	0	47.2	-	26089976	-	-	-	not built (no goal variable's singleton database built)	0	45.4	-	27201298	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	3	1	1	0.1	18	123401	-	-	-	not built (no goal variable's singleton database built)	1	0.1	18	123401	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	4	1	1	0.5	29	532267	-	-	-	not built (no goal variable's singleton database built)	1	0.5	29	532267	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	5	1	1	2.0	44	1908989	-	-	-	not built (no goal variable's singleton database built)	1	1.9	44	1908989	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	6	1	1	9.6	67	6956869	-	-	-	not built (no goal variable's singleton database built)	1	8.4	67	6956869	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	7	0	0	49.7	-	25809160	-	-	-	not built (no goal variable's singleton database built)	0	49.5	-	25851390	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	8	0	0	47.0	-	25086566	-	-	-	not built (no goal variable's singleton database built)	0	47.6	-	25849895	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	coins-numeric-2026	9	0	0	38.9	-	28633113	-	-	-	not built (no goal variable's singleton database built)	0	41.4	-	28633113	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	3_10_50_10	1	1	0.2	50	91659	-	-	-	not built (no goal variable's singleton database built)	1	0.2	50	91659	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	3_10_90_50	1	1	1.2	103	375247	-	-	-	not built (no goal variable's singleton database built)	1	1.2	103	375247	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	3_15_25_100	0	0	52.3	-	10030045	-	-	-	not built (no goal variable's singleton database built)	0	52.2	-	9929958	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	3_15_90_10	1	1	1.2	75	466585	-	-	-	not built (no goal variable's singleton database built)	1	1.2	75	466585	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	3_5_50_50	1	1	25.3	207	6851930	-	-	-	not built (no goal variable's singleton database built)	1	25.6	207	6851930	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	3_5_90_100	0	0	52.4	-	10112654	-	-	-	not built (no goal variable's singleton database built)	0	52.9	-	9744025	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_10_25_10	0	0	54.4	-	15448087	-	-	-	not built (no goal variable's singleton database built)	0	54.5	-	15386245	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_10_50_50	0	0	58.5	-	11009102	-	-	-	not built (no goal variable's singleton database built)	0	58.3	-	11186277	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_10_90_100	0	0	53.8	-	6817041	-	-	-	not built (no goal variable's singleton database built)	0	53.8	-	6994491	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_15_50_10	0	0	54.2	-	15714269	-	-	-	not built (no goal variable's singleton database built)	0	54.1	-	15791096	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_15_90_50	0	0	58.7	-	10771408	-	-	-	not built (no goal variable's singleton database built)	0	58.8	-	10708571	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_5_25_50	0	0	58.0	-	11517864	-	-	-	not built (no goal variable's singleton database built)	0	58.1	-	11469823	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	4_5_50_100	0	0	53.3	-	7894074	-	-	-	not built (no goal variable's singleton database built)	0	52.8	-	7969753	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_10_25_50	0	0	58.6	-	9638952	-	-	-	not built (no goal variable's singleton database built)	0	58.6	-	9648572	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_10_50_100	0	0	53.5	-	6132239	-	-	-	not built (no goal variable's singleton database built)	0	53.7	-	6092019	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_15_25_10	0	0	54.3	-	14108571	-	-	-	not built (no goal variable's singleton database built)	0	54.5	-	13856519	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_15_50_50	0	0	51.6	-	8183376	-	-	-	not built (no goal variable's singleton database built)	0	51.8	-	8060642	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_15_90_100	0	0	54.6	-	5249332	-	-	-	not built (no goal variable's singleton database built)	0	54.6	-	5184974	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_5_25_100	0	0	53.8	-	5925772	-	-	-	not built (no goal variable's singleton database built)	0	53.8	-	5897992	-	-	-	not built (no goal variable's singleton database built)
+ipc2026-opt-full	line-exchange-snp-numeric-2026	5_5_90_10	0	0	52.1	-	15853421	-	-	-	not built (no goal variable's singleton database built)	0	52.1	-	15851025	-	-	-	not built (no goal variable's singleton database built)

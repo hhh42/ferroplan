@@ -1,0 +1,7 @@
+
+480 cells read
+  fw10  proven 239
+  fw25  proven 239
+  fw25 against fw10: gained 0, lost 0
+     
+  cost disagreements between arms (a soundness failure): 0

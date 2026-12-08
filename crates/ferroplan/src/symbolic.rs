@@ -56,6 +56,8 @@ pub struct Outcome {
     pub relations: usize,
     /// Steps undone for passing their allowance.
     pub undone: usize,
+    /// Seconds the ordering pass took.
+    pub order_secs: f64,
 }
 
 /// Which directions search.
@@ -72,6 +74,9 @@ pub struct Config {
     pub direction: Direction,
     /// A merged relation stops growing past this many nodes.
     pub relation_cap: usize,
+    /// Place the variables by [`order_of`] (false: as the variable layer
+    /// lists them).
+    pub reorder: bool,
     /// Asked between images and every 2^16 nodes made; true ends the search.
     pub out_of_time: std::rc::Rc<dyn Fn() -> bool>,
 }
@@ -98,20 +103,22 @@ struct Enc {
 }
 
 impl Enc {
-    fn new(vars: &Variables) -> Enc {
+    /// `order`: the variables from the top of the diagram down.
+    fn new(vars: &Variables, order: &[u32]) -> Enc {
         let mut e = Enc {
-            base: Vec::new(),
+            base: vec![0; vars.len()],
             nbits: Vec::new(),
             nvals: Vec::new(),
             bits: 0,
         };
         for v in 0..vars.len() {
             let n = vars.states(v).max(2);
-            let nb = 32 - (n - 1).leading_zeros();
-            e.base.push(e.bits);
-            e.nbits.push(nb);
+            e.nbits.push(32 - (n - 1).leading_zeros());
             e.nvals.push(n);
-            e.bits += nb;
+        }
+        for &v in order {
+            e.base[v as usize] = e.bits;
+            e.bits += e.nbits[v as usize];
         }
         e
     }
@@ -147,6 +154,106 @@ impl Enc {
             })
             .collect()
     }
+}
+
+/// THE VARIABLE ORDER (Kissmann and Edelkamp's, as Gamer and the symbolic
+/// Fast Downward planners use it): two variables an operator reads and
+/// writes together want to sit close, so the order minimises the sum,
+/// over every such pair, of the squared distance between their places.
+/// Swaps of two places that lower the sum are kept, from the order as
+/// given. `FF_OPT_SYM_ORDER_RUNS=<n>` adds n-1 runs from shuffles of it
+/// and returns the best sum: by hand the shuffles lower the sum and lose
+/// the structure the variable layer's own order has (snake 5 in 35 s for
+/// 5.8 from the given order alone, and 1.1 with no pass), so one run is
+/// the pass. The swaps come from a fixed seed: the same task gives the
+/// same order.
+fn order_of(n: usize, xops: &[Option<XOp>]) -> Vec<u32> {
+    let mut adj: Vec<Vec<u32>> = vec![Vec::new(); n];
+    for x in xops.iter().flatten() {
+        let w: Vec<u32> = x.eff.iter().map(|e| e.0).collect();
+        for (i, &a) in w.iter().enumerate() {
+            for &b in x.pre.iter().map(|p| &p.0).chain(&w[i + 1..]) {
+                if a != b {
+                    adj[a as usize].push(b);
+                    adj[b as usize].push(a);
+                }
+            }
+        }
+    }
+    for a in &mut adj {
+        a.sort_unstable();
+        a.dedup();
+    }
+    let ident: Vec<u32> = (0..n as u32).collect();
+    if n < 3 {
+        return ident;
+    }
+    let sq = |a: u32, b: u32| {
+        let d = a as i64 - b as i64;
+        d * d
+    };
+    // What the pairs of `v` cost with `v` at place `p`, `skip` left out.
+    let at = |pos: &[u32], v: usize, p: u32, skip: usize| -> i64 {
+        adj[v]
+            .iter()
+            .filter(|&&m| m as usize != skip)
+            .map(|&m| sq(p, pos[m as usize]))
+            .sum()
+    };
+    let total =
+        |pos: &[u32]| -> i64 { (0..n).map(|v| at(pos, v, pos[v], usize::MAX)).sum::<i64>() / 2 };
+    let mut seed: u64 = 0x9E37_79B9_7F4A_7C15;
+    let mut rnd = move |m: usize| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        (seed % m as u64) as usize
+    };
+    let mut best = ident.clone(); // place -> variable
+    let mut best_cost = i64::MAX;
+    let mut work: u64 = 0;
+    let runs = std::env::var("FF_OPT_SYM_ORDER_RUNS")
+        .ok()
+        .and_then(|v| v.trim().parse::<usize>().ok())
+        .unwrap_or(1);
+    for run in 0..runs {
+        let mut ord = ident.clone();
+        if run > 0 {
+            for i in (1..n).rev() {
+                ord.swap(i, rnd(i + 1));
+            }
+        }
+        let mut pos = vec![0u32; n]; // variable -> place
+        for (p, &v) in ord.iter().enumerate() {
+            pos[v as usize] = p as u32;
+        }
+        let mut cost = total(&pos);
+        for _ in 0..50_000 {
+            let (a, b) = (rnd(n), rnd(n));
+            if a == b {
+                continue;
+            }
+            let (pa, pb) = (pos[a], pos[b]);
+            work += (adj[a].len() + adj[b].len()) as u64;
+            let d =
+                at(&pos, a, pb, b) - at(&pos, a, pa, b) + at(&pos, b, pa, a) - at(&pos, b, pb, a);
+            if d < 0 {
+                pos[a] = pb;
+                pos[b] = pa;
+                cost += d;
+            }
+        }
+        if cost < best_cost {
+            best_cost = cost;
+            for (v, &p) in pos.iter().enumerate() {
+                best[p as usize] = v as u32;
+            }
+        }
+        if work > 200_000_000 {
+            break;
+        }
+    }
+    best
 }
 
 fn applicable(x: &XOp, s: &[u32]) -> bool {
@@ -554,8 +661,6 @@ pub fn solve(
         out.stopped = Some(format!("out of scope: {why}"));
         return out;
     }
-    let enc = Enc::new(vars);
-    out.bits = enc.bits as usize;
     let mut xops: Vec<Option<XOp>> = Vec::with_capacity(task.n_ops);
     for oi in 0..task.n_ops {
         match xop(task, vars, oi) {
@@ -566,6 +671,15 @@ pub fn solve(
             }
         }
     }
+    let t_order = crate::clock::Clock::now();
+    let order = if cfg.reorder {
+        order_of(vars.len(), &xops)
+    } else {
+        (0..vars.len() as u32).collect()
+    };
+    out.order_secs = t_order.elapsed_secs();
+    let enc = Enc::new(vars, &order);
+    out.bits = enc.bits as usize;
     let mut sym = Sym {
         b: Bdd::new(cfg.max_nodes),
         enc,

@@ -798,6 +798,35 @@ box as `ipdb-exact.tsv`, whose `exact` arm is the comparison):
   search, the rest for the A* with iPDB -- and read that against `exact`;
   (2) the variable ordering pass; (3) mutexes on the backward side.
 
+**V.2, the wall shared, READ 2026-12-07** (`sym-share.tsv`;
+`FF_OPT_SYM_SHARE=<0..1>`, the share of the wall left that the symbolic
+search takes before the A* with iPDB has the rest; the symbolic search
+now runs ahead of the pattern-database build):
+
+| arm | proven | gained on `exact` | lost | proven by the symbolic search |
+|---|---|---|---|---|
+| `fw10` (forward, a tenth) | 239 | 2 | 1 | 120 |
+| `fw25` (forward, a quarter) | 239 | 2 | 1 | 129 |
+
+- The two openstacks cells are gained; snake 2 is lost, a cell `exact`
+  proves in 57.6 s of 60. No cost disagreement. On the cells both prove,
+  `fw10` takes 1,809 s for `exact`'s 2,193; `fw25` takes 2,321.
+- As projected from the two earlier tables, and short of the 243: the
+  floor-tile cells want 22 to 36 s of a both-ends search, which no slice
+  that keeps the A*'s cells can give. The share is the frame, a tenth is
+  the size; what closes the gap is a faster symbolic search.
+
+**V.2, the variable order, BUILT 2026-12-07** (`order_of`;
+`FF_OPT_SYM_ORDER=0` is the order as the layer lists it). Swaps that
+lower the summed squared distance between variables an operator reads
+and writes together, from the given order. By hand, forward, 60 s:
+openstacks-strips 13 in 0.05 s for 13.5; tidybot 5 in 5.9 for 25.8;
+floor-tile 3 (both ends) 10.8 for 13.7; snake 5 in 5.8 for 1.1 -- a loss,
+and with ten shuffled restarts (the published recipe) 35 s, so the
+restarts are off (`FF_OPT_SYM_ORDER_RUNS`). Woodworking 5 still unproven.
+The pass itself takes under 0.1 s. Being read: `sym-order.tsv`, arms
+`ofw` (against `symfw`, 183) and `o10` (against `fw10`, 239).
+
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a
 different substrate, not a better heuristic.

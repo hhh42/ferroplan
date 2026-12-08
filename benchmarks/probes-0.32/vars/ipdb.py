@@ -47,6 +47,12 @@ ALL_ARMS = [
     # V.2, the symbolic search ahead of the A* (both ends, forward, backward)
     ("sym", {"FF_OPT_SYM": "1", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
     ("symfw", {"FF_OPT_SYM": "fw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    # the wall shared: a slice for the symbolic search, the rest for the A* with iPDB
+    ("fw10", {"FF_OPT_SYM": "fw", "FF_OPT_SYM_SHARE": "0.1", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    ("fw25", {"FF_OPT_SYM": "fw", "FF_OPT_SYM_SHARE": "0.25", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    # the ordering pass (the arms above were read before it existed: FF_OPT_SYM_ORDER=0 is their order)
+    ("ofw", {"FF_OPT_SYM": "fw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    ("o10", {"FF_OPT_SYM": "fw", "FF_OPT_SYM_SHARE": "0.1", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
     ("symbw", {"FF_OPT_SYM": "bw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
 ]
 ARMS = ALL_ARMS[:3]

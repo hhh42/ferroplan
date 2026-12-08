@@ -5,7 +5,8 @@
 //! the agent ring, a gripper with a costed and a free action, and a
 //! switch puzzle with deletes that have no add beside them, the symbolic
 //! search proves the cost optimal A* proves -- forward, backward and
-//! from both ends -- and its plan replays (the search refuses any plan
+//! from both ends, with the variables placed by the ordering pass and as
+//! the variable layer lists them -- and its plan replays (the search refuses any plan
 //! that does not, so a returned plan is a replayed one). (2) NO PLAN is
 //! proven, not timed out. (3) OUT OF SCOPE is a refusal with its reason.
 //! (4) THE NODE BUDGET is a stop with its reason, never a wrong answer.
@@ -23,10 +24,15 @@ fn ground(dom: &str, prb: &str) -> (ferroplan::types::Domain, Option<usize>, Pac
 }
 
 fn cfg(direction: Direction, max_nodes: usize) -> Config {
+    cfg_ordered(direction, max_nodes, true)
+}
+
+fn cfg_ordered(direction: Direction, max_nodes: usize, reorder: bool) -> Config {
     Config {
         max_nodes,
         direction,
         relation_cap: 100_000,
+        reorder,
         out_of_time: std::rc::Rc::new(|| false),
     }
 }
@@ -44,8 +50,17 @@ fn agree(dom: &str, prb: &str) {
     let vars = Variables::from_task(&d, &t);
     let costs = ferroplan::optimal::op_costs(&t, cf).unwrap();
     let want = astar(&t, cf);
-    for dir in [Direction::Forward, Direction::Backward, Direction::Both] {
-        let o = symbolic::solve(&t, &vars, cf, &costs, &cfg(dir, 1 << 22));
+    let arms = [
+        (Direction::Forward, true),
+        (Direction::Backward, true),
+        (Direction::Both, true),
+        (Direction::Forward, false),
+        (Direction::Backward, false),
+        (Direction::Both, false),
+    ];
+    for (d, reorder) in arms {
+        let dir = format!("{d:?}, reorder {reorder}");
+        let o = symbolic::solve(&t, &vars, cf, &costs, &cfg_ordered(d, 1 << 22, reorder));
         assert!(o.stopped.is_none(), "{dir:?} stopped: {:?}", o.stopped);
         assert!(o.proven, "{dir:?} did not finish");
         match (want, &o.ops) {
