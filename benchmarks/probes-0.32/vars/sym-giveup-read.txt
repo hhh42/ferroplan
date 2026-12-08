@@ -1,0 +1,7 @@
+
+480 cells read
+  b10   proven 272
+  b25   proven 277
+  b25 against b10: gained 5, lost 0
+     openstacks-sequential-optimal-adl +2, floor-tile-sequential-optimal +2, openstacks-sequential-optimal-strips +1
+  cost disagreements between arms (a soundness failure): 0

@@ -894,9 +894,25 @@ passed.
   GIVEN UP and the search goes on from the other alone. By hand, both
   ends: openstacks 26 in 4.8 s (forward 4.6), 30 in 3.6 (3.4);
   floor-tile 3, 5, 6 and peg-solitaire 29 to the hundredth as before.
-  Being read: `sym-giveup.tsv`, arms `b10` and `b25` again.
-- *Standing:* `o10` remains the lane's configuration at 274; any of
-  `o10` and `b25` proves 278. Open, in order: what an undone step really
+
+**V.2, giving a side up, READ 2026-12-08 and a WIN** (`sym-giveup.tsv`):
+
+| arm | proven | against `o10` (274): gained | lost | against `exact` (238) |
+|---|---|---|---|---|
+| `b10` (both ends, a tenth) | 272 | 2 | 4 | +35, -1 |
+| `b25` (both ends, a quarter) | 277 | 4 (floor-tile 3 to 6) | 1 (snake 2) | +40, -1 |
+
+- No cost disagreement. 187 of `b25`'s 277 are proven by the symbolic
+  search; on the cells it and `exact` both prove, 1,847 s for 2,193.
+- The one cell lost in every pairing is snake 2, which `exact` proves in
+  57.6 s of 60: a slice of any size takes it. `b10` also drops three
+  large openstacks cells at the edge of its 6 s.
+- *Standing:* `b25` -- both ends, mutex groups, the order, a quarter of
+  the wall, then the A* with iPDB -- is the lane's configuration at 277
+  of 480 against 238. Opt-in until the four proof boards are read whole.
+  Open, in order: relations merged across written-variable sets; snake
+  under the order; woodworking (30 cells the symbolic search does not
+  reach and the A* does). Open, in order: what an undone step really
   costs; relations merged across written-variable sets; snake under the
   order.
 
