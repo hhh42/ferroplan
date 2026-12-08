@@ -875,7 +875,10 @@ pub fn solve(
         sym.meet = Some((init.clone(), 0, 0));
     }
 
-    // The search.
+    // The search. `FF_SYM_DEBUG=1`: a line a step on stderr.
+    let debug = std::env::var("FF_SYM_DEBUG").is_ok();
+    let mut given_up: Option<bool> = None;
+    let mut streak = [0u32; 2];
     // (The loop ends by itself when one side has seen all it can reach.)
     while let (Some(&lf), Some(&lr)) = (sym.f.open.keys().next(), sym.r.open.keys().next()) {
         if lf.saturating_add(lr) >= sym.best {
@@ -889,13 +892,20 @@ pub fn solve(
             let roots = sym.roots();
             sym.b.gc(roots);
         }
-        let forward = match cfg.direction {
+        // A side undone twice running, with no step of its own kept
+        // between, is given up: the search goes on from the other alone.
+        let direction = match (cfg.direction, given_up) {
+            (Direction::Both, Some(true)) => Direction::Backward,
+            (Direction::Both, Some(false)) => Direction::Forward,
+            (d, _) => d,
+        };
+        let forward = match direction {
             Direction::Forward => true,
             Direction::Backward => false,
             Direction::Both => sym.effort.0 <= sym.effort.1,
         };
         let before = sym.b.made();
-        let allowance = (cfg.direction == Direction::Both).then(|| {
+        let allowance = (direction == Direction::Both).then(|| {
             let other = if forward { sym.effort.1 } else { sym.effort.0 };
             other.max(1 << 18)
         });
@@ -911,7 +921,19 @@ pub fn solve(
             )
         });
         sym.b.allow(allowance);
+        let t_step = crate::clock::Clock::now();
         let stepped = sym.step(forward);
+        if debug {
+            eprintln!(
+                "sym: {} made {} of {:?} in {:.3}s{} live {}",
+                if forward { "fw" } else { "bw" },
+                sym.b.made() - before,
+                allowance,
+                t_step.elapsed_secs(),
+                if stepped.is_none() { " REFUSED" } else { "" },
+                sym.b.live()
+            );
+        }
         let over = sym.b.over_allowance();
         sym.b.allow(None);
         let mut made = sym.b.made() - before;
@@ -934,6 +956,12 @@ pub fn solve(
             let k = &mut sym.strikes[forward as usize];
             *k = (*k + 1).min(16);
             made = allowance.unwrap_or(made).saturating_mul(1 << *k);
+            streak[forward as usize] += 1;
+            if streak[forward as usize] >= 2 {
+                given_up = Some(forward);
+            }
+        } else if stepped.is_some() {
+            streak[forward as usize] = 0;
         }
         if forward {
             sym.effort.0 = made;
@@ -953,10 +981,10 @@ pub fn solve(
             break;
         }
         // Stepping a direction that the switch froze would never end.
-        if cfg.direction == Direction::Forward && sym.f.open.is_empty() {
+        if direction == Direction::Forward && sym.f.open.is_empty() {
             break;
         }
-        if cfg.direction == Direction::Backward && sym.r.open.is_empty() {
+        if direction == Direction::Backward && sym.r.open.is_empty() {
             break;
         }
     }

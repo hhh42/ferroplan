@@ -885,6 +885,16 @@ passed.
   the undone work is not yet understood (suspects: the table filled
   with an undone step's garbage, and relational products that run long
   without making nodes, which the allowance does not see).
+- *Understood, 2026-12-08* (`FF_SYM_DEBUG=1`, a line a step): a step is
+  a whole cost layer with its zero-cost closure, so openstacks 26 is
+  five forward steps, the last 4.7 s of the 4.8 -- and the backward
+  side's third refused attempt, allowed 16.8 M nodes, was 5.8 s by
+  itself. No retry schedule is cheap against steps that lumpy. Built: a
+  side undone twice running, with no step of its own kept between, is
+  GIVEN UP and the search goes on from the other alone. By hand, both
+  ends: openstacks 26 in 4.8 s (forward 4.6), 30 in 3.6 (3.4);
+  floor-tile 3, 5, 6 and peg-solitaire 29 to the hundredth as before.
+  Being read: `sym-giveup.tsv`, arms `b10` and `b25` again.
 - *Standing:* `o10` remains the lane's configuration at 274; any of
   `o10` and `b25` proves 278. Open, in order: what an undone step really
   costs; relations merged across written-variable sets; snake under the
