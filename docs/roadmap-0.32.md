@@ -824,8 +824,34 @@ openstacks-strips 13 in 0.05 s for 13.5; tidybot 5 in 5.9 for 25.8;
 floor-tile 3 (both ends) 10.8 for 13.7; snake 5 in 5.8 for 1.1 -- a loss,
 and with ten shuffled restarts (the published recipe) 35 s, so the
 restarts are off (`FF_OPT_SYM_ORDER_RUNS`). Woodworking 5 still unproven.
-The pass itself takes under 0.1 s. Being read: `sym-order.tsv`, arms
-`ofw` (against `symfw`, 183) and `o10` (against `fw10`, 239).
+The pass itself takes under 0.1 s.
+
+**V.2, the variable order, READ 2026-12-08 and a WIN** (`sym-order.tsv`,
+480 cells, 60 s):
+
+| arm | proven | against | gained | lost |
+|---|---|---|---|---|
+| `ofw` (forward, whole wall, ordered) | 227 | `symfw` 183 | 48 | 4 |
+| `o10` (forward, a tenth, ordered, then A* + iPDB) | 274 | `fw10` 239 | 35 | 0 |
+| `o10` | 274 | `exact` 238 | 36 | 0 |
+
+- No cost disagreement in any pairing. On the cells `o10` and `exact`
+  both prove, 1,737 s for 2,251; 160 of the 274 are proven by the
+  symbolic search.
+- *The gain is openstacks and only openstacks:* +13 (adl), +14 (strips),
+  +9 (the 2014 set) -- three encodings and two years of one domain, so
+  36 cells and one finding. It is the domain V.1 recorded as the
+  symbolic search's, and it was.
+- *Alone,* the ordered forward search loses 4 cells to the unordered one
+  (snake 2, genome-edit 1, quantum-layout 1) and gains 48; the share
+  hides those behind the A*. Any of `exact`, `ofw` and the both-ends
+  `sym` proves 278: the two floor-tile cells and two more are still
+  outside `o10`.
+- *Standing:* `o10` is the lane's best configuration on this board. It
+  stays opt-in: defaults are decided when the four proof boards are read
+  whole. Next: mutexes on the backward side (the floor-tile cells want
+  both ends), then relations merged across written-variable sets, and
+  snake's loss under the order.
 
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a

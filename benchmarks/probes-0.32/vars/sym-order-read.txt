@@ -1,0 +1,7 @@
+
+480 cells read
+  ofw   proven 227
+  o10   proven 274
+  o10 against ofw: gained 48, lost 1
+     woodworking-sequential-optimal-strips +15, woodworking-sequential-optimal +12, quantum-layout-optimal +5, tidybot-sequential-optimal +3, genome-edit-distances-sequential-optimal +3, snake-sequential-optimal +3, floor-tile-sequential-optimal +2, data-network-sequential-optimal +2, delivery-numeric-satisficing +1, slitherlink-optimal +1, rainbowttles-opt-numeric-2026 +1, petri-net-alignment-sequential-optimal -1
+  cost disagreements between arms (a soundness failure): 0
