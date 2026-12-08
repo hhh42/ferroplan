@@ -860,8 +860,35 @@ to the goal and to every preimage. Fixtures run with and without. By
 hand, both ends, 60 s, the same costs: floor-tile 3 in 3.3 s for 11.6,
 floor-tile 5 in 13.5 for 40.0; openstacks 13 and peg-solitaire 29
 unmoved; woodworking 5 and data-network 8 still unproven. Full suite 517
-passed. Being read: `sym-mutex.tsv`, arms `b10` and `b25` (both ends in
-a tenth and a quarter of the wall) against `o10`, 274.
+passed.
+
+**V.2, both ends in the slice, READ 2026-12-08 and MIXED**
+(`sym-mutex.tsv`):
+
+| arm | proven | against `o10` (274): gained | lost |
+|---|---|---|---|
+| `b10` (both ends, a tenth) | 267 | 2 (floor-tile 3, 4) | 9 |
+| `b25` (both ends, a quarter) | 269 | 4 (floor-tile 3 to 6) | 9 |
+
+- No cost disagreement. The nine lost are the same in both: openstacks
+  26, 27, 29, 30 in two encodings, and snake 2 (the 57.6 s cell).
+- *Why:* on openstacks the backward side blows up, is undone, and is
+  tried again each time the forward step doubles -- instance 26 takes
+  4.6 s forward and 18.8 s from both ends, seven steps undone. The
+  mutex groups do what they were built for (floor-tile) and the chooser
+  spends it elsewhere.
+- *Built after the read, by hand only:* each undone step of a side
+  doubles again what the other must spend before the side is retried.
+  Openstacks 26 in 12.6 s for 18.8, 30 in 12.1 for 15.8, peg-solitaire 29
+  in 20.7 for 36.0, floor-tile unmoved. Still near three times the
+  forward search on openstacks, more than the allowances account for:
+  the undone work is not yet understood (suspects: the table filled
+  with an undone step's garbage, and relational products that run long
+  without making nodes, which the allowance does not see).
+- *Standing:* `o10` remains the lane's configuration at 274; any of
+  `o10` and `b25` proves 278. Open, in order: what an undone step really
+  costs; relations merged across written-variable sets; snake under the
+  order.
 
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a

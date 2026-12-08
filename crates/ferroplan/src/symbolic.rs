@@ -379,6 +379,8 @@ struct Sym<'a> {
     /// Nodes the last step of each direction made (forward, backward).
     effort: (u64, u64),
     undone: usize,
+    /// Steps undone, by side (backward, forward).
+    strikes: [u32; 2],
     /// At-most-one, a diagram a mutex group that spans variables.
     mx: Vec<u32>,
     cfg: &'a Config,
@@ -743,6 +745,7 @@ pub fn solve(
         peak: 0,
         effort: (0, 0),
         undone: 0,
+        strikes: [0; 2],
         mx: Vec::new(),
         cfg,
     };
@@ -924,7 +927,13 @@ pub fn solve(
             sym.best = best;
             sym.meet = meet;
             sym.undone += 1;
-            made = allowance.unwrap_or(made).saturating_mul(2);
+            // Each undone step of a side doubles what the other must
+            // spend before the side is tried again: the retries of a
+            // side that keeps blowing up thin out instead of recurring
+            // at every doubling of the other's step.
+            let k = &mut sym.strikes[forward as usize];
+            *k = (*k + 1).min(16);
+            made = allowance.unwrap_or(made).saturating_mul(1 << *k);
         }
         if forward {
             sym.effort.0 = made;

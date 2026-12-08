@@ -1,0 +1,7 @@
+
+480 cells read
+  b10   proven 267
+  b25   proven 269
+  b25 against b10: gained 2, lost 0
+     floor-tile-sequential-optimal +2
+  cost disagreements between arms (a soundness failure): 0
