@@ -56,6 +56,8 @@ ALL_ARMS = [
     # both ends in the slice, with the backward side's mutex groups (2026-12-08)
     ("b10", {"FF_OPT_SYM": "1", "FF_OPT_SYM_SHARE": "0.1", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
     ("b25", {"FF_OPT_SYM": "1", "FF_OPT_SYM_SHARE": "0.25", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    # the lane's standing configuration (sym-giveup.tsv, 2026-12-08)
+    ("lane", {"FF_OPT_SYM": "1", "FF_OPT_SYM_SHARE": "0.25", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
     ("symbw", {"FF_OPT_SYM": "bw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
 ]
 ARMS = ALL_ARMS[:3]
@@ -111,6 +113,7 @@ def main():
     ap.add_argument("--corpus", default=os.environ.get("FERROPLAN_IPC_CORPUS") or os.path.expanduser("~/ferroplan/benchmarks/.ipc-corpus"))
     ap.add_argument("--gain", type=float, default=0.10, help="keep variants whose mean covered share rises this much")
     ap.add_argument("--variant", action="append", default=[], help="only these variants (repeatable)")
+    ap.add_argument("--rest", action="store_true", help="the variants --gain leaves out (the boards whole = the gain set's tables + this)")
     ap.add_argument("--arms", help="comma list of arm names (default base,ipdb,inv)")
     ap.add_argument("--wall", type=int, default=60)
     ap.add_argument("--out", required=True)
@@ -127,6 +130,8 @@ def main():
         if num(r, "none.facts") and num(r, "all.facts"):
             by[r["variant"]].append(num(r, "all.covered") / num(r, "all.facts") - num(r, "none.covered") / num(r, "none.facts"))
     keep = {v for v, g in by.items() if sum(g) / len(g) >= args.gain}
+    if args.rest:
+        keep = {r["variant"] for r in rows} - keep
     if args.variant:
         keep = set(args.variant)
     seen, cells = set(), []
