@@ -978,6 +978,15 @@ fn solve_optimal(
                     // `FF_OPT_SYM_ORDER=0`: the variables as the layer
                     // lists them, for the A/B of the ordering pass.
                     reorder: std::env::var("FF_OPT_SYM_ORDER").map_or(true, |v| v.trim() != "0"),
+                    // `FF_OPT_SYM_MUTEX=0`: no mutex group conjoined on
+                    // the backward side.
+                    mutex_groups: if std::env::var("FF_OPT_SYM_MUTEX")
+                        .is_ok_and(|v| v.trim() == "0")
+                    {
+                        Vec::new()
+                    } else {
+                        crate::invariants::synthesize(domain, &task)
+                    },
                     out_of_time: {
                         // `FF_OPT_SYM_SHARE=<0..1>`: the share of the wall
                         // left that the symbolic search may take before

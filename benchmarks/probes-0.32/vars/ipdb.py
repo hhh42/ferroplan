@@ -53,6 +53,9 @@ ALL_ARMS = [
     # the ordering pass (the arms above were read before it existed: FF_OPT_SYM_ORDER=0 is their order)
     ("ofw", {"FF_OPT_SYM": "fw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
     ("o10", {"FF_OPT_SYM": "fw", "FF_OPT_SYM_SHARE": "0.1", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    # both ends in the slice, with the backward side's mutex groups (2026-12-08)
+    ("b10", {"FF_OPT_SYM": "1", "FF_OPT_SYM_SHARE": "0.1", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
+    ("b25", {"FF_OPT_SYM": "1", "FF_OPT_SYM_SHARE": "0.25", "FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
     ("symbw", {"FF_OPT_SYM": "bw", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
 ]
 ARMS = ALL_ARMS[:3]

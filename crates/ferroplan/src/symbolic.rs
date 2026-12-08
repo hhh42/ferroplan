@@ -77,6 +77,10 @@ pub struct Config {
     /// Place the variables by [`order_of`] (false: as the variable layer
     /// lists them).
     pub reorder: bool,
+    /// Sound mutex groups of facts beyond the variables' own (the
+    /// invariant synthesis's, whole): the backward side keeps no state
+    /// that holds two facts of one. Empty: none conjoined.
+    pub mutex_groups: Vec<Vec<u32>>,
     /// Asked between images and every 2^16 nodes made; true ends the search.
     pub out_of_time: std::rc::Rc<dyn Fn() -> bool>,
 }
@@ -375,6 +379,8 @@ struct Sym<'a> {
     /// Nodes the last step of each direction made (forward, backward).
     effort: (u64, u64),
     undone: usize,
+    /// At-most-one, a diagram a mutex group that spans variables.
+    mx: Vec<u32>,
     cfg: &'a Config,
 }
 
@@ -422,12 +428,55 @@ impl Sym<'_> {
         self.b.and_exists(p, tr.bdd, &tr.q_primed)
     }
 
+    /// A backward set is cut to the states no mutex group forbids: a
+    /// state holding two facts of one is reached from no initial state,
+    /// so no plan passes through it.
     fn step_set(&mut self, s: u32, ti: usize, forward: bool) -> Option<u32> {
         if forward {
-            self.image(s, ti)
-        } else {
-            self.preimage(s, ti)
+            return self.image(s, ti);
         }
+        let mut p = self.preimage(s, ti)?;
+        for k in 0..self.mx.len() {
+            if p == FALSE {
+                break;
+            }
+            p = self.b.and(p, self.mx[k])?;
+        }
+        Some(p)
+    }
+
+    /// At most one fact of `group` holds, as a diagram; `None` in the
+    /// outer option when the group lies inside one variable (the
+    /// encoding says it already).
+    fn at_most_one(&mut self, vars: &Variables, group: &[u32]) -> Option<Option<u32>> {
+        let mut by_var: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
+        for &f in group {
+            let v = vars.fact_var[f as usize];
+            by_var.entry(v).or_default().push(vars.fact_val[f as usize]);
+        }
+        if by_var.len() < 2 {
+            return Some(None);
+        }
+        let mut parts: Vec<(u32, Vec<u32>)> = by_var.into_iter().collect();
+        parts.sort_by_key(|p| std::cmp::Reverse(self.enc.base[p.0 as usize]));
+        let (mut none, mut amo) = (crate::bdd::TRUE, crate::bdd::TRUE);
+        for (v, mut vals) in parts {
+            vals.sort_unstable();
+            vals.dedup();
+            let mut holds = FALSE;
+            for w in vals {
+                let mut l = Vec::new();
+                self.enc.lits(v, w, false, &mut l);
+                let c = self.b.cube(&l)?;
+                holds = self.b.or(holds, c)?;
+            }
+            let free = self.b.not(holds)?;
+            let a = self.b.and(free, amo)?;
+            let o = self.b.and(holds, none)?;
+            amo = self.b.or(a, o)?;
+            none = self.b.and(free, none)?;
+        }
+        Some(Some(amo))
     }
 
     /// A newly generated set of one direction against everything the
@@ -534,6 +583,7 @@ impl Sym<'_> {
 
     fn roots(&self) -> Vec<u32> {
         let mut r: Vec<u32> = self.trs.iter().map(|t| t.bdd).collect();
+        r.extend(&self.mx);
         for d in [&self.f, &self.r] {
             r.push(d.closed);
             r.extend(d.open.values());
@@ -693,6 +743,7 @@ pub fn solve(
         peak: 0,
         effort: (0, 0),
         undone: 0,
+        mx: Vec::new(),
         cfg,
     };
     {
@@ -799,6 +850,14 @@ pub fn solve(
                 u = sym.b.or(u, c)?;
             }
             g = sym.b.and(g, u)?;
+        }
+        for group in &cfg.mutex_groups {
+            if let Some(m) = sym.at_most_one(vars, group)? {
+                if !sym.mx.contains(&m) {
+                    sym.mx.push(m);
+                    g = sym.b.and(g, m)?;
+                }
+            }
         }
         Some((i, g))
     })();

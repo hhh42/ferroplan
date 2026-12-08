@@ -28,7 +28,17 @@ fn cfg(direction: Direction, max_nodes: usize) -> Config {
 }
 
 fn cfg_ordered(direction: Direction, max_nodes: usize, reorder: bool) -> Config {
+    cfg_with(direction, max_nodes, reorder, Vec::new())
+}
+
+fn cfg_with(
+    direction: Direction,
+    max_nodes: usize,
+    reorder: bool,
+    mutex_groups: Vec<Vec<u32>>,
+) -> Config {
     Config {
+        mutex_groups,
         max_nodes,
         direction,
         relation_cap: 100_000,
@@ -58,9 +68,16 @@ fn agree(dom: &str, prb: &str) {
         (Direction::Backward, false),
         (Direction::Both, false),
     ];
-    for (d, reorder) in arms {
-        let dir = format!("{d:?}, reorder {reorder}");
-        let o = symbolic::solve(&t, &vars, cf, &costs, &cfg_ordered(d, 1 << 22, reorder));
+    // With the mutex groups on the odd arms, without on the even.
+    let groups = ferroplan::invariants::synthesize(&d, &t);
+    for (n, (d, reorder)) in arms.into_iter().enumerate() {
+        let mx = if n % 2 == 1 {
+            groups.clone()
+        } else {
+            Vec::new()
+        };
+        let dir = format!("{d:?}, reorder {reorder}, {} mutex group(s)", mx.len());
+        let o = symbolic::solve(&t, &vars, cf, &costs, &cfg_with(d, 1 << 22, reorder, mx));
         assert!(o.stopped.is_none(), "{dir:?} stopped: {:?}", o.stopped);
         assert!(o.proven, "{dir:?} did not finish");
         match (want, &o.ops) {

@@ -853,6 +853,16 @@ The pass itself takes under 0.1 s.
   both ends), then relations merged across written-variable sets, and
   snake's loss under the order.
 
+**V.2, mutex groups on the backward side, BUILT 2026-12-08**
+(`FF_OPT_SYM_MUTEX=0` switches them off). Every group of the invariant
+synthesis that spans variables becomes an at-most-one diagram, conjoined
+to the goal and to every preimage. Fixtures run with and without. By
+hand, both ends, 60 s, the same costs: floor-tile 3 in 3.3 s for 11.6,
+floor-tile 5 in 13.5 for 40.0; openstacks 13 and peg-solitaire 29
+unmoved; woodworking 5 and data-network 8 still unproven. Full suite 517
+passed. Being read: `sym-mutex.tsv`, arms `b10` and `b25` (both ends in
+a tenth and a quarter of the wall) against `o10`, 274.
+
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a
 different substrate, not a better heuristic.
