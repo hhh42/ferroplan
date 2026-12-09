@@ -39,6 +39,8 @@ fn cfg_with(
 ) -> Config {
     Config {
         mutex_groups,
+        // merged on the arms that reorder, apart on the others
+        merge: reorder,
         max_nodes,
         direction,
         relation_cap: 100_000,

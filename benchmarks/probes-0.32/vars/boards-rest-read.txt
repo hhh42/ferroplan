@@ -1,0 +1,12 @@
+
+1192 cells read
+  base  proven 422
+  exact proven 434
+  lane  proven 450
+  exact against base: gained 12, lost 0
+     elevator-sequential-optimal +4, sokoban-sequential-optimal-strips +3, elevator-sequential-optimal-strips +2, termes-sequential-optimal +2, sokoban-sequential-optimal +1
+  lane against base: gained 31, lost 3
+     termes-sequential-optimal +10, elevator-sequential-optimal +6, elevator-sequential-optimal-strips +4, no-mystery-sequential-optimal +3, sokoban-sequential-optimal-strips +2, recharging-robots-optimal +2, sokoban-sequential-optimal +1, hiking-sequential-optimal +1, agricola-sequential-optimal +1, scanalyzer-3d-sequential-optimal-strips -1, scanalyzer-3d-sequential-optimal -1
+  lane against exact: gained 19, lost 3
+     termes-sequential-optimal +8, no-mystery-sequential-optimal +3, elevator-sequential-optimal-strips +2, elevator-sequential-optimal +2, recharging-robots-optimal +2, hiking-sequential-optimal +1, agricola-sequential-optimal +1, scanalyzer-3d-sequential-optimal-strips -1, sokoban-sequential-optimal-strips -1, scanalyzer-3d-sequential-optimal -1
+  cost disagreements between arms (a soundness failure): 0

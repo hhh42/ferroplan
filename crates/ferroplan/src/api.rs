@@ -978,6 +978,9 @@ fn solve_optimal(
                     // `FF_OPT_SYM_ORDER=0`: the variables as the layer
                     // lists them, for the A/B of the ordering pass.
                     reorder: std::env::var("FF_OPT_SYM_ORDER").map_or(true, |v| v.trim() != "0"),
+                    // `FF_OPT_SYM_MERGE=0`: relations of one written-variable
+                    // set only, for the A/B of the merging.
+                    merge: std::env::var("FF_OPT_SYM_MERGE").map_or(true, |v| v.trim() != "0"),
                     // `FF_OPT_SYM_MUTEX=0`: no mutex group conjoined on
                     // the backward side.
                     mutex_groups: if std::env::var("FF_OPT_SYM_MUTEX")

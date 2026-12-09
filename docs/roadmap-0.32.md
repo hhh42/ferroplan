@@ -912,7 +912,60 @@ passed.
   of 480 against 238. Opt-in until the four proof boards are read whole.
   Open, in order: relations merged across written-variable sets; snake
   under the order; woodworking (30 cells the symbolic search does not
-  reach and the A* does). Open, in order: what an undone step really
+  reach and the A* does).
+
+**V.2, THE BOARDS WHOLE, READ 2026-12-09** (`boards-rest.tsv`: the 60
+variants of `cover.tsv` outside the 480, three arms, 60 s; 40 of its
+1,232 cells have no file in the corpus. With the 480's own tables --
+`ipdb.tsv` for `base`, `ipdb-exact.tsv`, `sym-giveup.tsv`'s `b25` -- this
+is every optimal cell of the cover, 1,672):
+
+| | `base` (as shipped) | `exact` (A* + iPDB) | `lane` (`b25`) |
+|---|---|---|---|
+| the 480 | 204 | 238 | 277 |
+| the other 1,192 | 422 | 434 | 450 |
+| **all 1,672** | **626** | **672** | **727** |
+
+- No cost disagreement between any two arms on any cell.
+- On the 1,192: `lane` gains 31 on `base` (termes 10, elevator 10 in two
+  encodings, no-mystery 3, sokoban 3, recharging-robots 2, hiking 1,
+  agricola 1) and loses 3 (scanalyzer 11 and 25, sokoban-strips 27);
+  161 of its 450 are the symbolic search's.
+- *The three lost, by hand afterwards:* sokoban 27 is proven in 32 s and
+  scanalyzer 11 in 7 s on a quiet box -- the read ran through a stretch
+  when the machine was critically short of memory, and these are cells
+  of it, not of the configuration. Not re-read; counted as lost above.
+- *What it costs:* on the cells `lane` and `base` both prove, `lane`
+  takes 3,615 s for 1,847 -- where the symbolic search fails it has
+  spent its quarter first. Sokoban 27 showed the worst of it: the whole
+  15 s slice went on building mutex diagrams and no image was taken.
+  Fixed after the read: the mutex groups are built inside a node
+  allowance and the rest left out.
+- *Standing:* +101 proven on `base` and +55 on `exact` over the cover,
+  at about twice the wall on the easy cells. The count says default; the
+  wall says not at a quarter on every task. Not switched on in this
+  commit: the relation merging below changes the search enough that the
+  share wants reading again first.
+
+**V.2, relations merged across written variables, BUILT 2026-12-09**
+(`merge_relations`; `FF_OPT_SYM_MERGE=0` is one written set a relation).
+Neighbours of one cost are joined pairwise under the 100,000-node cap,
+the narrower widened with frame conditions, until no pair fits. Fixtures
+run merged and apart. By hand, both ends, 60 s, every cost the same:
+
+| cell | merged | apart | relations |
+|---|---|---|---|
+| woodworking-strips 5 | **30.3 s** | unproven | 6 for 481 |
+| openstacks-strips 26 | 1.5 s | 5.4 s | 2 for 61 |
+| floor-tile 5 | 5.8 s | 14.2 s | 4 for 116 |
+| peg-solitaire-strips 29 | 14.0 s | 23.0 s | 2 for 77 |
+| snake 5 | 4.9 s | 7.4 s | 27 for 6,612 |
+| tidybot 5 | 20.4 s | 6.2 s | 81 for 2,314 |
+
+Woodworking is the first cell of the domain the symbolic search has
+proven. Tidybot is a loss, three times over. Being read: `sym-merge.tsv`,
+the `lane` arm on the 480 against `b25`'s 277.
+ Open, in order: what an undone step really
   costs; relations merged across written-variable sets; snake under the
   order.
 

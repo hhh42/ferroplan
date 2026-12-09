@@ -77,6 +77,8 @@ pub struct Config {
     /// Place the variables by [`order_of`] (false: as the variable layer
     /// lists them).
     pub reorder: bool,
+    /// Join relations across written-variable sets, under `relation_cap`.
+    pub merge: bool,
     /// Sound mutex groups of facts beyond the variables' own (the
     /// invariant synthesis's, whole): the backward side keeps no state
     /// that holds two facts of one. Empty: none conjoined.
@@ -352,6 +354,8 @@ struct Tr {
     cost: u64,
     bdd: u32,
     ops: Vec<u32>,
+    /// The variables it writes, ascending.
+    written: Vec<u32>,
     q_cur: VarSet,
     q_primed: VarSet,
     to_cur: Renaming,
@@ -445,6 +449,121 @@ impl Sym<'_> {
             p = self.b.and(p, self.mx[k])?;
         }
         Some(p)
+    }
+
+    /// A relation over `written`, with what its images quantify and
+    /// rename.
+    fn tr_of(&mut self, cost: u64, written: Vec<u32>, bdd: u32, ops: Vec<u32>) -> Tr {
+        let mut cur_levels = Vec::new();
+        let mut pairs_home = Vec::new();
+        let mut pairs_away = Vec::new();
+        for &v in &written {
+            for j in 0..self.enc.nbits[v as usize] {
+                let l = 2 * (self.enc.base[v as usize] + j);
+                cur_levels.push(l);
+                pairs_home.push((l + 1, l));
+                pairs_away.push((l, l + 1));
+            }
+        }
+        let primed_levels: Vec<u32> = cur_levels.iter().map(|l| l + 1).collect();
+        Tr {
+            cost,
+            bdd,
+            ops,
+            written,
+            q_cur: self.b.varset(&cur_levels),
+            q_primed: self.b.varset(&primed_levels),
+            to_cur: self.b.renaming(&pairs_home),
+            to_primed: self.b.renaming(&pairs_away),
+        }
+    }
+
+    /// `bdd` over `from`, as a relation over the wider `to`: the
+    /// variables it does not write keep their value.
+    fn widen(&mut self, mut bdd: u32, from: &[u32], to: &[u32]) -> Option<u32> {
+        for &v in to {
+            if from.contains(&v) {
+                continue;
+            }
+            for j in 0..self.enc.nbits[v as usize] {
+                let l = 2 * (self.enc.base[v as usize] + j);
+                let both = self.b.cube(&[(l, true), (l + 1, true)])?;
+                let neither = self.b.cube(&[(l, false), (l + 1, false)])?;
+                let same = self.b.or(both, neither)?;
+                bdd = self.b.and(bdd, same)?;
+            }
+        }
+        Some(bdd)
+    }
+
+    /// MERGING ACROSS WRITTEN VARIABLES (the published disjunctive
+    /// partitioning: fewer, larger relations, each under the cap).
+    /// Neighbours of one cost are joined pairwise, the narrower widened
+    /// with frame conditions, round after round until no pair fits: an
+    /// image is then one product where it was many. A pair that does not
+    /// fit is refused at a few times the cap and not tried again. `None`
+    /// is a real stop (the wall or the node budget), never a pair that
+    /// did not fit.
+    fn merge_relations(&mut self) -> Option<()> {
+        let cap = self.cfg.relation_cap;
+        let mut refused: std::collections::BTreeSet<(u32, u32)> = Default::default();
+        loop {
+            let old = std::mem::take(&mut self.trs);
+            let mut merged_any = false;
+            let mut it = old.into_iter().peekable();
+            while let Some(a) = it.next() {
+                let fits = it.peek().is_some_and(|b| {
+                    b.cost == a.cost
+                        && !refused.contains(&(a.bdd, b.bdd))
+                        && self.b.size(a.bdd) + self.b.size(b.bdd) <= cap
+                });
+                if !fits {
+                    self.trs.push(a);
+                    continue;
+                }
+                let b = it.next().expect("peeked");
+                let mut written = a.written.clone();
+                written.extend(&b.written);
+                written.sort_unstable();
+                written.dedup();
+                self.b.allow(Some(8 * cap as u64 + (1 << 16)));
+                let joined = (|| {
+                    let x = self.widen(a.bdd, &a.written, &written)?;
+                    let y = self.widen(b.bdd, &b.written, &written)?;
+                    self.b.or(x, y)
+                })();
+                let over = self.b.over_allowance();
+                self.b.allow(None);
+                match joined {
+                    Some(j) if self.b.size(j) <= cap => {
+                        let mut ops = a.ops;
+                        ops.extend(b.ops);
+                        let tr = self.tr_of(a.cost, written, j, ops);
+                        self.trs.push(tr);
+                        merged_any = true;
+                    }
+                    None if !over => {
+                        self.trs.push(a);
+                        self.trs.push(b);
+                        self.trs.extend(it);
+                        return None;
+                    }
+                    _ => {
+                        refused.insert((a.bdd, b.bdd));
+                        self.trs.push(a);
+                        self.trs.push(b);
+                    }
+                }
+            }
+            if !merged_any {
+                return Some(());
+            }
+            if self.b.live() * 2 > self.b.max_nodes() {
+                let roots = self.roots();
+                self.b.gc(roots);
+                refused.clear(); // node ids move
+            }
+        }
     }
 
     /// At most one fact of `group` holds, as a diagram; `None` in the
@@ -773,18 +892,6 @@ pub fn solve(
         }
     }
     for ((cost, written), ops) in groups {
-        let mut cur_levels = Vec::new();
-        let mut pairs_home = Vec::new();
-        let mut pairs_away = Vec::new();
-        for &v in &written {
-            for j in 0..sym.enc.nbits[v as usize] {
-                let l = 2 * (sym.enc.base[v as usize] + j);
-                cur_levels.push(l);
-                pairs_home.push((l + 1, l));
-                pairs_away.push((l, l + 1));
-            }
-        }
-        let primed_levels: Vec<u32> = cur_levels.iter().map(|l| l + 1).collect();
         let mut acc = FALSE;
         let mut acc_ops: Vec<u32> = Vec::new();
         let n = ops.len();
@@ -802,22 +909,15 @@ pub fn solve(
             acc_ops.push(oi);
             let last = k + 1 == n;
             if last || (acc_ops.len() % 8 == 0 && sym.b.size(acc) > cfg.relation_cap) {
-                let q_cur = sym.b.varset(&cur_levels);
-                let q_primed = sym.b.varset(&primed_levels);
-                let to_cur = sym.b.renaming(&pairs_home);
-                let to_primed = sym.b.renaming(&pairs_away);
-                sym.trs.push(Tr {
-                    cost,
-                    bdd: acc,
-                    ops: std::mem::take(&mut acc_ops),
-                    q_cur,
-                    q_primed,
-                    to_cur,
-                    to_primed,
-                });
+                let tr = sym.tr_of(cost, written.clone(), acc, std::mem::take(&mut acc_ops));
+                sym.trs.push(tr);
                 acc = FALSE;
             }
         }
+    }
+    if cfg.merge && sym.merge_relations().is_none() {
+        out.stopped = Some(full(&sym, "merging the relations"));
+        return out;
     }
     out.relations = sym.trs.len();
 
@@ -854,14 +954,34 @@ pub fn solve(
             }
             g = sym.b.and(g, u)?;
         }
+        // The mutex groups are a help, not a need: they are built inside
+        // an allowance of nodes, and the groups past it are left out
+        // (sokoban 27 spent a 15 s slice here and searched nothing).
+        sym.b.allow(Some(1 << 21));
         for group in &cfg.mutex_groups {
-            if let Some(m) = sym.at_most_one(vars, group)? {
-                if !sym.mx.contains(&m) {
+            let add = (|| {
+                let Some(m) = sym.at_most_one(vars, group)? else {
+                    return Some(None);
+                };
+                if sym.mx.contains(&m) {
+                    return Some(None);
+                }
+                Some(Some((m, sym.b.and(g, m)?)))
+            })();
+            match add {
+                Some(Some((m, gm))) => {
                     sym.mx.push(m);
-                    g = sym.b.and(g, m)?;
+                    g = gm;
+                }
+                Some(None) => {}
+                None if sym.b.over_allowance() => break,
+                None => {
+                    sym.b.allow(None);
+                    return None;
                 }
             }
         }
+        sym.b.allow(None);
         Some((i, g))
     })();
     let Some((init_bdd, goal_bdd)) = build else {
