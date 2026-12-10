@@ -36,6 +36,79 @@ const W_LM: i64 = 4;
 /// parent's FF h, reached via a helpful op).
 type Cand = (usize, usize, State, u128, i32, bool);
 
+/// A type of the type-based queue: (parent's FF h, landmark count, depth).
+type Type = (i64, i64, u32);
+
+/// THE TYPE-BASED QUEUE (0.32 Lane S; Xie, Mueller, Holte & Imai, AAAI
+/// 2014 -- the exploration half of Scorpion Maidu's slot that 0.31 Lane B
+/// did not build). Open entries are bucketed by TYPE -- here (parent's FF
+/// h, landmark count, depth) -- and a pop draws a type uniformly, then an
+/// entry of it uniformly: a state of a rare type is as likely to be
+/// expanded as one of the type the greedy key has piled ten thousand
+/// entries into, which is what walks a search off a plateau the heaps
+/// keep digging. The draws come from a fixed-seed generator, so the rung
+/// stays deterministic. Opt-in: `FF_LAMA_TYPE=1` (64 a round beside the
+/// 192 preferred and 64 normal) or `=<n>`.
+pub(crate) struct TypeQueue {
+    slot: FxHashMap<Type, u32>,
+    buckets: Vec<(Type, Vec<(u32, u32)>)>,
+    rng: u64,
+}
+
+impl TypeQueue {
+    pub(crate) fn new() -> TypeQueue {
+        TypeQueue {
+            slot: FxHashMap::default(),
+            buckets: Vec::new(),
+            rng: 0x9E37_79B9_7F4A_7C15,
+        }
+    }
+
+    fn below(&mut self, n: usize) -> usize {
+        // xorshift64
+        self.rng ^= self.rng << 13;
+        self.rng ^= self.rng >> 7;
+        self.rng ^= self.rng << 17;
+        (self.rng % n as u64) as usize
+    }
+
+    pub(crate) fn push(&mut self, ty: Type, entry: (u32, u32)) {
+        let i = match self.slot.get(&ty) {
+            Some(&i) => i as usize,
+            None => {
+                self.slot.insert(ty, self.buckets.len() as u32);
+                self.buckets.push((ty, Vec::new()));
+                self.buckets.len() - 1
+            }
+        };
+        self.buckets[i].1.push(entry);
+    }
+
+    /// A type uniformly, an entry of it uniformly. No bucket is empty: one
+    /// that empties is removed.
+    pub(crate) fn pop(&mut self) -> Option<(u32, u32)> {
+        if self.buckets.is_empty() {
+            return None;
+        }
+        let b = self.below(self.buckets.len());
+        let e = self.below(self.buckets[b].1.len());
+        let entry = self.buckets[b].1.swap_remove(e);
+        if self.buckets[b].1.is_empty() {
+            let (ty, _) = self.buckets.swap_remove(b);
+            self.slot.remove(&ty);
+            if b < self.buckets.len() {
+                let moved = self.buckets[b].0;
+                self.slot.insert(moved, b as u32);
+            }
+        }
+        Some(entry)
+    }
+
+    pub(crate) fn types(&self) -> usize {
+        self.buckets.len()
+    }
+}
+
 struct Node {
     state: State,
     father: usize,
@@ -231,6 +304,15 @@ fn search_subgoal_inner(
     norm_heap.push(Reverse((0, 0, u32::MAX)));
     let mut keys: FxHashMap<u128, u32> = FxHashMap::default();
     keys.insert(task.state_key_hash128(&init, None), 0);
+    // The type-based queue and the depths its types read (both empty and
+    // untouched unless `FF_LAMA_TYPE` asks).
+    let type_batch = std::env::var("FF_LAMA_TYPE")
+        .ok()
+        .and_then(|v| v.trim().parse::<usize>().ok())
+        .map_or(0, |n| if n == 1 { 64 } else { n });
+    let mut types = TypeQueue::new();
+    let mut depth: Vec<u32> = if type_batch > 0 { vec![0] } else { Vec::new() };
+    let mut type_pops = 0usize;
     let mut evaluated = 0usize;
     // Instrument (0.30 Lane 5): generation-time drops by hash whose CLOSED
     // twin is not the same state -- a false duplicate. The open side has no
@@ -241,17 +323,19 @@ fn search_subgoal_inner(
     /// open entry's state and closing it; an entry whose state the other
     /// heap already closed is skipped, as the eager `expanded` flag skipped
     /// it. Counts attempts, as the eager loop did.
+    #[allow(clippy::too_many_arguments)]
     fn pop_lazy(
-        heap: &mut BinaryHeap<Reverse<(i64, u32, u32)>>,
+        next: &mut dyn FnMut() -> Option<(u32, u32)>,
         n: usize,
         task: &PackedTask,
         lms: &[u32],
         nodes: &mut Vec<Node>,
+        depth: &mut Vec<u32>,
         keys: &mut FxHashMap<u128, u32>,
         popped: &mut Vec<usize>,
     ) {
         for _ in 0..n {
-            let Some(Reverse((_, father, op))) = heap.pop() else {
+            let Some((father, op)) = next() else {
                 break;
             };
             if op == u32::MAX {
@@ -266,6 +350,9 @@ fn search_subgoal_inner(
                     let mut accepted = nodes[f].accepted.clone();
                     accept_into(&mut accepted, lms, &ns);
                     *slot = nodes.len() as u32;
+                    if !depth.is_empty() {
+                        depth.push(depth[f] + 1);
+                    }
                     nodes.push(Node {
                         state: ns,
                         father: f,
@@ -348,23 +435,39 @@ fn search_subgoal_inner(
         // the rest from the normal one.
         let mut popped: Vec<usize> = Vec::with_capacity(PREF_BATCH + NORM_BATCH);
         pop_lazy(
-            &mut pref_heap,
+            &mut || pref_heap.pop().map(|Reverse((_, f, o))| (f, o)),
             PREF_BATCH,
             task,
             &lms,
             &mut nodes,
+            &mut depth,
             &mut keys,
             &mut popped,
         );
         pop_lazy(
-            &mut norm_heap,
+            &mut || norm_heap.pop().map(|Reverse((_, f, o))| (f, o)),
             NORM_BATCH,
             task,
             &lms,
             &mut nodes,
+            &mut depth,
             &mut keys,
             &mut popped,
         );
+        if type_batch > 0 {
+            let before = popped.len();
+            pop_lazy(
+                &mut || types.pop(),
+                type_batch,
+                task,
+                &lms,
+                &mut nodes,
+                &mut depth,
+                &mut keys,
+                &mut popped,
+            );
+            type_pops += popped.len() - before;
+        }
         if popped.is_empty() {
             // both open lists exhausted (with an incumbent: it is final)
             return best_plan.map(|p| (p, evaluated));
@@ -413,9 +516,10 @@ fn search_subgoal_inner(
             // budget spent: the incumbent (if any), else hand off to the fallback
             if std::env::var("FF_RES_DEBUG").is_ok() {
                 eprintln!(
-                    "[lama] capped: {evaluated} evals (max {max_eval}), {} nodes ({} closed, cap {node_cap}; {false_drops} hash-only drops against a different closed state; novelty {novelty}, {forgets} forgets)",
+                    "[lama] capped: {evaluated} evals (max {max_eval}), {} nodes ({} closed, cap {node_cap}; {false_drops} hash-only drops against a different closed state; novelty {novelty}, {forgets} forgets, {type_pops} of {} type(s) drawn)",
                     nodes.len() + norm_heap.len(),
-                    nodes.len()
+                    nodes.len(),
+                    types.types()
                 );
             }
             return best_plan.map(|p| (p, evaluated));
@@ -596,6 +700,9 @@ fn search_subgoal_inner(
                         key += rank * crate::novelty::W_NOVEL;
                     }
                     norm_heap.push(Reverse((key, pi as u32, oi as u32)));
+                    if type_batch > 0 {
+                        types.push((ph as i64, h_lm, depth[pi] + 1), (pi as u32, oi as u32));
+                    }
                     if pref {
                         pref_heap.push(Reverse((key, pi as u32, oi as u32)));
                     }
@@ -651,7 +758,7 @@ fn extend_window(key_now: Option<i64>, key_drop: Option<i64>, affordable_windows
 
 #[cfg(test)]
 mod tests {
-    use super::extend_window;
+    use super::{extend_window, TypeQueue};
 
     /// The RED shape, pinned at the MEASURED numbers (nurikabe i12's
     /// window two: key 496, drop 20, affordable 4): the drip cannot
@@ -701,5 +808,48 @@ mod tests {
             extend_window(Some(0), Some(1), 1),
             "key zero is arrival by definition"
         );
+    }
+
+    /// THE TYPE QUEUE'S FIXTURE (0.32 Lane S): a type holding one entry
+    /// beside a type holding ten thousand is drawn as often as the other,
+    /// so the lone entry is out within a handful of pops, not after ten
+    /// thousand -- the property the queue exists for.
+    #[test]
+    fn a_rare_type_is_drawn_as_often_as_a_crowded_one() {
+        let mut q = TypeQueue::new();
+        for i in 0..10_000u32 {
+            q.push((5, 5, 1), (0, i));
+        }
+        q.push((9, 9, 9), (1, 0));
+        assert_eq!(q.types(), 2);
+        let at = (1..=64)
+            .find(|_| q.pop() == Some((1, 0)))
+            .expect("the lone entry of its type within 64 pops");
+        assert!(at <= 64);
+        assert_eq!(q.types(), 1, "an emptied type is gone");
+    }
+
+    /// Every entry comes out exactly once, whatever the order, and the
+    /// same order twice (the generator is seeded, not timed).
+    #[test]
+    fn the_type_queue_loses_nothing_and_repeats_itself() {
+        let run = || {
+            let mut q = TypeQueue::new();
+            for i in 0..500u32 {
+                q.push(((i % 7) as i64, (i % 3) as i64, i % 5), (i, i));
+            }
+            let mut out = Vec::new();
+            while let Some(e) = q.pop() {
+                out.push(e);
+            }
+            assert_eq!(q.types(), 0);
+            out
+        };
+        let (a, b) = (run(), run());
+        assert_eq!(a, b);
+        let mut sorted = a.clone();
+        sorted.sort_unstable();
+        sorted.dedup();
+        assert_eq!(sorted.len(), 500);
     }
 }

@@ -1044,9 +1044,30 @@ is the route as 0.31 shipped it; `FF_OPT_SYM`, `FF_OPT_SYM_SHARE`,
 - *The suite:* 517 pass. Three fixtures pin the A* ladder's own shape
   (`inc_lmcut`, `opt_wall`, the orbit receipt) and now ask for the 0.31
   route by name; nothing else moved.
-- *Owed:* the defaulted binary read as `base` over the 1,672
-  (`default-480.tsv`, `default-rest.tsv`) against the table above --
-  running.
+- *Its own read, 2026-12-10* (`default-480.tsv`, `default-rest.tsv`,
+  `default-recheck.txt`; the defaulted binary with no switch, as `base`):
+  - **The 480: 276, cell for cell `b10`'s** -- none gained, none lost,
+    no cost differs.
+  - **The other 1,192 was not read clean and is not counted.** The box
+    was loaded through it (load averages 24 to 25, swap mostly used;
+    expedition-numeric 3 is recorded unproven at 62 s and takes 13 s by
+    hand in the same hour, 3.9 s in `boards-rest-b10.tsv`). Stopped at
+    961 cells: 17 of `b10`'s cells lost on them, none gained, no cost
+    differs.
+  - **In its place, pairs:** those 17, and the 18 unread cells `b10`
+    took 2 s or more to prove, each run on the defaulted binary and
+    then on the read's (`v2f` with the switches), one at a time. 28
+    proven by both (327 s and 333 s), 5 by neither while the load was
+    back (scanalyzer-strips 16 and 25, hiking 8, spider 3 and 9), 2 by
+    the read's binary alone (scanalyzer 10, termes 17) -- and those two
+    again, twice each, alternating, at load 3 to 4: scanalyzer 10 in
+    29.6 / 29.7 s against 29.7 / 29.9, termes 17 in 5.0 / 4.9 against
+    4.8 / 4.9, the same layers and peak to the node. No cell separates
+    the two binaries; the five neither proved are the box's.
+  - *Standing:* the default is the configuration that was read. What
+    this did not produce is a clean second count on the 1,192, and five
+    of its cells (30 to 50 s cells, and hiking 8 at the slice's edge)
+    are shown again to be at the mercy of the machine at a 60 s wall.
 
 Open after the default: the eight cells between a tenth and a quarter (a
 slice that grows while the search is still closing layers); snake under
@@ -1073,6 +1094,16 @@ none promised:
 - **A type-based exploration queue** in the LAMA slot (the remaining
   piece of Scorpion Maidu's `hnew` that 0.31 Lane B did not build) —
   check `lama.rs` first; a fixture before a claim.
+  **BUILT 2026-12-10, not yet read** (suite 517 green but for
+  `lazy_frontier`'s resident-memory fixture, which fails about one run
+  in five on a loaded box with or without this change and passes six
+  of six alone): `lama.rs` had none; `TypeQueue` buckets open entries
+  by (parent's FF h, landmark count, depth) and draws a type, then an
+  entry, uniformly from a seeded generator; `FF_LAMA_TYPE=1` pops 64 a
+  round beside the 192 preferred and 64 normal (`=<n>` for another
+  share). Off, the rung allocates nothing new. Fixtures: a lone entry of
+  its type beside ten thousand of another is out within 64 pops; nothing
+  is lost and the order repeats. Its matrix read is the claim.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
