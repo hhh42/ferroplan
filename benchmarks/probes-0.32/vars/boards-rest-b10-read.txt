@@ -1,0 +1,4 @@
+
+1192 cells read
+  b10   proven 451
+  cost disagreements between arms (a soundness failure): 0

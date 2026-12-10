@@ -987,9 +987,45 @@ proven. Tidybot is a loss, three times over.
   which is the answer to what the boards-whole read said it cost. Being
   read on the other 1,192 cells (`boards-rest-b10.tsv`) before any
   default moves.
- Open, in order: what an undone step really
-  costs; relations merged across written-variable sets; snake under the
-  order.
+
+**V.2, THE BOARDS WHOLE WITH THE TENTH, READ 2026-12-10**
+(`boards-rest-b10.tsv`: the other 1,192 cells, `b10` with the merging,
+60 s; beside `boards-rest.tsv`'s three arms and the 480's own tables):
+
+| | `base` (as shipped) | `exact` (A* + iPDB) | `b25`, unmerged | `b10`, merged |
+|---|---|---|---|---|
+| the 480 | 204 | 238 | 277 | 276 |
+| the other 1,192 | 422 | 434 | 450 | 451 |
+| **all 1,672** | **626** | **672** | **727** | **727** |
+
+- No cost disagreement between any two arms on any cell.
+- On the 1,192, `b10` loses **no cell** `base` or `exact` proves and
+  gains 17 on `exact` (elevator 8 in two encodings, termes 5,
+  parc-printer, child-snack, hiking and recharging-robots 1 each); 166
+  of its 451 are the symbolic search's. Over all 1,672 its one loss to
+  `exact` is snake 2.
+- Against the quarter: 9 gained (elevator-strips 23 to 26, parc-printer
+  14, child-snack 3, and the three the starved read lost -- scanalyzer
+  11 and 25, sokoban-strips 27), 8 lost (no-mystery 6, 7, 16, agricola
+  3, termes 5, 14, 20, recharging-robots 2): each of the eight is a cell
+  the symbolic search proved in 8.6 to 13.3 s, past a 6 s slice, and the
+  A* does not prove at all. The slice is a trade, not a dominance.
+- *What it costs:* on the cells `exact`, `b25` and `b10` all prove,
+  3,054 s, 3,842 s and 2,734 s. The tenth is cheaper than the A* with
+  iPDB alone; the quarter's doubling is gone.
+- *Standing:* the four proof boards are read whole, which is what the
+  default waited for. `b10` is 727 for the shipped 626 with nothing
+  `base` proves lost on the 1,192. What a default still owes: (1) the
+  cover fixes (`FF_INV=all`) are read by every consumer of the mutex
+  groups, satisficing included, so they are switched for the optimal
+  route only, not globally; (2) the share is a share of a wall, and a
+  run with no wall has none -- the symbolic search then needs a bound
+  of its own before the A* gets its turn; (3) the defaulted binary is
+  read as `base` against this table before it is called done.
+
+Open after the default: the eight cells between a tenth and a quarter (a
+slice that grows while the search is still closing layers); snake under
+the order; tidybot under the merging.
 
 **Kill for the lane:** V.0 finds no cover gain on the unsolved opt cells
 → V.1 and V.2 do not open, and the optimal half is recorded as needing a
