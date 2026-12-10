@@ -963,8 +963,30 @@ run merged and apart. By hand, both ends, 60 s, every cost the same:
 | tidybot 5 | 20.4 s | 6.2 s | 81 for 2,314 |
 
 Woodworking is the first cell of the domain the symbolic search has
-proven. Tidybot is a loss, three times over. Being read: `sym-merge.tsv`,
-the `lane` arm on the 480 against `b25`'s 277.
+proven. Tidybot is a loss, three times over.
+
+**V.2, the merging, READ 2026-12-09 and a WIN at a tenth**
+(`sym-merge.tsv`, the 480):
+
+| arm | proven | before the merging | gained | lost | against `exact` (238) |
+|---|---|---|---|---|---|
+| `b10` (a tenth) | 276 | 272 | 4 | 0 | +39, -1 (snake 2) |
+| `lane` (a quarter) | 276 | 277 | 2 | 3 | +42, -4 |
+
+- No cost disagreement. `b10` gains three large openstacks cells and a
+  petri-net cell and loses nothing; on the cells it and `exact` both
+  prove it takes 1,456 s for 2,193. 180 of its 276 are the symbolic
+  search's.
+- The quarter gains floor-tile 5 and 6 on the tenth and pays for them
+  with genome-edit 11 and 13 and quantum-layout 4, which the A* needs
+  the time for. Woodworking does not move on the board: the A* has
+  those cells already.
+- *Standing:* the lane's configuration is now `b10` -- both ends, mutex
+  groups, the order, the merging, **a tenth** of the wall, then the A*
+  with iPDB: the same count as the quarter at well under half the slice,
+  which is the answer to what the boards-whole read said it cost. Being
+  read on the other 1,192 cells (`boards-rest-b10.tsv`) before any
+  default moves.
  Open, in order: what an undone step really
   costs; relations merged across written-variable sets; snake under the
   order.

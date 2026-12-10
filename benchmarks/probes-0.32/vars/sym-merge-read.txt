@@ -1,0 +1,7 @@
+
+480 cells read
+  b10   proven 276
+  lane  proven 276
+  lane against b10: gained 3, lost 3
+     floor-tile-sequential-optimal +2, data-network-sequential-optimal +1, quantum-layout-optimal -1, genome-edit-distances-sequential-optimal -2
+  cost disagreements between arms (a soundness failure): 0
