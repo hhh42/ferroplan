@@ -449,6 +449,10 @@ fn optimal_notes_carry_the_orbit_receipt() {
         mode: ferroplan::Mode::Optimal,
         ..Default::default()
     };
+    // The receipt is the A*'s: from 0.32 the symbolic search runs ahead
+    // of it and proves the snack without one, so the 0.31 route is asked
+    // for. Process-wide, and read by the optimal route alone.
+    std::env::set_var("FF_OPT_LANE_V", "0");
     let sol = ferroplan::solve(SNACK_DOM, SNACK_PRB, &opts).unwrap();
     assert!(sol.solved, "{:?}", sol.notes);
     let line = sol

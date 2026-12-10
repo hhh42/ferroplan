@@ -950,14 +950,52 @@ fn solve_optimal(
     // its node budget or the wall, and a stop is a note: the A* below
     // runs on whatever wall is left. Ahead of the pattern databases too,
     // so a shared wall is not spent on a build the proof did not need.
-    // Off by default until it is read.
-    let sym_mode = std::env::var("FF_OPT_SYM")
-        .ok()
-        .map(|v| v.trim().to_ascii_lowercase())
-        .filter(|v| v == "1" || v == "fw" || v == "bw");
+    //
+    // ON BY DEFAULT from 2026-12-10 (the boards whole, read with a tenth
+    // of the wall: 727 of the cover's 1,672 optimal cells for the 626 of
+    // the planner as it shipped, no cost disagreement) -- the lane's
+    // configuration is the default of this route: the symbolic search
+    // from both ends in a tenth of the wall, then the A* under the iPDB
+    // collection, both over the cover with its fixes and its
+    // exactly-one marks. `FF_OPT_LANE_V=0` is the route as it shipped in
+    // 0.31; each switch below still overrides its own part. A compiled
+    // constraint keeps the 0.31 route unless a switch asks otherwise.
+    let lane_v = !constrained && !std::env::var("FF_OPT_LANE_V").is_ok_and(|v| v.trim() == "0");
+    let lane_var = |key: &str, default: &str| {
+        std::env::var(key)
+            .ok()
+            .or_else(|| lane_v.then(|| default.to_string()))
+            .map(|v| v.trim().to_ascii_lowercase())
+    };
+    // The cover of this route: the fixes and the exactly-one marks are
+    // the lane's unless the environment names them (`FF_INV`,
+    // `FF_INV_<NAME>`, `FF_PDB_EXACT`). Named here, not switched in the
+    // environment: the satisficing consumers of the mutex groups are not
+    // part of what was read.
+    let lane_cover = || {
+        let named = std::env::var("FF_INV").is_ok();
+        let all = lane_v && !named;
+        let opts = if all {
+            crate::invariants::InvOpts::all()
+        } else {
+            crate::invariants::InvOpts::from_env()
+        };
+        let groups = crate::invariants::synthesize_with(domain, &task, opts);
+        let trim = all || crate::invariants::inv_flag("TRIM");
+        let mut vars = crate::vars::Variables::from_groups_with(task.n_facts, &groups, trim);
+        let exact = match std::env::var("FF_PDB_EXACT") {
+            Ok(v) => v != "0",
+            Err(_) => lane_v,
+        };
+        if exact {
+            vars.mark_exact(&task);
+        }
+        (groups, vars)
+    };
+    let sym_mode = lane_var("FF_OPT_SYM", "1").filter(|v| v == "1" || v == "fw" || v == "bw");
     if let (Some(mode), false) = (sym_mode, constrained) {
         let t0 = crate::clock::Clock::now();
-        let vars = crate::vars::Variables::from_task(domain, &task);
+        let (sym_groups, vars) = lane_cover();
         match crate::optimal::op_costs(&task, cf) {
             Err(why) => pdb_notes.push(format!("symbolic: not run ({why})")),
             Ok(costs) => {
@@ -988,22 +1026,34 @@ fn solve_optimal(
                     {
                         Vec::new()
                     } else {
-                        crate::invariants::synthesize(domain, &task)
+                        sym_groups
                     },
                     out_of_time: {
                         // `FF_OPT_SYM_SHARE=<0..1>`: the share of the wall
                         // left that the symbolic search may take before
-                        // it hands over to the A* (1, the whole of it,
-                        // until a share is read).
+                        // it hands over to the A* (a tenth, as read; 1
+                        // is the whole of it). A run with no wall has no
+                        // share to take: there the search stops after
+                        // `FF_OPT_SYM_SECS` seconds (60; not read -- the
+                        // boards all run under a wall), so the A* is
+                        // not kept waiting on a search that is not
+                        // closing.
                         let share = std::env::var("FF_OPT_SYM_SHARE")
                             .ok()
                             .and_then(|v| v.trim().parse::<f64>().ok())
                             .filter(|s| *s > 0.0 && *s <= 1.0)
-                            .unwrap_or(1.0);
+                            .unwrap_or(0.1);
                         let floor = crate::search::wall_remaining_secs()
                             .map_or(0.5, |r| (r * (1.0 - share)).max(0.5));
-                        std::rc::Rc::new(move || {
-                            crate::search::wall_remaining_secs().is_some_and(|r| r <= floor)
+                        let own = std::env::var("FF_OPT_SYM_SECS")
+                            .ok()
+                            .and_then(|v| v.trim().parse::<f64>().ok())
+                            .filter(|s| *s > 0.0)
+                            .unwrap_or(60.0);
+                        let started = crate::clock::Clock::now();
+                        std::rc::Rc::new(move || match crate::search::wall_remaining_secs() {
+                            Some(r) => r <= floor,
+                            None => started.elapsed_secs() >= own,
                         })
                     },
                 };
@@ -1069,12 +1119,10 @@ fn solve_optimal(
     // `FF_OPT_PDB_TOTAL` the collection's, 2^22). Either is built once
     // here under a quarter of the remaining wall and installed for every
     // engine of the ladder below. A refusal is a note and nothing else --
-    // the A* runs on LM-cut as before. Off by default until the proof
-    // boards price it.
-    let pdb_mode = std::env::var("FF_OPT_PDB")
-        .ok()
-        .map(|v| v.trim().to_ascii_lowercase())
-        .filter(|v| v == "1" || v == "ipdb");
+    // the A* runs on LM-cut as before. The iPDB collection is the default
+    // with the lane (above); `FF_OPT_PDB=0` is LM-cut alone. With no wall
+    // the build has 15 s, what it had under the boards' 60.
+    let pdb_mode = lane_var("FF_OPT_PDB", "ipdb").filter(|v| v == "1" || v == "ipdb");
     let _pdb_guard = if let Some(mode) = pdb_mode {
         let env_usize = |k: &str| {
             std::env::var(k)
@@ -1084,12 +1132,14 @@ fn solve_optimal(
         };
         let cap =
             env_usize("FF_OPT_PDB_CAP").unwrap_or(if mode == "ipdb" { 1 << 16 } else { 1 << 20 });
-        let vars = std::sync::Arc::new(crate::vars::Variables::from_task(domain, &task));
+        let vars = std::sync::Arc::new(lane_cover().1);
         let limits = crate::pdb::Limits {
             max_states: cap,
             max_edges: cap.saturating_mul(32),
-            deadline: crate::search::wall_remaining_secs()
-                .map(|rem| (crate::clock::Clock::now(), 0.25 * rem)),
+            deadline: Some((
+                crate::clock::Clock::now(),
+                crate::search::wall_remaining_secs().map_or(15.0, |rem| 0.25 * rem),
+            )),
         };
         let costs = crate::optimal::op_costs(&task, cf).map_err(|e| format!("costs: {e}"));
         let built: Result<(crate::pdb::Collection, String), String> = if mode == "ipdb" {

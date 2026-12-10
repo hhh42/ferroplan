@@ -1023,6 +1023,31 @@ proven. Tidybot is a loss, three times over.
   of its own before the A* gets its turn; (3) the defaulted binary is
   read as `base` against this table before it is called done.
 
+**V.2, THE DEFAULT, BUILT 2026-12-10.** The optimal route runs the
+lane's configuration unless told otherwise: the symbolic search from
+both ends in a tenth of the wall, then the A* under the iPDB collection,
+over the cover with its fixes and exactly-one marks. `FF_OPT_LANE_V=0`
+is the route as 0.31 shipped it; `FF_OPT_SYM`, `FF_OPT_SYM_SHARE`,
+`FF_OPT_PDB`, `FF_INV`, `FF_PDB_EXACT` each still override their part.
+- *Scoped:* the cover fixes are named inside `solve_optimal`, not
+  switched in the environment -- no satisficing consumer of the mutex
+  groups sees them. A task with a compiled constraint keeps the 0.31
+  route (the symbolic search is out of scope there and the iPDB
+  collection was not read on one).
+- *No wall:* the symbolic search stops after 60 s (`FF_OPT_SYM_SECS`)
+  and the iPDB build has 15 s. Neither number is read: every board runs
+  under a wall.
+- *By hand:* the defaulted binary against the read's (`v2f` with the
+  switches) on elevator-strips 23, openstacks-strips 26, termes 5,
+  child-snack 3: the same verdicts and costs, the same layers;
+  `FF_OPT_LANE_V=0` on elevator-strips 23 is unproven as `base` was.
+- *The suite:* 517 pass. Three fixtures pin the A* ladder's own shape
+  (`inc_lmcut`, `opt_wall`, the orbit receipt) and now ask for the 0.31
+  route by name; nothing else moved.
+- *Owed:* the defaulted binary read as `base` over the 1,672
+  (`default-480.tsv`, `default-rest.tsv`) against the table above --
+  running.
+
 Open after the default: the eight cells between a tenth and a quarter (a
 slice that grows while the search is still closing layers); snake under
 the order; tidybot under the merging.

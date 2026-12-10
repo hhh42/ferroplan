@@ -68,7 +68,10 @@ fn run_child(scenario: &str) -> (String, String) {
     ])
     .env("INC_LMCUT_CHILD", scenario)
     .env("FF_TIME_LIMIT", "30")
-    .env("FF_WALL_DEBUG", "1");
+    .env("FF_WALL_DEBUG", "1")
+    // The A* ladder is what this pins: the 0.31 route, without the
+    // symbolic search and the pattern databases 0.32 puts ahead of it.
+    .env("FF_OPT_LANE_V", "0");
     match scenario {
         // The round-1/round-2 shape: sprint (cap 75) and probe (cap
         // 150) node-cap deterministically, h^max resume + refill cap at

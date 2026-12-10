@@ -140,7 +140,10 @@ fn run_child(scenario: &str) -> (String, String, f64) {
     cmd.args(["--exact", "opt_ladder_spends_the_wall", "--nocapture"])
         .env("OPT_WALL_CHILD", scenario)
         .env("FF_TIME_LIMIT", "5")
-        .env("FF_WALL_DEBUG", "1");
+        .env("FF_WALL_DEBUG", "1")
+        // The A* ladder is what this pins: the 0.31 route, without the
+        // symbolic search and the pattern databases 0.32 puts ahead.
+        .env("FF_OPT_LANE_V", "0");
     match scenario {
         "default" | "gate-b" | "margin-b" => {}
         "no-sprint" => {

@@ -35,8 +35,13 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+# From 2026-12-10 the optimal route's default IS `b10` (FF_OPT_LANE_V=0 is the 0.31
+# route): on a binary from then on `base` reads the default, `v031` the route as it
+# shipped, and an older arm means what it meant only with its missing switches named
+# (FF_OPT_SYM=0, FF_OPT_PDB=0, FF_OPT_SYM_SHARE=1, FF_INV=0, FF_PDB_EXACT=0).
 ALL_ARMS = [
     ("base", {}),
+    ("v031", {"FF_OPT_LANE_V": "0"}),
     ("ipdb", {"FF_OPT_PDB": "ipdb"}),
     ("inv", {"FF_OPT_PDB": "ipdb", "FF_INV": "all"}),
     ("exact", {"FF_OPT_PDB": "ipdb", "FF_INV": "all", "FF_PDB_EXACT": "1"}),
