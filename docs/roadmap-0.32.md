@@ -1120,6 +1120,11 @@ none promised:
   **Owed: the matrix night for `lama` with `FF_LAMA_TYPE=1` as a
   candidate rung, on a quiet box** -- unique solves against the
   standing eight decide it.
+  **The night, launched 2026-12-10 17:25** (`lane-s/run-matrix-lamatype.sh`,
+  `matrix32-lamatype`: `FF_RUNG_ONLY=lamatype` -- the hatch's name for
+  LAMA with the queue at 16 a round -- on the matrix's 1,008 rows, engine
+  `de7e3a72801b` frozen, under the supervisor, which waits for the box).
+  Read with `matrix-read.py --candidate lamatype`. The rb night took 29 h.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
