@@ -1777,6 +1777,9 @@ pub enum Rung {
     Lama,
     /// LAMA with BFWS(f6)'s novelty-first key (0.31 Lane B).
     LamaNov,
+    /// LAMA with the type-based queue, 16 a round (0.32 Lane S);
+    /// matrix-hatch only until its night is read.
+    LamaType,
     /// The partitioned h-free driver, BFWS(f5) (0.22 Phase 5B).
     Driver,
     /// The driver with R refresh and forgetting (0.31 Lane B).
@@ -1799,6 +1802,7 @@ impl Rung {
             "novlight" | "novelty-light" => Rung::Novlight,
             "lama" => Rung::Lama,
             "lamanov" => Rung::LamaNov,
+            "lamatype" => Rung::LamaType,
             "driver" | "novelty-driver" => Rung::Driver,
             "driverx" => Rung::DriverX,
             "front" => Rung::Front,
@@ -1815,6 +1819,7 @@ impl Rung {
             Rung::Novlight => "novelty-light",
             Rung::Lama => "LAMA",
             Rung::LamaNov => "LAMA-novelty",
+            Rung::LamaType => "LAMA-typed",
             Rung::Driver => "novelty-driver",
             Rung::DriverX => "novelty-driverx",
             Rung::Front => "novelty-front",
@@ -1841,6 +1846,9 @@ pub(crate) fn run_rung(
         Rung::Lama => crate::lama::search(task, threads, cfg.max_eval, forbidden, None),
         Rung::LamaNov => {
             crate::lama::search_cfg(task, threads, cfg.max_eval, forbidden, None, true)
+        }
+        Rung::LamaType => {
+            crate::lama::search_typed(task, threads, cfg.max_eval, forbidden, None, 16)
         }
         Rung::Driver => crate::novelty::search_driver(
             task,

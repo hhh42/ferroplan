@@ -182,6 +182,44 @@ pub fn search_cfg(
         len_anytime,
         slice,
         novelty,
+        type_batch_env(),
+    )
+}
+
+/// `FF_LAMA_TYPE`: the type-based queue's pops a round (0, off, unless
+/// set; `1` is 16).
+fn type_batch_env() -> usize {
+    std::env::var("FF_LAMA_TYPE")
+        .ok()
+        .and_then(|v| v.trim().parse::<usize>().ok())
+        .map_or(0, |n| if n == 1 { 16 } else { n })
+}
+
+/// [`search`] with the TYPE-BASED QUEUE ([`TypeQueue`]) popping
+/// `type_batch` entries a round -- the matrix hatch's `lamatype` rung
+/// (0.32 Lane S), whatever `FF_LAMA_TYPE` says.
+pub fn search_typed(
+    task: &PackedTask,
+    threads: usize,
+    max_eval: usize,
+    forbidden: &[bool],
+    slice: Option<(crate::clock::Clock, f64)>,
+    type_batch: usize,
+) -> Option<(Vec<usize>, usize)> {
+    let init = task.initial();
+    let len_anytime = std::env::var("FF_LEN_ANYTIME").is_ok();
+    search_subgoal_inner(
+        task,
+        &init,
+        &task.goal_pos,
+        &task.goal_num,
+        threads,
+        max_eval,
+        forbidden,
+        len_anytime,
+        slice,
+        false,
+        type_batch,
     )
 }
 
@@ -212,6 +250,7 @@ pub fn search_subgoal(
         len_anytime,
         slice,
         false,
+        type_batch_env(),
     )
 }
 
@@ -227,6 +266,7 @@ fn search_subgoal_inner(
     len_anytime: bool,
     slice: Option<(crate::clock::Clock, f64)>,
     novelty: bool,
+    type_batch: usize,
 ) -> Option<(Vec<usize>, usize)> {
     let lms = crate::landmarks::landmarks_for(task, start, goal_pos);
     // THE RED-BLACK h (0.31 Lane D, `FF_RB=1`, `redblack.rs`): when the
@@ -306,11 +346,7 @@ fn search_subgoal_inner(
     let mut keys: FxHashMap<u128, u32> = FxHashMap::default();
     keys.insert(task.state_key_hash128(&init, None), 0);
     // The type-based queue and the depths its types read (both empty and
-    // untouched unless `FF_LAMA_TYPE` asks).
-    let type_batch = std::env::var("FF_LAMA_TYPE")
-        .ok()
-        .and_then(|v| v.trim().parse::<usize>().ok())
-        .map_or(0, |n| if n == 1 { 16 } else { n });
+    // untouched unless `type_batch` asks).
     let mut types = TypeQueue::new();
     let mut depth: Vec<u32> = if type_batch > 0 { vec![0] } else { Vec::new() };
     let mut type_pops = 0usize;
