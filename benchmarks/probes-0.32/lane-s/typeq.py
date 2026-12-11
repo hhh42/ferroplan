@@ -20,8 +20,10 @@ VARIANTS = [
 LABELS = ["3", "8", "13", "18"]
 ARMS = [("lama", {}), ("t16", {"FF_LAMA_TYPE": "16"}), ("t64", {"FF_LAMA_TYPE": "64"})]
 
-def run(ff, dom, prb, env, wall):
-    e = dict(os.environ, FF_TIME_LIMIT=str(wall), FF_MEM_BUDGET_GB="6", FF_RUNG_ONLY="lama", **env)
+def run(ff, dom, prb, env, wall, rung="lama"):
+    e = dict(os.environ, FF_TIME_LIMIT=str(wall), FF_MEM_BUDGET_GB="6", **env)
+    if rung:
+        e["FF_RUNG_ONLY"] = rung
     t = time.time()
     try:
         out = subprocess.run([ff, "-o", dom, "-f", prb, "--threads", "1", "--json"], env=e,

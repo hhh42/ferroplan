@@ -13,11 +13,13 @@ import typeq
 ap = argparse.ArgumentParser()
 ap.add_argument("--ff", required=True); ap.add_argument("--corpus", required=True)
 ap.add_argument("--out", required=True); ap.add_argument("--wall", type=int, default=60)
+ap.add_argument("--ladder", action="store_true", help="the whole ladder, not the LAMA rung alone")
+ap.add_argument("--cells", default="lamatype-cells.txt")
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 with open(a.out, "w") as f:
     f.write("night\tvariant\tlabel\t" + "\t".join(f"{n}.{c}" for n in ("lama", "t16") for c in ("solved", "secs", "length", "evaluated")) + "\n")
-    for line in open(os.path.join(here, "lamatype-cells.txt")):
+    for line in open(os.path.join(here, a.cells)):
         kind, v, lab = line.rstrip("\n").split("\t")
         ds = sorted(glob.glob(os.path.join(a.corpus, "*", "domains", v)))
         if not ds:
@@ -29,5 +31,5 @@ with open(a.out, "w") as f:
             dom = os.path.join(d, "domains", f"domain-{lab}.pddl")
         row = [kind, v, lab]
         for env in ({}, {"FF_LAMA_TYPE": "16"}):
-            row += typeq.run(a.ff, dom, prb, env, a.wall)
+            row += typeq.run(a.ff, dom, prb, env, a.wall, None if a.ladder else "lama")
         f.write("\t".join(row) + "\n"); f.flush()

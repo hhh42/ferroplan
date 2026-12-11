@@ -1153,6 +1153,24 @@ none promised:
   it has earned a place. Which place -- on by default in the LAMA slot,
   or a rung of its own -- is the ladder's question and is read on the
   gate, not here. The floor-tile pair is the loss to look at first.
+  **In the ladder, a first look 2026-12-11** (`attrib.py --ladder` on
+  the 49 cells where the two arms differed, `queue-cells.txt` ->
+  `ladder-queue.tsv`; the default ladder plain and with
+  `FF_LAMA_TYPE=16`, one thread, 60 s): the plain ladder already solves
+  37 of them by another rung. With the queue in its LAMA slot it solves
+  **6 more** (cave-diving 1 and city-car 8 and 11, each on both tracks,
+  cave-diving in 4 s for 59) and **loses none** -- the four the rung
+  lost alone (floor-tile 4 and 6, settlers 13 solved either way;
+  ricochet-robots 11 by neither). Six stay unsolved in both: city-car 15
+  twice and ricochet-robots 3, 8, 13, which the typed rung reaches alone
+  with the whole wall and the slot's share does not, and ricochet 11.
+  37 cells both solve: 587 s typed for 644. Not a gate: 49 cells chosen
+  because the queue moved them. **Owed and launched 2026-12-11 10:58:
+  the ladder A/B on the matrix's 1,008 rows, one engine**
+  (`lane-s/run-ladder-typed.sh`: `ladder32-typed` with
+  `FF_LAMA_TYPE=16`, then `ladder32-plain`, engine `de7e3a72801b`,
+  under the supervisor). It decides the default; the cells lost outside
+  these 49 are what it is for.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
