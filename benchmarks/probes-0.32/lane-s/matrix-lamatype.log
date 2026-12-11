@@ -1,0 +1,1285 @@
+=== matrix32-lamatype start 2026-12-10 17:17:52 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-de7e3a72801b
+engine  ff 0.31.0 [8a5618f2b26c]
+reap    26 child(ren) recorded by an earlier run
+        12089 already gone
+        14713 already gone
+        17284 already gone
+        19751 already gone
+        22218 already gone
+        24726 already gone
+        27201 already gone
+        29646 already gone
+        32096 already gone
+        34545 already gone
+        37011 already gone
+        39461 already gone
+        41951 already gone
+        44426 already gone
+        46916 already gone
+        49441 already gone
+        51883 already gone
+        54331 already gone
+        56766 already gone
+        66409 already gone
+        75904 already gone
+        78277 already gone
+        80688 already gone
+        83075 already gone
+        85440 already gone
+        94945 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  calibration waits: foreign load 285% (com.apple.Virtualization.VirtualMachine 175%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 124% (spotlightknowledged 98%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 244% (corespotlightd 140%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 155% (spotlightknowledged 93%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 117% (spotlightknowledged 100%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 128% (spotlightknowledged 98%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 114% (spotlightknowledged 98%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 122% (spotlightknowledged 98%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 169% (spotlightknowledged 94%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 174% (spotlightknowledged 99%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 123% (spotlightknowledged 100%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 128% (spotlightknowledged 98%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 147% (spotlightknowledged 99%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 104% (spotlightknowledged 86%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 117% (spotlightknowledged 100%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 113% (spotlightknowledged 85%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 131% (spotlightknowledged 99%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 123% (spotlightknowledged 99%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 151% (spotlightknowledged 95%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 199% (spotlightknowledged 93%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 191% (com.apple.Virtualization.VirtualMachine 125%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 236% (spotlightknowledged 74%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 258% (com.apple.Virtualization.VirtualMachine 90%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 176% (spotlightknowledged 88%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 341% (mediaanalysisd 174%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 294% (mediaanalysisd 180%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 328% (mediaanalysisd 206%) -- a baseline taken beside it would be a lenient night
+canary  calibration waits: foreign load 301% (mediaanalysisd 212%) -- a baseline taken beside it would be a lenient night
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.485 s (median of 5 runs, no history yet); read every 1200 s, slow above 1.15x
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-agile,ipc2014-sat,ipc2018-sat,ipc2023-sat,ipc5-prop,ipc67-results; 936 listed row(s); env FF_RUNG_ONLY=lamatype -- 1008 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/matrix32-lamatype/0.31.0-8a5618f2b26c
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 6 board(s) outstanding
+   ipc5-prop              packed: 134 wide x10 (14.5 GB budget), 8 narrow, 14 solo
+!! width - -> 9 (full, idle 7928s, foreign 27%)
+!! throttle full -> polite (Foreign(404.09999999999997))
+!! width 9 -> 5 (polite, idle 7948s, foreign 404%)
+!! width 5 -> 6 (polite, idle 7988s, foreign 400%)
+!! width 6 -> 7 (polite, idle 8008s, foreign 295%)
+!! width 7 -> 6 (polite, idle 8028s, foreign 311%)
+!! width 6 -> 8 (polite, idle 8068s, foreign 184%)
+!! width 8 -> 6 (polite, idle 8088s, foreign 311%)
+!! width 6 -> 7 (polite, idle 8148s, foreign 213%)
+!! width 7 -> 8 (polite, idle 8188s, foreign 172%)
+!! width 8 -> 6 (polite, idle 8208s, foreign 302%)
+!! width 6 -> 7 (polite, idle 8228s, foreign 217%)
+!! width 7 -> 8 (polite, idle 8308s, foreign 113%)
+!! width 8 -> 6 (polite, idle 8408s, foreign 323%)
+!! width 6 -> 7 (polite, idle 8428s, foreign 204%)
+!! width 7 -> 8 (polite, idle 8888s, foreign 122%)
+!! width 8 -> 6 (polite, idle 8908s, foreign 313%)
+!! width 6 -> 8 (polite, idle 8928s, foreign 121%)
+!! width 8 -> 9 (polite, idle 9129s, foreign 20%)
+!! width 9 -> 8 (polite, idle 9148s, foreign 108%)
+!! width 8 -> 6 (polite, idle 9228s, foreign 336%)
+!! width 6 -> 8 (polite, idle 9248s, foreign 118%)
+!! width 8 -> 6 (polite, idle 9428s, foreign 353%)
+!! width 6 -> 7 (polite, idle 9448s, foreign 222%)
+!! width 7 -> 6 (polite, idle 9468s, foreign 363%)
+!! width 6 -> 5 (polite, idle 9488s, foreign 426%)
+!! width 5 -> 7 (polite, idle 9508s, foreign 207%)
+!! width 7 -> 6 (polite, idle 9668s, foreign 307%)
+!! width 6 -> 7 (polite, idle 9688s, foreign 269%)
+!! width 7 -> 8 (polite, idle 9708s, foreign 135%)
+!! width 8 -> 7 (polite, idle 9728s, foreign 206%)
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.21x its baseline -- the box is slow
+!! width 7 -> 8 (polite, idle 9788s, foreign 165%)
+!! width 8 -> 5 (polite, idle 9868s, foreign 434%)
+!! width 5 -> 8 (polite, idle 9888s, foreign 110%)
+   ipc5-prop              verdicts: packed 32, rho 13, solved 124, suspect 18, thermal 1
+   ipc5-prop              banked  137   156 -> 19
+   ipc2018-sat            packed: 47 wide x10 (14.5 GB budget), 3 narrow, 94 solo
+!! width 8 -> 6 (polite, idle 10468s, foreign 393%)
+!! width 6 -> 5 (polite, idle 10488s, foreign 470%)
+!! width 5 -> 7 (polite, idle 10508s, foreign 225%)
+!! width 7 -> 5 (polite, idle 10568s, foreign 419%)
+!! width 5 -> 4 (polite, idle 10588s, foreign 567%)
+!! width 4 -> 6 (polite, idle 10608s, foreign 309%)
+!! width 6 -> 7 (polite, idle 10628s, foreign 218%)
+!! width 7 -> 6 (polite, idle 10648s, foreign 330%)
+!! width 6 -> 7 (polite, idle 10688s, foreign 217%)
+!! width 7 -> 8 (polite, idle 10728s, foreign 108%)
+!! width 8 -> 7 (polite, idle 10788s, foreign 272%)
+!! width 7 -> 8 (polite, idle 10808s, foreign 108%)
+!! width 8 -> 7 (polite, idle 10828s, foreign 230%)
+!! width 7 -> 6 (polite, idle 10868s, foreign 375%)
+!! width 6 -> 7 (polite, idle 10888s, foreign 226%)
+!! width 7 -> 8 (polite, idle 11008s, foreign 128%)
+!! width 8 -> 7 (polite, idle 11408s, foreign 290%)
+!! width 7 -> 8 (polite, idle 11428s, foreign 157%)
+!! width 8 -> 7 (polite, idle 11608s, foreign 216%)
+!! width 7 -> 8 (polite, idle 11628s, foreign 113%)
+!! width 8 -> 6 (polite, idle 12028s, foreign 347%)
+!! width 6 -> 8 (polite, idle 12048s, foreign 107%)
+!! width 8 -> 7 (polite, idle 12528s, foreign 234%)
+!! width 7 -> 8 (polite, idle 12548s, foreign 117%)
+!! width 8 -> 7 (polite, idle 12648s, foreign 262%)
+!! width 7 -> 8 (polite, idle 12668s, foreign 122%)
+!! width 8 -> 7 (polite, idle 12708s, foreign 242%)
+!! width 7 -> 8 (polite, idle 12728s, foreign 125%)
+!! width 8 -> 7 (polite, idle 12748s, foreign 207%)
+!! width 7 -> 8 (polite, idle 12768s, foreign 112%)
+!! width 8 -> 7 (polite, idle 12948s, foreign 200%)
+!! width 7 -> 8 (polite, idle 12968s, foreign 122%)
+!! throttle polite -> suspended (MemoryPressure(11643.25))
+!! width 8 -> 0 (suspended, idle 13068s, foreign 151%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 13148s, foreign 43%)
+!! width 9 -> 8 (polite, idle 13188s, foreign 118%)
+!! width 8 -> 9 (polite, idle 13208s, foreign 32%)
+!! width 9 -> 8 (polite, idle 13248s, foreign 121%)
+!! width 8 -> 6 (polite, idle 13268s, foreign 351%)
+!! width 6 -> 8 (polite, idle 13288s, foreign 178%)
+!! throttle polite -> suspended (MemoryPressure(21271.12))
+!! width 8 -> 0 (suspended, idle 13308s, foreign 205%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 13408s, foreign 41%)
+!! width 9 -> 8 (polite, idle 13428s, foreign 124%)
+!! width 8 -> 7 (polite, idle 13568s, foreign 280%)
+!! width 7 -> 8 (polite, idle 13588s, foreign 118%)
+!! width 8 -> 7 (polite, idle 13668s, foreign 205%)
+!! width 7 -> 8 (polite, idle 13688s, foreign 116%)
+!! width 8 -> 9 (polite, idle 14248s, foreign 89%)
+!! width 9 -> 8 (polite, idle 14268s, foreign 107%)
+!! width 8 -> 9 (polite, idle 14548s, foreign 14%)
+!! width 9 -> 8 (polite, idle 14568s, foreign 113%)
+!! width 8 -> 7 (polite, idle 15088s, foreign 215%)
+!! width 7 -> 8 (polite, idle 15108s, foreign 107%)
+!! width 8 -> 7 (polite, idle 15728s, foreign 234%)
+!! width 7 -> 8 (polite, idle 15748s, foreign 170%)
+   ipc2018-sat            verdicts: contended 6, packed 10, rho 59, solved 63, starved 1, suspect 12, swap 3
+   ipc2018-sat            banked  122   144 -> 22
+   ipc2014-sat            packed: 89 wide x10 (14.5 GB budget), 4 narrow, 75 solo
+!! width 8 -> 7 (polite, idle 16228s, foreign 213%)
+!! width 7 -> 5 (polite, idle 16248s, foreign 500%)
+!! width 5 -> 4 (polite, idle 16288s, foreign 518%)
+!! width 4 -> 5 (polite, idle 16308s, foreign 480%)
+!! width 5 -> 7 (polite, idle 16328s, foreign 215%)
+!! width 7 -> 6 (polite, idle 16368s, foreign 302%)
+!! width 6 -> 4 (polite, idle 16408s, foreign 508%)
+!! width 4 -> 6 (polite, idle 16428s, foreign 393%)
+!! width 6 -> 5 (polite, idle 16448s, foreign 408%)
+!! width 5 -> 6 (polite, idle 16488s, foreign 399%)
+!! width 6 -> 5 (polite, idle 16508s, foreign 488%)
+!! width 5 -> 4 (polite, idle 16528s, foreign 506%)
+!! width 4 -> 5 (polite, idle 16548s, foreign 500%)
+!! width 5 -> 6 (polite, idle 16568s, foreign 400%)
+!! width 6 -> 5 (polite, idle 16588s, foreign 405%)
+!! width 5 -> 6 (polite, idle 16628s, foreign 309%)
+!! width 6 -> 8 (polite, idle 16648s, foreign 112%)
+!! width 8 -> 7 (polite, idle 16708s, foreign 207%)
+!! width 7 -> 9 (polite, idle 16768s, foreign 99%)
+!! width 9 -> 8 (polite, idle 16788s, foreign 113%)
+!! width 8 -> 7 (polite, idle 16888s, foreign 208%)
+!! width 7 -> 8 (polite, idle 17368s, foreign 108%)
+!! width 8 -> 7 (polite, idle 17588s, foreign 293%)
+!! width 7 -> 8 (polite, idle 17608s, foreign 108%)
+!! width 8 -> 7 (polite, idle 17808s, foreign 200%)
+!! width 7 -> 8 (polite, idle 17828s, foreign 118%)
+!! width 8 -> 9 (polite, idle 18048s, foreign 90%)
+!! width 9 -> 8 (polite, idle 18068s, foreign 116%)
+!! width 8 -> 9 (polite, idle 19668s, foreign 62%)
+!! width 9 -> 8 (polite, idle 19688s, foreign 118%)
+!! width 8 -> 9 (polite, idle 19969s, foreign 22%)
+!! width 9 -> 8 (polite, idle 19988s, foreign 115%)
+!! width 8 -> 7 (polite, idle 20208s, foreign 277%)
+!! width 7 -> 8 (polite, idle 20228s, foreign 116%)
+!! width 8 -> 7 (polite, idle 20388s, foreign 204%)
+!! width 7 -> 8 (polite, idle 20408s, foreign 122%)
+!! width 8 -> 7 (polite, quiet hours, idle 21188s, foreign 251%)
+!! width 7 -> 8 (polite, quiet hours, idle 21208s, foreign 107%)
+!! width 8 -> 7 (polite, quiet hours, idle 21508s, foreign 264%)
+!! width 7 -> 8 (polite, quiet hours, idle 21528s, foreign 127%)
+!! width 8 -> 2 (polite, quiet hours, operator active 1s ago, foreign 786%)
+!! width 2 -> 7 (polite, quiet hours, operator active 2s ago, foreign 225%)
+   ipc2014-sat            verdicts: contended 9, packed 41, rho 38, solved 76, suspect 45
+   ipc2014-sat            banked  114   168 -> 54
+   ipc2014-agile          packed: 90 wide x10 (14.5 GB budget), 6 narrow, 72 solo
+!! width 7 -> 5 (polite, quiet hours, idle 417s, foreign 406%)
+!! width 5 -> 4 (polite, quiet hours, idle 457s, foreign 598%)
+!! width 4 -> 5 (polite, quiet hours, idle 477s, foreign 497%)
+!! width 5 -> 6 (polite, quiet hours, idle 497s, foreign 379%)
+!! width 6 -> 7 (polite, quiet hours, idle 617s, foreign 239%)
+!! width 7 -> 6 (polite, quiet hours, idle 637s, foreign 309%)
+!! width 6 -> 7 (polite, quiet hours, idle 677s, foreign 286%)
+!! width 7 -> 5 (polite, quiet hours, idle 697s, foreign 411%)
+!! width 5 -> 6 (polite, quiet hours, idle 717s, foreign 316%)
+!! width 6 -> 7 (polite, quiet hours, idle 737s, foreign 254%)
+!! width 7 -> 6 (polite, quiet hours, idle 757s, foreign 350%)
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.30x its baseline -- the box is slow
+!! width 6 -> 3 (polite, quiet hours, idle 817s, foreign 607%)
+!! width 3 -> 5 (polite, quiet hours, idle 877s, foreign 430%)
+!! width 5 -> 3 (polite, quiet hours, idle 897s, foreign 608%)
+!! width 3 -> 5 (polite, quiet hours, idle 957s, foreign 420%)
+!! width 5 -> 6 (polite, quiet hours, idle 977s, foreign 322%)
+!! width 6 -> 7 (polite, quiet hours, idle 1057s, foreign 226%)
+!! width 7 -> 8 (polite, quiet hours, idle 1217s, foreign 151%)
+!! width 8 -> 6 (polite, quiet hours, idle 1257s, foreign 344%)
+!! width 6 -> 7 (polite, quiet hours, idle 1277s, foreign 241%)
+!! width 7 -> 6 (polite, quiet hours, idle 1577s, foreign 332%)
+!! width 6 -> 7 (polite, quiet hours, idle 1597s, foreign 238%)
+!! width 7 -> 8 (polite, quiet hours, idle 1917s, foreign 140%)
+!! width 8 -> 9 (polite, quiet hours, idle 2437s, foreign 64%)
+!! width 9 -> 8 (polite, quiet hours, idle 2457s, foreign 139%)
+!! width 8 -> 7 (polite, quiet hours, idle 2917s, foreign 206%)
+!! width 7 -> 8 (polite, quiet hours, idle 2937s, foreign 140%)
+!! width 8 -> 7 (polite, quiet hours, idle 3257s, foreign 211%)
+!! width 7 -> 8 (polite, quiet hours, idle 3277s, foreign 148%)
+!! width 8 -> 9 (polite, quiet hours, idle 3497s, foreign 39%)
+!! width 9 -> 8 (polite, quiet hours, idle 3517s, foreign 141%)
+!! width 8 -> 7 (polite, quiet hours, idle 3617s, foreign 211%)
+!! width 7 -> 8 (polite, quiet hours, idle 3637s, foreign 115%)
+!! width 8 -> 7 (polite, quiet hours, idle 3757s, foreign 205%)
+!! width 7 -> 8 (polite, quiet hours, idle 3777s, foreign 113%)
+!! width 8 -> 7 (polite, quiet hours, idle 3997s, foreign 214%)
+!! width 7 -> 8 (polite, quiet hours, idle 4017s, foreign 126%)
+!! width 8 -> 7 (polite, quiet hours, idle 4337s, foreign 228%)
+!! width 7 -> 8 (polite, quiet hours, idle 4357s, foreign 120%)
+!! width 8 -> 6 (polite, quiet hours, idle 4597s, foreign 369%)
+!! width 6 -> 8 (polite, quiet hours, idle 4617s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 5017s, foreign 91%)
+!! width 9 -> 8 (polite, quiet hours, idle 5037s, foreign 130%)
+!! width 8 -> 9 (polite, quiet hours, idle 5077s, foreign 87%)
+!! width 9 -> 8 (polite, quiet hours, idle 5097s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 5137s, foreign 34%)
+!! width 9 -> 8 (polite, quiet hours, idle 5157s, foreign 120%)
+!! width 8 -> 9 (polite, quiet hours, idle 5197s, foreign 20%)
+!! width 9 -> 8 (polite, quiet hours, idle 5217s, foreign 120%)
+!! width 8 -> 6 (polite, quiet hours, idle 5237s, foreign 388%)
+!! width 6 -> 8 (polite, quiet hours, idle 5257s, foreign 121%)
+!! width 8 -> 7 (polite, quiet hours, idle 5537s, foreign 286%)
+!! width 7 -> 8 (polite, quiet hours, idle 5557s, foreign 114%)
+!! width 8 -> 7 (polite, quiet hours, idle 6617s, foreign 200%)
+!! width 7 -> 8 (polite, quiet hours, idle 6637s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 6677s, foreign 77%)
+!! width 9 -> 8 (polite, quiet hours, idle 6697s, foreign 108%)
+   ipc2014-agile          verdicts: contended 9, packed 53, rho 39, solved 75, suspect 45
+   ipc2014-agile          banked  114   168 -> 54
+   ipc67-results          packed: 236 wide x10 (14.5 GB budget), 11 narrow, 41 solo
+!! width 8 -> 9 (polite, quiet hours, idle 6737s, foreign 14%)
+!! width 9 -> 7 (polite, quiet hours, idle 6757s, foreign 253%)
+!! width 7 -> 5 (polite, quiet hours, idle 6777s, foreign 438%)
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.17x its baseline -- the box is slow
+!! width 5 -> 4 (polite, quiet hours, idle 6817s, foreign 550%)
+!! width 4 -> 6 (polite, quiet hours, idle 6837s, foreign 400%)
+!! width 6 -> 3 (polite, quiet hours, idle 6857s, foreign 681%)
+!! width 3 -> 6 (polite, quiet hours, idle 6877s, foreign 332%)
+!! width 6 -> 4 (polite, quiet hours, idle 6897s, foreign 545%)
+!! width 4 -> 6 (polite, quiet hours, idle 6917s, foreign 381%)
+!! width 6 -> 5 (polite, quiet hours, idle 6977s, foreign 401%)
+!! width 5 -> 6 (polite, quiet hours, idle 7037s, foreign 301%)
+!! width 6 -> 8 (polite, quiet hours, idle 7077s, foreign 111%)
+!! width 8 -> 7 (polite, quiet hours, idle 7097s, foreign 219%)
+!! width 7 -> 6 (polite, quiet hours, idle 7137s, foreign 309%)
+!! width 6 -> 8 (polite, quiet hours, idle 7237s, foreign 121%)
+!! width 8 -> 7 (polite, quiet hours, idle 7297s, foreign 249%)
+!! width 7 -> 8 (polite, quiet hours, idle 7317s, foreign 115%)
+!! width 8 -> 6 (polite, quiet hours, idle 7377s, foreign 321%)
+!! width 6 -> 5 (polite, quiet hours, idle 7397s, foreign 410%)
+!! width 5 -> 4 (polite, quiet hours, idle 7417s, foreign 533%)
+!! width 4 -> 5 (polite, quiet hours, idle 7437s, foreign 492%)
+!! width 5 -> 6 (polite, quiet hours, idle 7497s, foreign 398%)
+!! width 6 -> 3 (polite, quiet hours, idle 7517s, foreign 610%)
+!! width 3 -> 5 (polite, quiet hours, idle 7537s, foreign 493%)
+!! width 5 -> 4 (polite, quiet hours, idle 7557s, foreign 592%)
+!! width 4 -> 7 (polite, quiet hours, idle 7577s, foreign 264%)
+!! width 7 -> 6 (polite, quiet hours, idle 7597s, foreign 318%)
+!! width 6 -> 8 (polite, quiet hours, idle 7617s, foreign 114%)
+!! width 8 -> 7 (polite, quiet hours, idle 7657s, foreign 211%)
+!! width 7 -> 8 (polite, quiet hours, idle 7837s, foreign 108%)
+!! width 8 -> 7 (polite, quiet hours, idle 7857s, foreign 214%)
+!! width 7 -> 8 (polite, quiet hours, idle 8337s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 8377s, foreign 53%)
+!! width 9 -> 8 (polite, quiet hours, idle 8397s, foreign 119%)
+!! width 8 -> 9 (polite, quiet hours, idle 8437s, foreign 67%)
+!! width 9 -> 8 (polite, quiet hours, idle 8457s, foreign 120%)
+!! width 8 -> 9 (polite, quiet hours, idle 8917s, foreign 21%)
+!! width 9 -> 8 (polite, quiet hours, idle 8937s, foreign 113%)
+!! width 8 -> 7 (polite, quiet hours, idle 9557s, foreign 210%)
+!! width 7 -> 8 (polite, quiet hours, idle 9577s, foreign 113%)
+!! width 8 -> 7 (polite, quiet hours, idle 9957s, foreign 262%)
+!! width 7 -> 8 (polite, quiet hours, idle 9977s, foreign 124%)
+!! width 8 -> 7 (polite, quiet hours, idle 10017s, foreign 208%)
+!! width 7 -> 8 (polite, quiet hours, idle 10037s, foreign 133%)
+!! width 8 -> 6 (polite, quiet hours, idle 10457s, foreign 302%)
+!! width 6 -> 8 (polite, quiet hours, idle 10477s, foreign 108%)
+!! width 8 -> 7 (polite, quiet hours, idle 10897s, foreign 239%)
+!! width 7 -> 8 (polite, quiet hours, idle 10917s, foreign 113%)
+   ipc67-results          verdicts: packed 35, rho 14, solved 230, suspect 30, thermal 14
+   ipc67-results          banked  244   288 -> 44
+   ipc2023-sat            packed: 20 wide x10 (14.5 GB budget), 0 narrow, 64 solo
+!! width 8 -> 3 (polite, quiet hours, idle 11717s, foreign 630%)
+!! width 3 -> 4 (polite, quiet hours, idle 11737s, foreign 588%)
+!! width 4 -> 8 (polite, quiet hours, idle 11777s, foreign 120%)
+!! width 8 -> 7 (polite, quiet hours, idle 11797s, foreign 223%)
+!! width 7 -> 8 (polite, quiet hours, idle 11917s, foreign 120%)
+!! width 8 -> 6 (polite, quiet hours, idle 13797s, foreign 346%)
+!! width 6 -> 8 (polite, quiet hours, idle 13817s, foreign 128%)
+!! width 8 -> 9 (polite, quiet hours, idle 14097s, foreign 80%)
+!! width 9 -> 6 (polite, quiet hours, idle 14117s, foreign 327%)
+!! width 6 -> 8 (polite, quiet hours, idle 14137s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 14337s, foreign 27%)
+!! width 9 -> 8 (polite, quiet hours, idle 14357s, foreign 129%)
+!! width 8 -> 7 (polite, quiet hours, idle 14417s, foreign 207%)
+!! width 7 -> 8 (polite, quiet hours, idle 14437s, foreign 122%)
+!! width 8 -> 7 (polite, quiet hours, idle 14517s, foreign 221%)
+!! width 7 -> 8 (polite, quiet hours, idle 14537s, foreign 120%)
+!! width 8 -> 7 (polite, quiet hours, idle 14997s, foreign 250%)
+!! width 7 -> 8 (polite, quiet hours, idle 15017s, foreign 126%)
+   ipc2023-sat            verdicts: packed 8, rho 45, solved 29, suspect 8, swap 2
+   ipc2023-sat            banked   74   84 -> 10
+== pass 2 -- 6 board(s) outstanding
+   ipc2023-sat            verdicts: rho 10
+   ipc2023-sat            banked   10   10 -> 0
+   ipc5-prop              verdicts: rho 18, solved 1
+   ipc5-prop              banked   19   19 -> 0
+!! width 8 -> 7 (polite, quiet hours, idle 17657s, foreign 284%)
+!! width 7 -> 8 (polite, quiet hours, idle 17697s, foreign 117%)
+!! throttle polite -> suspended (MemoryPressure(18520.75))
+!! width 8 -> 0 (suspended, quiet hours, idle 17777s, foreign 79%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 17857s, foreign 33%)
+!! width 9 -> 8 (polite, quiet hours, idle 17897s, foreign 119%)
+   ipc2018-sat            verdicts: contended 7, rho 14, swap 1
+   ipc2018-sat            banked   14   22 -> 8
+   ipc67-results          packed: 14 wide x10 (14.5 GB budget), 0 narrow, 30 solo
+!! width 8 -> 5 (polite, quiet hours, idle 18237s, foreign 500%)
+!! width 5 -> 4 (polite, quiet hours, idle 18277s, foreign 529%)
+!! width 4 -> 5 (polite, quiet hours, idle 18297s, foreign 492%)
+!! width 5 -> 8 (polite, quiet hours, idle 18377s, foreign 120%)
+!! width 8 -> 7 (polite, quiet hours, idle 18497s, foreign 219%)
+!! width 7 -> 8 (polite, quiet hours, idle 18517s, foreign 199%)
+!! width 8 -> 7 (polite, quiet hours, idle 18717s, foreign 297%)
+!! width 7 -> 8 (polite, quiet hours, idle 18737s, foreign 122%)
+!! width 8 -> 7 (polite, quiet hours, idle 19037s, foreign 283%)
+!! width 7 -> 8 (polite, quiet hours, idle 19057s, foreign 124%)
+!! width 8 -> 6 (polite, quiet hours, idle 19197s, foreign 342%)
+!! width 6 -> 8 (polite, quiet hours, idle 19217s, foreign 183%)
+!! width 8 -> 7 (polite, quiet hours, idle 19317s, foreign 201%)
+!! width 7 -> 8 (polite, quiet hours, idle 19337s, foreign 194%)
+!! width 8 -> 7 (polite, quiet hours, idle 19357s, foreign 289%)
+!! width 7 -> 8 (polite, quiet hours, idle 19377s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 19757s, foreign 89%)
+!! width 9 -> 8 (polite, quiet hours, idle 19777s, foreign 113%)
+!! width 8 -> 7 (polite, quiet hours, idle 19877s, foreign 298%)
+!! width 7 -> 8 (polite, quiet hours, idle 19897s, foreign 119%)
+!! width 8 -> 9 (polite, quiet hours, idle 20058s, foreign 26%)
+   ipc67-results          verdicts: rho 29, solved 14, swap 1
+   ipc67-results          banked   43   44 -> 1
+!! width 9 -> 8 (polite, quiet hours, idle 20117s, foreign 121%)
+!! width 8 -> 7 (polite, quiet hours, idle 20437s, foreign 203%)
+!! width 7 -> 8 (polite, quiet hours, idle 20457s, foreign 138%)
+!! width 8 -> 7 (polite, quiet hours, idle 21177s, foreign 262%)
+!! width 7 -> 8 (polite, quiet hours, idle 21197s, foreign 122%)
+   ipc2014-sat            verdicts: contended 11, rho 40, window 3
+   ipc2014-sat            banked   43   54 -> 11
+!! width 8 -> 9 (polite, quiet hours, idle 22657s, foreign 36%)
+!! width 9 -> 8 (polite, quiet hours, idle 22677s, foreign 121%)
+!! width 8 -> 9 (polite, quiet hours, idle 22717s, foreign 28%)
+!! width 9 -> 8 (polite, quiet hours, idle 22737s, foreign 119%)
+!! width 8 -> 9 (polite, quiet hours, idle 22777s, foreign 26%)
+!! width 9 -> 8 (polite, quiet hours, idle 22797s, foreign 124%)
+!! width 8 -> 9 (polite, quiet hours, idle 22837s, foreign 36%)
+!! width 9 -> 8 (polite, quiet hours, idle 22857s, foreign 125%)
+!! width 8 -> 7 (polite, quiet hours, idle 22917s, foreign 209%)
+!! width 7 -> 8 (polite, quiet hours, idle 22937s, foreign 127%)
+!! width 8 -> 7 (polite, quiet hours, idle 23237s, foreign 281%)
+!! width 7 -> 8 (polite, quiet hours, idle 23257s, foreign 126%)
+!! width 8 -> 7 (polite, quiet hours, idle 23557s, foreign 207%)
+!! width 7 -> 8 (polite, quiet hours, idle 23577s, foreign 117%)
+   ipc2014-agile          verdicts: contended 14, rho 39, solved 1
+   ipc2014-agile          banked   40   54 -> 14
+== pass 3 -- 4 board(s) outstanding
+   ipc67-results          verdicts: rho 1
+   ipc67-results          banked    1   1 -> 0
+!! throttle polite -> suspended (MemoryPressure(15509.94))
+!! width 8 -> 0 (suspended, quiet hours, idle 25057s, foreign 96%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 25157s, foreign 34%)
+!! width 9 -> 8 (polite, quiet hours, idle 25197s, foreign 107%)
+!! throttle polite -> suspended (MemoryPressure(22528.0))
+!! width 8 -> 0 (suspended, quiet hours, idle 25237s, foreign 105%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 25317s, foreign 21%)
+   ipc2018-sat            verdicts: contended 6, starved 2
+   ipc2018-sat            banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 25377s, foreign 114%)
+   ipc2014-sat            verdicts: contended 11
+   ipc2014-sat            banked    0   11 -> 11   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 14
+   ipc2014-agile          banked    0   14 -> 14   [DEGRADED -- not banked, work owed]
+== pass 4 -- 3 board(s) outstanding
+!! width 8 -> 9 (polite, quiet hours, idle 25478s, foreign 24%)
+!! throttle polite -> suspended (MemoryPressure(26778.81))
+!! width 9 -> 0 (suspended, quiet hours, idle 25497s, foreign 118%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 25597s, foreign 23%)
+!! width 9 -> 8 (polite, quiet hours, idle 25637s, foreign 181%)
+!! width 8 -> 9 (polite, quiet hours, idle 25657s, foreign 57%)
+!! throttle polite -> suspended (MemoryPressure(15729.44))
+!! width 9 -> 0 (suspended, quiet hours, idle 25678s, foreign 11%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 25757s, foreign 42%)
+!! width 9 -> 8 (polite, quiet hours, idle 25797s, foreign 113%)
+!! throttle polite -> suspended (MemoryPressure(16381.62))
+!! width 8 -> 0 (suspended, quiet hours, idle 25857s, foreign 165%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 25937s, foreign 40%)
+!! width 9 -> 8 (polite, quiet hours, idle 25957s, foreign 152%)
+!! width 8 -> 9 (polite, quiet hours, idle 25977s, foreign 39%)
+!! throttle polite -> suspended (MemoryPressure(20382.88))
+!! width 9 -> 0 (suspended, quiet hours, idle 25997s, foreign 115%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 26077s, foreign 33%)
+   ipc2018-sat            verdicts: contended 3, rho 1, starved 2, swap 2
+   ipc2018-sat            banked    1   8 -> 7
+!! width 9 -> 8 (polite, quiet hours, idle 26137s, foreign 113%)
+!! width 8 -> 7 (polite, quiet hours, idle 26157s, foreign 265%)
+!! width 7 -> 8 (polite, quiet hours, idle 26177s, foreign 120%)
+   ipc2014-sat            verdicts: contended 11
+   ipc2014-sat            banked    0   11 -> 11   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 26197s, foreign 25%)
+!! width 9 -> 8 (polite, quiet hours, idle 26217s, foreign 122%)
+   ipc2014-agile          verdicts: contended 11, window 3
+   ipc2014-agile          banked    3   14 -> 11
+== pass 5 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(22467.69))
+!! width 8 -> 0 (suspended, quiet hours, idle 26257s, foreign 109%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 26357s, foreign 42%)
+!! width 9 -> 8 (polite, quiet hours, idle 26417s, foreign 121%)
+   ipc2018-sat            verdicts: contended 6, starved 1
+   ipc2018-sat            banked    0   7 -> 7   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 11
+   ipc2014-sat            banked    0   11 -> 11   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 11
+   ipc2014-agile          banked    0   11 -> 11   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 26537s, foreign 35%)
+!! width 9 -> 8 (polite, quiet hours, idle 26577s, foreign 156%)
+== pass 6 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(17615.62))
+!! width 8 -> 0 (suspended, quiet hours, idle 26597s, foreign 118%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 26677s, foreign 39%)
+   ipc2018-sat            verdicts: contended 2, starved 1, window 4
+   ipc2018-sat            banked    4   7 -> 3
+!! width 9 -> 8 (polite, quiet hours, idle 26777s, foreign 121%)
+!! width 8 -> 9 (polite, quiet hours, idle 26797s, foreign 70%)
+   ipc2014-sat            verdicts: contended 10, window 1
+   ipc2014-sat            banked    1   11 -> 10
+!! width 9 -> 8 (polite, quiet hours, idle 26817s, foreign 123%)
+!! width 8 -> 9 (polite, quiet hours, idle 26837s, foreign 24%)
+   ipc2014-agile          verdicts: contended 7, uncovered 1, window 3
+   ipc2014-agile          banked    3   11 -> 8
+== pass 7 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, quiet hours, idle 26857s, foreign 172%)
+!! throttle polite -> suspended (MemoryPressure(25021.62))
+!! width 8 -> 0 (suspended, quiet hours, idle 26877s, foreign 23%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 26957s, foreign 49%)
+!! width 9 -> 8 (polite, quiet hours, idle 26997s, foreign 109%)
+!! throttle polite -> suspended (MemoryPressure(25958.38))
+!! width 8 -> 0 (suspended, quiet hours, idle 27037s, foreign 148%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 27117s, foreign 47%)
+   ipc2018-sat            verdicts: contended 1, swap 2
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 27157s, foreign 121%)
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+!! width 8 -> 5 (polite, quiet hours, idle 27217s, foreign 407%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! width 5 -> 9 (polite, quiet hours, idle 27237s, foreign 30%)
+== pass 8 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(20697.75))
+!! width 9 -> 0 (suspended, quiet hours, idle 27297s, foreign 73%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, quiet hours, idle 27377s, foreign 135%)
+!! width 8 -> 9 (polite, quiet hours, idle 27397s, foreign 43%)
+   ipc2018-sat            verdicts: contended 2, starved 1
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 27437s, foreign 122%)
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 27537s, foreign 75%)
+== pass 9 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, quiet hours, idle 27577s, foreign 134%)
+!! throttle polite -> suspended (MemoryPressure(30135.94))
+!! width 8 -> 0 (suspended, quiet hours, idle 27597s, foreign 36%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 27677s, foreign 88%)
+!! width 9 -> 8 (polite, quiet hours, idle 27717s, foreign 112%)
+   ipc2018-sat            verdicts: contended 2, swap 1
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 21 owed
+!! width 8 -> 9 (polite, quiet hours, idle 27817s, foreign 43%)
+== pass 10 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(21057.44))
+!! width 9 -> 0 (suspended, quiet hours, idle 27877s, foreign 73%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 27977s, foreign 76%)
+!! width 9 -> 8 (polite, quiet hours, idle 27997s, foreign 138%)
+!! width 8 -> 9 (polite, quiet hours, idle 28017s, foreign 47%)
+!! width 9 -> 8 (polite, quiet hours, idle 28077s, foreign 172%)
+   ipc2018-sat            verdicts: contended 1, starved 2
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 28097s, foreign 40%)
+!! width 9 -> 8 (polite, quiet hours, idle 28117s, foreign 113%)
+   ipc2014-agile          verdicts: contended 7, uncovered 1
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 21 owed
+!! width 8 -> 9 (polite, quiet hours, idle 28177s, foreign 30%)
+== pass 11 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, quiet hours, idle 28237s, foreign 122%)
+!! throttle polite -> suspended (MemoryPressure(29620.5))
+!! width 8 -> 0 (suspended, quiet hours, idle 28257s, foreign 73%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 28357s, foreign 50%)
+!! width 9 -> 7 (polite, quiet hours, idle 28377s, foreign 209%)
+!! throttle polite -> suspended (MemoryPressure(12469.12))
+!! width 7 -> 0 (suspended, quiet hours, idle 28403s, foreign 82%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, quiet hours, idle 28477s, foreign 120%)
+   ipc2018-sat            verdicts: contended 1, starved 1, swap 1
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 21 owed
+!! width 8 -> 9 (polite, quiet hours, idle 28597s, foreign 36%)
+!! width 9 -> 8 (polite, quiet hours, idle 28617s, foreign 107%)
+!! width 8 -> 7 (polite, quiet hours, idle 28637s, foreign 239%)
+== pass 12 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(21425.12))
+!! width 7 -> 0 (suspended, quiet hours, idle 28657s, foreign 131%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, quiet hours, idle 28757s, foreign 128%)
+!! width 8 -> 9 (polite, quiet hours, idle 28777s, foreign 37%)
+!! width 9 -> 8 (polite, quiet hours, idle 28817s, foreign 131%)
+!! throttle polite -> suspended (MemoryPressure(21869.38))
+!! width 8 -> 0 (suspended, quiet hours, idle 28837s, foreign 173%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 28917s, foreign 29%)
+   ipc2018-sat            verdicts: contended 1, starved 1, swap 1
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 28977s, foreign 119%)
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+!! width 8 -> 7 (polite, quiet hours, idle 28997s, foreign 208%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 6 passes; backing off 480s, 21 owed
+!! width 7 -> 9 (polite, quiet hours, idle 29037s, foreign 25%)
+== pass 13 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, quiet hours, idle 29097s, foreign 109%)
+!! throttle polite -> suspended (MemoryPressure(26990.75))
+!! width 8 -> 0 (suspended, quiet hours, idle 29117s, foreign 69%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 29217s, foreign 67%)
+!! width 9 -> 8 (polite, quiet hours, idle 29257s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 29277s, foreign 64%)
+!! width 9 -> 8 (polite, quiet hours, idle 29297s, foreign 190%)
+!! width 8 -> 7 (polite, quiet hours, idle 29317s, foreign 212%)
+   ipc2018-sat            verdicts: contended 1, swap 2
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 7 passes; backing off 960s, 21 owed
+!! width 7 -> 8 (polite, quiet hours, idle 29417s, foreign 141%)
+== pass 14 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(27637.0))
+!! width 8 -> 0 (suspended, quiet hours, idle 29477s, foreign 65%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 29557s, foreign 65%)
+   ipc2018-sat            verdicts: contended 2, starved 1
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 9 -> 7 (polite, quiet hours, idle 29617s, foreign 211%)
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 8 passes; backing off 1920s, 21 owed
+!! width 7 -> 8 (polite, quiet hours, idle 29697s, foreign 118%)
+== pass 15 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(18573.94))
+!! width 8 -> 0 (suspended, quiet hours, idle 29757s, foreign 174%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, quiet hours, idle 29837s, foreign 124%)
+!! width 8 -> 9 (polite, quiet hours, idle 29857s, foreign 88%)
+!! width 9 -> 8 (polite, quiet hours, idle 29877s, foreign 134%)
+!! throttle polite -> suspended (MemoryPressure(15485.75))
+!! width 8 -> 0 (suspended, quiet hours, idle 29898s, foreign 64%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 29997s, foreign 30%)
+!! width 9 -> 8 (polite, quiet hours, idle 30017s, foreign 116%)
+   ipc2018-sat            verdicts: contended 1, starved 2
+   ipc2018-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 8
+   ipc2014-agile          banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 9 passes; backing off 3600s, 21 owed
+!! width 8 -> 9 (polite, quiet hours, idle 30117s, foreign 33%)
+== pass 16 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, quiet hours, idle 30177s, foreign 122%)
+!! throttle polite -> suspended (MemoryPressure(23312.0))
+!! width 8 -> 0 (suspended, quiet hours, idle 30197s, foreign 55%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 30277s, foreign 54%)
+   ipc2018-sat            verdicts: swap 1, window 2
+   ipc2018-sat            banked    2   3 -> 1
+!! width 9 -> 8 (polite, quiet hours, idle 30337s, foreign 120%)
+   ipc2014-agile          verdicts: contended 6, window 2
+   ipc2014-agile          banked    2   8 -> 6
+!! width 8 -> 9 (polite, quiet hours, idle 30397s, foreign 87%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+== pass 17 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(22172.81))
+!! width 9 -> 0 (suspended, quiet hours, idle 30417s, foreign 110%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 30497s, foreign 37%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 6 (polite, quiet hours, idle 30557s, foreign 335%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 6 -> 9 (polite, quiet hours, idle 30577s, foreign 77%)
+!! width 9 -> 8 (polite, quiet hours, idle 30597s, foreign 110%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 30637s, foreign 34%)
+== pass 18 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(23528.19))
+!! width 9 -> 0 (suspended, quiet hours, idle 30697s, foreign 72%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 30777s, foreign 36%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 30837s, foreign 123%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 30877s, foreign 67%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+== pass 19 -- 3 board(s) outstanding
+!! width 9 -> 7 (polite, quiet hours, idle 30957s, foreign 201%)
+!! throttle polite -> suspended (MemoryPressure(28381.19))
+!! width 7 -> 0 (suspended, quiet hours, idle 30977s, foreign 124%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, quiet hours, idle 31077s, foreign 70%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 31117s, foreign 108%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 17 owed
+!! width 8 -> 9 (polite, quiet hours, idle 31217s, foreign 34%)
+== pass 20 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(24119.0))
+!! width 9 -> 0 (suspended, idle 31257s, foreign 108%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 31357s, foreign 39%)
+!! width 9 -> 8 (polite, idle 31397s, foreign 179%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 31417s, foreign 80%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 31437s, foreign 115%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 17 owed
+!! width 8 -> 9 (polite, idle 31477s, foreign 81%)
+== pass 21 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 31537s, foreign 118%)
+!! throttle polite -> suspended (MemoryPressure(22680.81))
+!! width 8 -> 0 (suspended, idle 31557s, foreign 60%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 31637s, foreign 36%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 6 (polite, idle 31697s, foreign 342%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, idle 31717s, foreign 119%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 17 owed
+!! width 8 -> 9 (polite, idle 31757s, foreign 74%)
+== pass 22 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 31817s, foreign 130%)
+!! throttle polite -> suspended (MemoryPressure(31718.69))
+!! width 8 -> 0 (suspended, idle 31837s, foreign 91%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 31917s, foreign 76%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 31957s, foreign 125%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 32017s, foreign 97%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 6 passes; backing off 480s, 17 owed
+!! width 9 -> 8 (polite, idle 32057s, foreign 131%)
+!! width 8 -> 9 (polite, idle 32077s, foreign 23%)
+== pass 23 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(28962.75))
+!! width 9 -> 0 (suspended, idle 32097s, foreign 143%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 32177s, foreign 45%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 32237s, foreign 122%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 32257s, foreign 25%)
+!! width 9 -> 8 (polite, idle 32277s, foreign 119%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 7 passes; backing off 960s, 17 owed
+!! width 8 -> 9 (polite, idle 32297s, foreign 41%)
+!! width 9 -> 8 (polite, idle 32317s, foreign 184%)
+!! width 8 -> 9 (polite, idle 32337s, foreign 54%)
+== pass 24 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 32357s, foreign 115%)
+!! throttle polite -> suspended (MemoryPressure(30087.19))
+!! width 8 -> 0 (suspended, idle 32377s, foreign 28%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 32477s, foreign 86%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 32517s, foreign 152%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 8 passes; backing off 1920s, 17 owed
+!! width 8 -> 9 (polite, idle 32597s, foreign 36%)
+== pass 25 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(20944.62))
+!! width 9 -> 0 (suspended, idle 32657s, foreign 150%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 32737s, foreign 35%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 32797s, foreign 118%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 9 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 32877s, foreign 18%)
+== pass 26 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(25804.62))
+!! width 9 -> 0 (suspended, idle 32937s, foreign 104%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 33037s, foreign 41%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 7 (polite, idle 33097s, foreign 217%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 33117s, foreign 112%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 10 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 33157s, foreign 23%)
+== pass 27 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 33217s, foreign 120%)
+!! throttle polite -> suspended (MemoryPressure(29861.06))
+!! width 8 -> 0 (suspended, idle 33238s, foreign 71%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 33337s, foreign 41%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 33377s, foreign 131%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 11 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 33457s, foreign 30%)
+== pass 28 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(27552.38))
+!! width 9 -> 0 (suspended, idle 33517s, foreign 113%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 33597s, foreign 22%)
+!! width 9 -> 8 (polite, idle 33617s, foreign 106%)
+!! width 8 -> 9 (polite, idle 33637s, foreign 48%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 33677s, foreign 126%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 12 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 33717s, foreign 25%)
+== pass 29 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 33777s, foreign 123%)
+!! throttle polite -> suspended (MemoryPressure(27749.88))
+!! width 8 -> 0 (suspended, idle 33797s, foreign 33%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 33877s, foreign 45%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 33937s, foreign 118%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 33957s, foreign 98%)
+!! width 9 -> 8 (polite, idle 33977s, foreign 130%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 13 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 33997s, foreign 14%)
+== pass 30 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 34057s, foreign 150%)
+!! throttle polite -> suspended (MemoryPressure(27494.25))
+!! width 8 -> 0 (suspended, idle 34077s, foreign 101%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 34157s, foreign 67%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 34197s, foreign 122%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 14 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 34277s, foreign 23%)
+== pass 31 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(25543.75))
+!! width 9 -> 0 (suspended, idle 34337s, foreign 80%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 34417s, foreign 65%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 34477s, foreign 117%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 15 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 34557s, foreign 17%)
+== pass 32 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 34597s, foreign 116%)
+!! throttle polite -> suspended (MemoryPressure(30430.94))
+!! width 8 -> 0 (suspended, idle 34617s, foreign 74%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 34697s, foreign 28%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 34757s, foreign 122%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 16 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 34817s, foreign 34%)
+!! width 9 -> 7 (polite, idle 34857s, foreign 217%)
+== pass 33 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(17811.88))
+!! width 7 -> 0 (suspended, idle 34877s, foreign 253%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 34957s, foreign 38%)
+!! width 9 -> 7 (polite, idle 34977s, foreign 210%)
+!! width 7 -> 9 (polite, idle 34997s, foreign 54%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 35017s, foreign 152%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 17 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 35077s, foreign 32%)
+== pass 34 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(24123.81))
+!! width 9 -> 0 (suspended, idle 35157s, foreign 67%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 35257s, foreign 44%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 35317s, foreign 125%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 35337s, foreign 97%)
+!! width 9 -> 8 (polite, idle 35357s, foreign 126%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 18 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 35377s, foreign 30%)
+== pass 35 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 35437s, foreign 119%)
+!! throttle polite -> suspended (MemoryPressure(27686.06))
+!! width 8 -> 0 (suspended, idle 35457s, foreign 24%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 35557s, foreign 32%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 35597s, foreign 180%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 19 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 35677s, foreign 54%)
+== pass 36 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(25208.69))
+!! width 9 -> 0 (suspended, idle 35737s, foreign 132%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 35837s, foreign 44%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 35897s, foreign 118%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 20 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 35957s, foreign 40%)
+== pass 37 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 36017s, foreign 119%)
+!! throttle polite -> suspended (MemoryPressure(27453.25))
+!! width 8 -> 0 (suspended, idle 36037s, foreign 35%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 36117s, foreign 33%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 36177s, foreign 119%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 21 passes; backing off 3600s, 17 owed
+!! width 8 -> 7 (polite, idle 36237s, foreign 218%)
+!! width 7 -> 9 (polite, idle 36257s, foreign 45%)
+== pass 38 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 36297s, foreign 107%)
+!! throttle polite -> suspended (MemoryPressure(30437.31))
+!! width 8 -> 0 (suspended, idle 36317s, foreign 58%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 36397s, foreign 36%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 36457s, foreign 106%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 22 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 36517s, foreign 33%)
+== pass 39 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(24999.38))
+!! width 9 -> 0 (suspended, idle 36577s, foreign 129%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 36677s, foreign 99%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 7 (polite, idle 36737s, foreign 210%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 36757s, foreign 124%)
+!! width 8 -> 9 (polite, idle 36777s, foreign 81%)
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 23 passes; backing off 3600s, 17 owed
+== pass 40 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 36857s, foreign 112%)
+!! throttle polite -> suspended (MemoryPressure(31808.25))
+!! width 8 -> 0 (suspended, idle 36877s, foreign 76%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 36977s, foreign 26%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 37017s, foreign 171%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 10
+   ipc2014-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! stalled after 24 passes; backing off 3600s, 17 owed
+!! width 8 -> 9 (polite, idle 37097s, foreign 46%)
+== pass 41 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 37157s, foreign 110%)
+!! throttle polite -> suspended (MemoryPressure(27634.88))
+!! width 8 -> 0 (suspended, idle 37177s, foreign 30%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 37277s, foreign 36%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 37317s, foreign 113%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 37357s, foreign 14%)
+!! width 9 -> 8 (polite, idle 37377s, foreign 108%)
+   ipc2014-sat            verdicts: contended 7, window 3
+   ipc2014-sat            banked    3   10 -> 7
+== pass 42 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(27125.75))
+!! width 8 -> 0 (suspended, idle 37397s, foreign 141%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 37477s, foreign 119%)
+!! width 8 -> 9 (polite, idle 37497s, foreign 48%)
+!! width 9 -> 7 (polite, idle 37518s, foreign 207%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 7 -> 8 (polite, idle 37537s, foreign 131%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 37557s, foreign 14%)
+!! width 9 -> 8 (polite, idle 37577s, foreign 128%)
+   ipc2014-sat            verdicts: contended 4, window 3
+   ipc2014-sat            banked    3   7 -> 4
+== pass 43 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(24694.31))
+!! width 8 -> 0 (suspended, idle 37597s, foreign 106%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 37697s, foreign 24%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 4
+   ipc2014-sat            banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 37777s, foreign 112%)
+   ipc2014-agile          verdicts: contended 6
+   ipc2014-agile          banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 37797s, foreign 17%)
+!! width 9 -> 8 (polite, idle 37817s, foreign 162%)
+!! width 8 -> 9 (polite, idle 37837s, foreign 24%)
+== pass 44 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(21194.88))
+!! width 9 -> 0 (suspended, idle 37857s, foreign 15%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 37937s, foreign 45%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 2, uncovered 1, window 1
+   ipc2014-sat            banked    1   4 -> 3
+!! width 9 -> 8 (polite, idle 38017s, foreign 114%)
+   ipc2014-agile          verdicts: contended 3, window 3
+   ipc2014-agile          banked    3   6 -> 3
+== pass 45 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(19238.06))
+!! width 8 -> 0 (suspended, idle 38037s, foreign 170%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 38137s, foreign 37%)
+!! width 9 -> 7 (polite, idle 38157s, foreign 242%)
+!! width 7 -> 6 (polite, idle 38177s, foreign 377%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 6 -> 8 (polite, idle 38197s, foreign 112%)
+   ipc2014-sat            verdicts: contended 3
+   ipc2014-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 3
+   ipc2014-agile          banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 38217s, foreign 32%)
+== pass 46 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 38277s, foreign 104%)
+!! throttle polite -> suspended (MemoryPressure(28896.69))
+!! width 8 -> 0 (suspended, idle 38297s, foreign 60%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 38377s, foreign 23%)
+!! width 9 -> 8 (polite, idle 38397s, foreign 110%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 3
+   ipc2014-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 3
+   ipc2014-agile          banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 38457s, foreign 22%)
+!! width 9 -> 7 (polite, idle 38477s, foreign 214%)
+!! width 7 -> 9 (polite, idle 38497s, foreign 17%)
+== pass 47 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 38517s, foreign 152%)
+!! throttle polite -> suspended (MemoryPressure(36033.81))
+!! width 8 -> 0 (suspended, idle 38537s, foreign 21%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 38617s, foreign 96%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 38657s, foreign 128%)
+   ipc2014-sat            verdicts: contended 3
+   ipc2014-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 3
+   ipc2014-agile          banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 7 owed
+!! width 8 -> 9 (polite, idle 38677s, foreign 28%)
+== pass 48 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 38737s, foreign 114%)
+!! throttle polite -> suspended (MemoryPressure(32424.62))
+!! width 8 -> 0 (suspended, idle 38757s, foreign 15%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 38857s, foreign 45%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 38897s, foreign 120%)
+   ipc2014-sat            verdicts: contended 3
+   ipc2014-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 3
+   ipc2014-agile          banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 7 owed
+!! width 8 -> 9 (polite, idle 38937s, foreign 46%)
+== pass 49 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(29351.38))
+!! width 9 -> 0 (suspended, idle 38997s, foreign 133%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 39097s, foreign 84%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: contended 3
+   ipc2014-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 39157s, foreign 113%)
+   ipc2014-agile          verdicts: contended 3
+   ipc2014-agile          banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 7 owed
+!! width 8 -> 9 (polite, idle 39177s, foreign 17%)
+== pass 50 -- 3 board(s) outstanding
+!! width 9 -> 8 (polite, idle 39237s, foreign 109%)
+!! throttle polite -> suspended (MemoryPressure(31150.62))
+!! width 8 -> 0 (suspended, idle 39257s, foreign 81%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 39337s, foreign 52%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 39377s, foreign 113%)
+   ipc2014-sat            verdicts: contended 3
+   ipc2014-sat            banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 3
+   ipc2014-agile          banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 6 passes; backing off 480s, 7 owed
+!! width 8 -> 9 (polite, idle 39397s, foreign 95%)
+== pass 51 -- 3 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(34601.94))
+!! width 9 -> 0 (suspended, idle 39477s, foreign 72%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 6 (polite, idle 39557s, foreign 378%)
+!! width 6 -> 8 (polite, idle 39577s, foreign 177%)
+!! width 8 -> 9 (polite, idle 39597s, foreign 16%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-sat            verdicts: window 3
+   ipc2014-sat            banked    3   3 -> 0
+!! width 9 -> 8 (polite, idle 39617s, foreign 125%)
+   ipc2014-agile          verdicts: contended 2, window 1
+   ipc2014-agile          banked    1   3 -> 2
+== pass 52 -- 2 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(21917.38))
+!! width 8 -> 0 (suspended, idle 39637s, foreign 124%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 7 (polite, idle 39717s, foreign 251%)
+!! width 7 -> 9 (polite, idle 39737s, foreign 56%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: contended 2
+   ipc2014-agile          banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+== pass 53 -- 2 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(29847.06))
+!! width 9 -> 0 (suspended, idle 39857s, foreign 37%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 39957s, foreign 17%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+   ipc2014-agile          verdicts: window 2
+   ipc2014-agile          banked    2   2 -> 0
+== pass 54 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 40017s, foreign 116%)
+!! throttle polite -> suspended (MemoryPressure(29234.62))
+!! width 8 -> 0 (suspended, idle 40037s, foreign 63%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 40117s, foreign 181%)
+!! width 8 -> 9 (polite, idle 40137s, foreign 39%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+== pass 55 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 40217s, foreign 153%)
+!! throttle polite -> suspended (MemoryPressure(32483.31))
+!! width 8 -> 0 (suspended, idle 40237s, foreign 63%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 40337s, foreign 44%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+== pass 56 -- 1 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(34422.06))
+!! width 9 -> 0 (suspended, idle 40457s, foreign 39%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 40537s, foreign 134%)
+!! width 8 -> 9 (polite, idle 40557s, foreign 37%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 1 owed
+== pass 57 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 40637s, foreign 137%)
+!! throttle polite -> suspended (MemoryPressure(32396.62))
+!! width 8 -> 0 (suspended, idle 40657s, foreign 67%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 40757s, foreign 127%)
+!! width 8 -> 9 (polite, idle 40777s, foreign 39%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 1 owed
+!! width 9 -> 8 (polite, idle 40797s, foreign 126%)
+!! width 8 -> 9 (polite, idle 40817s, foreign 84%)
+== pass 58 -- 1 board(s) outstanding
+!! width 9 -> 7 (polite, idle 40857s, foreign 253%)
+!! throttle polite -> suspended (MemoryPressure(32843.75))
+!! width 7 -> 0 (suspended, idle 40877s, foreign 220%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 40977s, foreign 118%)
+!! width 8 -> 9 (polite, idle 40997s, foreign 44%)
+!! width 9 -> 8 (polite, idle 41017s, foreign 131%)
+   ipc2018-sat            verdicts: swap 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 1 owed
+!! width 8 -> 9 (polite, idle 41037s, foreign 23%)
+== pass 59 -- 1 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(28085.19))
+!! width 9 -> 0 (suspended, idle 41097s, foreign 74%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 41197s, foreign 36%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 6 passes; backing off 480s, 1 owed
+== pass 60 -- 1 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(30943.38))
+!! width 9 -> 0 (suspended, idle 41317s, foreign 168%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 41417s, foreign 28%)
+!! width 9 -> 8 (polite, idle 41437s, foreign 160%)
+!! width 8 -> 9 (polite, idle 41457s, foreign 70%)
+   ipc2018-sat            verdicts: starved 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 7 passes; backing off 960s, 1 owed
+== pass 61 -- 1 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(27499.31))
+!! width 9 -> 0 (suspended, idle 41537s, foreign 138%)
+   interrupted mid-instance (ipc-2018organic-synthesis-sequential-satisficing3); the row is not written
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! stalled after 8 passes; backing off 1920s, 1 owed
+stopped after 61 pass(es); 1 still owed -- the next run picks them up
+1 instance(s) still owed -- rows are written, nothing is lost

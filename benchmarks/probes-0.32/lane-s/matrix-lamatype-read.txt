@@ -1,0 +1,40 @@
+cells carrying the eight: 936; of them read under lamatype: 936
+missing: []
+
+coverage on these cells:
+  ehc        266
+  novlight   362
+  lama       547
+  driver     503
+  bfs        555
+  lamanov    636
+  front      387
+  driverx    587
+  lamatype   591
+
+oracle over the eight: 759; with lamatype: 774
+lamatype unique against the eight: 15
+   caldera-sequential-satisficing 10  3.7s
+   caldera-sequential-satisficing 11  27.5s
+   caldera-sequential-satisficing 13  52.8s
+   caldera-sequential-satisficing 6  2.3s
+   caldera-sequential-satisficing 8  9.3s
+   cave-diving-sequential-agile 1  59.7s
+   cave-diving-sequential-satisficing 1  59.7s
+   city-car-sequential-agile 11  57.1s
+   city-car-sequential-agile 15  58.4s
+   city-car-sequential-agile 8  57.5s
+   city-car-sequential-satisficing 11  57.9s
+   city-car-sequential-satisficing 15  57.2s
+   city-car-sequential-satisficing 8  57.3s
+   organic-synthesis-sequential-satisficing 6  0.1s
+   organic-synthesis-sequential-satisficing 8  8.2s
+lamatype unique against the standing five: 25
+
+against plain lama: both 535, gained 56, lost 12
+  gained: caldera-sequential-satisficing 7, cave-diving-sequential-agile 4, cave-diving-sequential-satisficing 4, caldera-split-sequential-satisficing 3, city-car-sequential-agile 3, city-car-sequential-satisficing 3, ricochet-robots-satisficing 3, storage-propositional 3, tidybot-sequential-satisficing 3, organic-synthesis-sequential-satisficing 2, quantum-layout-satisficing 2, sokoban-sequential-satisficing-strips 2, trucks-propositional 2, data-network-sequential-satisficing 1, flashfill-sequential-satisficing 1, floor-tile-sequential-satisficing 1, folding-satisficing 1, organic-synthesis-split-sequential-satisficing 1, parking-sequential-agile 1, parking-sequential-satisficing 1, pathways-propositional 1, pathways-propositional-strips 1, pipesworld-propositional 1, recharging-robots-satisficing 1, rovers-propositional 1, sokoban-sequential-satisficing 1, tetris-sequential-agile 1, transport-sequential-satisficing-strips 1
+  lost:   floor-tile-sequential-satisficing 2, parking-sequential-agile 2, settlers-sequential-satisficing 2, agricola-sequential-satisficing 1, elevator-sequential-satisficing 1, openstacks-sequential-agile 1, recharging-robots-satisficing 1, ricochet-robots-satisficing 1, spider-sequential-satisficing 1
+  wall on the cells both solve: lama 6508 s, lamatype 5828 s
+against lamanov: both 561, typed only 30, lamanov only 75
+
+oracle, standing five: 706; lama swapped for lamatype: 726; five plus lamatype: 731

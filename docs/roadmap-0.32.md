@@ -1125,6 +1125,34 @@ none promised:
   LAMA with the queue at 16 a round -- on the matrix's 1,008 rows, engine
   `de7e3a72801b` frozen, under the supervisor, which waits for the box).
   Read with `matrix-read.py --candidate lamatype`. The rb night took 29 h.
+  **The night, READ 2026-12-11** (`lane-s/read-lamatype.py` ->
+  `matrix-lamatype-read.txt`; the sweep was stopped at 1,007 of 1,008
+  rows, one ipc2018 cell starved by memory pressure through eight
+  passes; all 936 cells that carry the eight rungs are read). `lamatype`
+  solves **591**; `lama` 547, `lamanov` 636, `driverx` 587, `bfs` 555.
+  **15 cells no rung of the eight reaches** (oracle 759 -> 774): caldera
+  6, 8, 10, 11, 13, city-car 8, 11, 15 on both tracks, cave-diving 1 on
+  both, organic-synthesis 6 and 8. Against `lama`: 56 gained, 12 lost.
+  BUT the eight's rows are the 0.31 engine's (`6facbec9163c`) and the
+  candidate's a 0.32 engine's, so the night alone cannot say whose a
+  cell is. **Attribution, one engine** (`lane-s/attrib.py` ->
+  `attrib.tsv`: the 68 gained and lost cells, `FF_RUNG_ONLY=lama` plain
+  and with `FF_LAMA_TYPE=16`, 60 s, load 2 to 4): of the 56 gained, **45
+  are the queue's** (plain LAMA on the same engine does not solve them),
+  10 are the engine's (caldera 3, 4, 6, 8, 10, 11, 13, organic-synthesis
+  6 and 8, folding 1: plain solves them too) and 1 neither arm solved
+  (tetris-agile 15). Of the 12 lost, **4 are the queue's** (floor-tile 4
+  and 6, ricochet-robots 11, settlers 13), 3 both arms solve, 5 neither.
+  Of the 15 unique cells **8 are the queue's** (city-car six, cave-diving
+  two) and 7 the 0.32 engine's (no other rung has been run on it, so
+  those seven are unique only against 0.31's rows). The queue's cells by
+  domain: cave-diving 8, city-car 6, caldera-split 3, storage 3, tidybot
+  3, ricochet-robots 3, quantum-layout 2, trucks 2, sokoban 3, parking 2,
+  pathways 2, and eight singles. **Standing:** on one engine the queue is
+  45 for 4 inside the LAMA rung and reaches 8 cells nothing else does;
+  it has earned a place. Which place -- on by default in the LAMA slot,
+  or a rung of its own -- is the ladder's question and is read on the
+  gate, not here. The floor-tile pair is the loss to look at first.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
