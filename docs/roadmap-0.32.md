@@ -1104,6 +1104,22 @@ none promised:
   share). Off, the rung allocates nothing new. Fixtures: a lone entry of
   its type beside ten thousand of another is out within 64 pops; nothing
   is lost and the order repeats. Its matrix read is the claim.
+  **A first look, 2026-12-10** (`probes-0.32/lane-s/typeq.py`: the LAMA
+  rung alone, 14 hand-picked variants x instances 3 / 8 / 13 / 18, 30 s,
+  one cell at a time, on a box that was not quiet; `typeq-64.tsv` the
+  first pass at 64 a round, `typeq.tsv` three arms): plain 22 of 56,
+  **16 a round 25, 64 a round 25** -- city-car 8 and cave-diving 8 and
+  18 gained (cave-diving in under a second where the rung hands down
+  unsolved after one), none lost; on the 22 all solve, 16 a round takes
+  164 s for 180 and 1.79M evaluations for 2.19M, plans 2,385 steps for
+  2,379. The first pass at 64 lost three cells that sat at the wall
+  (thoughtful 13, spider 8, snake 3) and paid a fifth more
+  evaluations; which cells sit at a 30 s wall moved between the two
+  passes (hiking 18, city-car 3 and 8), so the three gained are a
+  reason to ask for the night, not a count. `FF_LAMA_TYPE=1` is 16.
+  **Owed: the matrix night for `lama` with `FF_LAMA_TYPE=1` as a
+  candidate rung, on a quiet box** -- unique solves against the
+  standing eight decide it.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.

@@ -47,8 +47,9 @@ type Type = (i64, i64, u32);
 /// expanded as one of the type the greedy key has piled ten thousand
 /// entries into, which is what walks a search off a plateau the heaps
 /// keep digging. The draws come from a fixed-seed generator, so the rung
-/// stays deterministic. Opt-in: `FF_LAMA_TYPE=1` (64 a round beside the
-/// 192 preferred and 64 normal) or `=<n>`.
+/// stays deterministic. Opt-in: `FF_LAMA_TYPE=1` (16 a round beside the
+/// 192 preferred and 64 normal; 64 was the first look's and paid a fifth
+/// more evaluations for the same gains) or `=<n>`.
 pub(crate) struct TypeQueue {
     slot: FxHashMap<Type, u32>,
     buckets: Vec<(Type, Vec<(u32, u32)>)>,
@@ -309,7 +310,7 @@ fn search_subgoal_inner(
     let type_batch = std::env::var("FF_LAMA_TYPE")
         .ok()
         .and_then(|v| v.trim().parse::<usize>().ok())
-        .map_or(0, |n| if n == 1 { 64 } else { n });
+        .map_or(0, |n| if n == 1 { 16 } else { n });
     let mut types = TypeQueue::new();
     let mut depth: Vec<u32> = if type_batch > 0 { vec![0] } else { Vec::new() };
     let mut type_pops = 0usize;
