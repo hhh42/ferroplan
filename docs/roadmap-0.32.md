@@ -1213,8 +1213,20 @@ and verdicts, not times).
 - **pipesworld-metric-time-constraints, 3 of 5** (i1 to i3 in 0.1 to
   4.5 s). i4 stops at the wall at 6,398 nodes in 14.9 s; i5 gives up in
   0.09 s after 12 nodes with the wall unspent. Its blocks are deadlines
-  only (94 `within`, 295 `always-within` over the 20). A different
-  failure, not read further here.
+  only (94 `within`, 295 `always-within` over the 20). **Read further
+  the same afternoon, and it is the same failure:** i5 gives up at 12
+  nodes under ANY block -- one `within`, its deadline at 1,000, an `at
+  end` the goal already states, the empty `(and)` -- and with no block
+  it is solved in 0.00 s after 470 evaluations by the compression rung
+  (18 steps, makespan 8.016). With the rung off (`FF_NO_TCOMPRESS=1`)
+  and no block it gives up at 12 nodes again. So the constraints do
+  nothing here either: the rung is declined and the decision-epoch
+  search cannot plan the non-unitary pipes at all (that it EXHAUSTS a
+  solvable task at 12 nodes is a completeness hole of its own, owed a
+  look). 0.29 counted 14 of the 20 rows in this shape. What the rung
+  cannot promise here is the deadlines: its plan puts b5 on a1 at 7.5
+  and the block wants 5.1, and the classical search does not know there
+  is a clock. The validator will say how many rows that costs.
 - **The four temporal constraint domains by operator** (domain and
   instances together): tpp `always` 46, `sometime-before` 42,
   `always-within` 22, `at-most-once` 20, `sometime` 1; storage-time
