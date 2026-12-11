@@ -1188,6 +1188,65 @@ automaton (Baier, Bacchus & McIlraith, AIJ 2009) gives the landmark
 machinery something to see. A lane only if the record names a
 mechanism; band and kill written from the probe.
 
+**THE PROBE, RUN 2026-12-11** (engine `de7e3a72801b`, i1 to i5 solo, one
+thread, 20 s; by hand while Lane S's ladder A/B held the box, so shapes
+and verdicts, not times).
+
+- **tpp-metric-time-constraints, 0 of 5** ("temporal ladder stopped at
+  the wall after refilling the temporal node cap to x8"). i1 is two
+  trucks, one market, three goods. The domain's block is four families:
+  two numeric `at end`, an `always` that keeps two trucks out of one
+  market, a `sometime` that makes every truck carry something. Taking
+  them out one family at a time, in every combination, changes nothing:
+  **i1 fails with NO constraint left in the domain**. It fails on the
+  plain `tpp-metric-time` domain too so long as the problem keeps its
+  empty `(:constraints (and))`, and with that one line gone it is
+  **solved in 0.01 s after 8,267 evaluations -- by the compression
+  rung** (11 steps, makespan 4,659); the decision-epoch search beside it
+  expires at 221k nodes without a plan. `FF_WALL_DEBUG` names it on the
+  first line: "compression rung declined (trajectory constraints)".
+  **So the board's 0 of 30 is not the constraints' doing.** The rung
+  that solves this family declines any task with a `(:constraints`
+  block, an empty one included, and what is left is the search that
+  cannot solve plain `tpp-metric-time` beyond one truck either (i5 and
+  i8, two trucks: wall).
+- **pipesworld-metric-time-constraints, 3 of 5** (i1 to i3 in 0.1 to
+  4.5 s). i4 stops at the wall at 6,398 nodes in 14.9 s; i5 gives up in
+  0.09 s after 12 nodes with the wall unspent. Its blocks are deadlines
+  only (94 `within`, 295 `always-within` over the 20). A different
+  failure, not read further here.
+- **The four temporal constraint domains by operator** (domain and
+  instances together): tpp `always` 46, `sometime-before` 42,
+  `always-within` 22, `at-most-once` 20, `sometime` 1; storage-time
+  `sometime-before` 106, `within` 20, `always-within` 10, `at-most-once`
+  10; trucks-time `within` 176; pipesworld as above.
+
+**The mechanism the record names: the compression rung under
+constraints.** Not an automaton for the landmark machinery -- the
+classical monitor compile (`constraints::compile`, 0.7) already is one,
+and the compressed task is classical. The rung declined constraints
+because "a compressed action has no inside for an `always` to look at,
+and `within` needs the clock"; but the rung is never trusted on a plan
+(`temporal::validate` referees the ORIGINAL pair, timed operators
+included, on the laid-out plan), so it can plan under what the classical
+search CAN be held to and let the referee say the rest. **Built, not
+yet compiled or measured (the box is the A/B's): `FF_TCOMPRESS_TRAJ=1`.**
+`tcompress::relax_timed` gives each timed operator its untimed shadow
+(`within t f` -> `sometime f`, `always-within t f g` -> `sometime-after
+f g`; `hold-*` and soft constraints stay declined, by name), the
+compressed pair goes through the classical monitor compile, `TRAJ-END`
+is stripped, and the two layouts (left-shifted, then end to end) meet
+the validator as before. Fixture `tests/tcompress_traj.rs`: off, the old
+decline; on, a `sometime` forces the second truck out and an `always`
+keeps the two apart; a `within` that can be met is; one that cannot is a
+refusal, never a plan.
+**Band:** tpp-metric-time-constraints is 30 rows at 0, storage-time-
+constraints 30 more; plain `tpp-metric-time` is "numeric-guidance
+residue" for the rung beyond the small instances, so +5 to +15 rows on
+`ipc5-constraints` (28 of 120). **Kill:** fewer than +3, or one row of
+the 28 lost. An empty `(:constraints (and))` should not be a constraint
+to anyone; that is fixed by the same switch and read with it.
+
 ## Lane P — preference points (opens after Lane G)
 
 0.31 Lane E's verdict stands: the points are the **polish's**, and the
