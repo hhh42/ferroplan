@@ -1,0 +1,43 @@
+cells in both arms: 1008 (typed only 0, plain only 0)
+solved: typed 763, plain 756
+gained 16, lost 9
+  gained ipc2014-agile  cave-diving-sequential-agile 1  4.1s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 10  58.2s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 11  54.3s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 18  57.6s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 8  57.9s (dirty)
+  gained ipc2014-agile  parking-sequential-agile 4  59.1s (dirty)
+  gained ipc2014-sat    cave-diving-sequential-satisficing 1  4.2s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 10  57.6s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 11  58.1s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 18  57.7s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 6  58.6s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 8  57.9s (dirty)
+  gained ipc2014-sat    parking-sequential-satisficing 4  59.2s (dirty)
+  gained ipc2018-sat    caldera-split-sequential-satisficing 11  59.3s (dirty)
+  gained ipc2018-sat    settlers-sequential-satisficing 17  59.5s (dirty)
+  gained ipc5-prop      pipesworld-propositional-strips 28  14.8s (dirty)
+  lost   ipc2014-agile  child-snack-sequential-agile 11  12.4s (dirty)
+  lost   ipc2014-sat    child-snack-sequential-satisficing 11  11.7s (dirty)
+  lost   ipc2014-sat    openstacks-sequential-satisficing 15  60.0s (dirty)
+  lost   ipc2018-sat    data-network-sequential-satisficing 8  58.6s (dirty)
+  lost   ipc2018-sat    settlers-sequential-satisficing 20  59.6s (dirty)
+  lost   ipc5-prop      pathways-propositional-strips 19  5.5s (dirty)
+  lost   ipc5-prop      rovers-propositional-strips 40  47.6s (dirty)
+  lost   ipc5-prop      trucks-propositional-strips 19  6.8s (dirty)
+  lost   ipc67-results  openstacks-sequential-satisficing 20  59.9s (dirty)
+gained by variant: city-car-sequential-satisficing 5, city-car-sequential-agile 4, cave-diving-sequential-agile 1, parking-sequential-agile 1, cave-diving-sequential-satisficing 1, parking-sequential-satisficing 1, caldera-split-sequential-satisficing 1, settlers-sequential-satisficing 1, pipesworld-propositional-strips 1
+lost by variant:   openstacks-sequential-satisficing 2, child-snack-sequential-agile 1, child-snack-sequential-satisficing 1, data-network-sequential-satisficing 1, settlers-sequential-satisficing 1, pathways-propositional-strips 1, rovers-propositional-strips 1, trucks-propositional-strips 1
+
+wall on the 747 cells both solve: typed 10206 s, plain 9512 s
+  of them both clean-timed: 0; typed 0 s, plain 0 s
+  biggest typed speedups: floor-tile-sequential-satisficing 8 32->5, trucks-propositional 12 39->14, floor-tile-sequential-satisficing 4 25->1, caldera-split-sequential-satisficing 6 19->8, parc-printer-sequential-satisficing-strips 19 17->7
+  biggest typed slowdowns: termes-sequential-satisficing 4 7->54, sokoban-sequential-satisficing-strips 22 18->46, sokoban-sequential-satisficing 8 18->45, settlers-sequential-satisficing 8 30->51, settlers-sequential-satisficing 10 28->41
+
+by board (typed / plain):
+  ipc2014-agile   119 /  114  of 168
+  ipc2014-sat     120 /  115  of 168
+  ipc2018-sat      77 /   77  of 144
+  ipc2023-sat      34 /   34  of 84
+  ipc5-prop       141 /  143  of 156
+  ipc67-results   272 /  273  of 288

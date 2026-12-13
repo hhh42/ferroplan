@@ -1171,6 +1171,23 @@ none promised:
   `FF_LAMA_TYPE=16`, then `ladder32-plain`, engine `de7e3a72801b`,
   under the supervisor). It decides the default; the cells lost outside
   these 49 are what it is for.
+  **The ladder A/B, READ 2026-12-12** (`lane-s/read-ladder.py` ->
+  `ladder-read.txt`; both arms banked all 1,008 rows on engine
+  `8a5618f2b26c`, the typed arm across a reboot, every row timed dirty):
+  typed **763**, plain **756**, 16 gained, 9 lost. **Rechecked by hand**
+  (`attrib.py --ladder --cells ladder-ab-cells.txt` ->
+  `ladder-ab-recheck.tsv`, one thread, 60 s, load 3): **13 of the 16 gains
+  hold** (city-car 8 cells over both tracks, cave-diving 1 on both in 4 s,
+  pipesworld 28, caldera 11, parking-agile 4); **6 of the 9 losses are
+  real**: child-snack 11 on both tracks (plain 10 s), pathways 19 (5 s),
+  trucks 19 (6 s), rovers 40, settlers 20. The plain ladder solves all
+  six in its LAMA slot, which is LAMA-novelty; the queue's 16 pops a round
+  spend the slot's quarter of the wall before novelty reaches the plan.
+  **Net +7 with six solved cells lost: NOT the default** (`FF_LAMA_TYPE`
+  stays opt-in). Next: fewer pops a round in the slot (4, 8; a hand run
+  of the 25 cells, `batch-sweep.py`, was spoiled by a foreign load of
+  135 % CPU and is owed again on a quiet box), else the queue as a rung
+  of its own after the slot.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.

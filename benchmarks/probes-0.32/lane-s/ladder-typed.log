@@ -1,0 +1,1504 @@
+=== ladder32-typed start 2026-12-11 10:57:52 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-de7e3a72801b
+engine  ff 0.31.0 [8a5618f2b26c]
+reap    178 child(ren) recorded by an earlier run
+        6163 already gone
+        9795 already gone
+        13368 already gone
+        16921 already gone
+        20590 already gone
+        27792 already gone
+        31297 already gone
+        34796 already gone
+        38286 already gone
+        41795 already gone
+        45334 already gone
+        48881 already gone
+        52442 already gone
+        55959 already gone
+        59530 already gone
+        63083 already gone
+        66642 already gone
+        70205 already gone
+        73700 already gone
+        77203 already gone
+        80739 already gone
+        84236 already gone
+        87859 already gone
+        91396 already gone
+        94918 already gone
+        98428 already gone
+        2222 already gone
+        5746 already gone
+        9267 already gone
+        12795 already gone
+        16305 already gone
+        19816 already gone
+        23335 already gone
+        26867 already gone
+        30376 already gone
+        33953 already gone
+        37414 already gone
+        40820 already gone
+        44238 already gone
+        47650 already gone
+        51112 already gone
+        54616 already gone
+        58022 already gone
+        61533 already gone
+        65011 already gone
+        68414 already gone
+        71844 already gone
+        75264 already gone
+        78743 already gone
+        82135 already gone
+        85552 already gone
+        89015 already gone
+        92512 already gone
+        95944 already gone
+        99358 already gone
+        3069 already gone
+        6469 already gone
+        9914 already gone
+        13344 already gone
+        16765 already gone
+        20194 already gone
+        23593 already gone
+        27071 already gone
+        30656 already gone
+        34179 already gone
+        37645 already gone
+        41054 already gone
+        44469 already gone
+        47889 already gone
+        51296 already gone
+        54743 already gone
+        58154 already gone
+        61682 already gone
+        65118 already gone
+        68479 already gone
+        71908 already gone
+        75335 already gone
+        78780 already gone
+        82189 already gone
+        85662 already gone
+        89074 already gone
+        92476 already gone
+        95877 already gone
+        99290 already gone
+        3028 already gone
+        6480 already gone
+        9920 already gone
+        13321 already gone
+        16767 already gone
+        20200 already gone
+        23597 already gone
+        27018 already gone
+        30429 already gone
+        33825 already gone
+        37233 already gone
+        40646 already gone
+        44074 already gone
+        47473 already gone
+        50920 already gone
+        54357 already gone
+        57800 already gone
+        61321 already gone
+        64753 already gone
+        68174 already gone
+        71547 already gone
+        74941 already gone
+        78356 already gone
+        81833 already gone
+        85233 already gone
+        88673 already gone
+        92126 already gone
+        95550 already gone
+        98962 already gone
+        2668 already gone
+        6089 already gone
+        9549 already gone
+        12976 already gone
+        16371 already gone
+        19884 already gone
+        23296 already gone
+        26719 already gone
+        30117 already gone
+        33511 already gone
+        36964 already gone
+        40424 already gone
+        44037 already gone
+        47611 already gone
+        51097 already gone
+        54620 already gone
+        58096 already gone
+        61808 already gone
+        65364 already gone
+        68922 already gone
+        72406 already gone
+        75933 already gone
+        79508 already gone
+        82968 already gone
+        86560 already gone
+        90067 already gone
+        93569 already gone
+        97120 already gone
+        856 already gone
+        4491 already gone
+        7992 already gone
+        11708 already gone
+        15276 already gone
+        18897 already gone
+        22566 already gone
+        26225 already gone
+        29802 already gone
+        33400 already gone
+        37013 already gone
+        40661 already gone
+        44289 already gone
+        47908 already gone
+        51556 already gone
+        55247 already gone
+        58931 already gone
+        62579 already gone
+        66212 already gone
+        69895 already gone
+        73578 already gone
+        77122 already gone
+        80764 already gone
+        84474 already gone
+        88175 already gone
+        91805 already gone
+        95439 already gone
+        99086 already gone
+        3048 is somebody else's now (/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/siriknowledged@1797014968 pg=3048, not /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415@1797005403 pg=3048) -- NOT signalled
+        6707 already gone
+        10384 already gone
+        13938 already gone
+        17528 already gone
+        21147 already gone
+        24752 already gone
+        28401 already gone
+        32095 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  foreign load 73% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.526 s (p25 of the last 100 readings is 0.526 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 6 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-agile,ipc2014-sat,ipc2018-sat,ipc2023-sat,ipc5-prop,ipc67-results; 936 listed row(s); env FF_LAMA_TYPE=16 -- 1008 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ladder32-typed/0.31.0-8a5618f2b26c
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 6 board(s) outstanding
+   ipc5-prop              packed: 134 wide x10 (14.5 GB budget), 8 narrow, 14 solo
+!! width - -> 9 (full, idle 4502s, foreign 73%)
+!! throttle full -> polite (Foreign(321.0))
+!! width 9 -> 6 (polite, idle 4522s, foreign 321%)
+!! width 6 -> 7 (polite, idle 4582s, foreign 282%)
+!! width 7 -> 5 (polite, idle 4602s, foreign 458%)
+!! width 5 -> 8 (polite, idle 4622s, foreign 148%)
+!! width 8 -> 6 (polite, idle 4662s, foreign 394%)
+!! width 6 -> 7 (polite, idle 4682s, foreign 256%)
+!! width 7 -> 8 (polite, idle 4742s, foreign 135%)
+!! width 8 -> 9 (polite, idle 4762s, foreign 56%)
+!! width 9 -> 8 (polite, idle 4782s, foreign 120%)
+!! width 8 -> 7 (polite, idle 4822s, foreign 236%)
+!! width 7 -> 8 (polite, idle 4942s, foreign 199%)
+!! width 8 -> 7 (polite, idle 4962s, foreign 223%)
+!! width 7 -> 8 (polite, idle 5002s, foreign 125%)
+!! width 8 -> 7 (polite, idle 5102s, foreign 211%)
+!! width 7 -> 8 (polite, idle 5122s, foreign 120%)
+!! width 8 -> 7 (polite, idle 5242s, foreign 210%)
+!! width 7 -> 8 (polite, idle 5262s, foreign 117%)
+!! width 8 -> 7 (polite, idle 5562s, foreign 295%)
+!! width 7 -> 8 (polite, idle 5582s, foreign 147%)
+!! width 8 -> 9 (polite, idle 5703s, foreign 20%)
+!! width 9 -> 8 (polite, idle 5722s, foreign 119%)
+!! width 8 -> 6 (polite, idle 5882s, foreign 324%)
+!! width 6 -> 8 (polite, idle 5902s, foreign 143%)
+   ipc5-prop              verdicts: packed 5, rho 12, solved 141, suspect 3
+   ipc5-prop              banked  153   156 -> 3
+   ipc2018-sat            packed: 47 wide x10 (14.5 GB budget), 3 narrow, 94 solo
+!! width 8 -> 5 (polite, idle 5942s, foreign 450%)
+!! width 5 -> 6 (polite, idle 5962s, foreign 323%)
+!! width 6 -> 7 (polite, idle 5982s, foreign 232%)
+!! width 7 -> 6 (polite, idle 6022s, foreign 336%)
+!! width 6 -> 5 (polite, idle 6062s, foreign 448%)
+!! width 5 -> 6 (polite, idle 6082s, foreign 331%)
+!! width 6 -> 5 (polite, idle 6122s, foreign 453%)
+!! width 5 -> 6 (polite, idle 6142s, foreign 347%)
+!! width 6 -> 8 (polite, idle 6162s, foreign 130%)
+!! width 8 -> 7 (polite, idle 6242s, foreign 249%)
+!! width 7 -> 8 (polite, idle 6282s, foreign 115%)
+!! width 8 -> 7 (polite, idle 6482s, foreign 253%)
+!! width 7 -> 8 (polite, idle 6502s, foreign 126%)
+!! width 8 -> 7 (polite, idle 6782s, foreign 239%)
+!! width 7 -> 8 (polite, idle 6802s, foreign 123%)
+!! width 8 -> 6 (polite, idle 7142s, foreign 312%)
+!! width 6 -> 8 (polite, idle 7162s, foreign 146%)
+!! width 8 -> 7 (polite, idle 7802s, foreign 217%)
+!! width 7 -> 8 (polite, idle 7822s, foreign 131%)
+!! width 8 -> 7 (polite, idle 7902s, foreign 201%)
+!! width 7 -> 8 (polite, idle 7922s, foreign 183%)
+!! width 8 -> 7 (polite, idle 8202s, foreign 280%)
+!! throttle polite -> suspended (MemoryPressure(27917.0))
+!! width 7 -> 0 (suspended, idle 8223s, foreign 96%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 8322s, foreign 65%)
+!! width 9 -> 8 (polite, idle 8342s, foreign 101%)
+!! width 8 -> 7 (polite, idle 8402s, foreign 221%)
+!! throttle polite -> suspended (MemoryPressure(23655.5))
+!! width 7 -> 0 (suspended, idle 8423s, foreign 110%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 8522s, foreign 107%)
+!! width 8 -> 7 (polite, idle 8582s, foreign 200%)
+!! width 7 -> 8 (polite, idle 8602s, foreign 166%)
+!! width 8 -> 7 (polite, idle 8622s, foreign 221%)
+!! width 7 -> 8 (polite, idle 8642s, foreign 171%)
+!! width 8 -> 7 (polite, idle 8702s, foreign 220%)
+!! width 7 -> 8 (polite, idle 8722s, foreign 154%)
+!! width 8 -> 6 (polite, idle 9102s, foreign 324%)
+!! width 6 -> 8 (polite, idle 9122s, foreign 168%)
+!! width 8 -> 7 (polite, idle 9182s, foreign 214%)
+!! width 7 -> 8 (polite, idle 9202s, foreign 117%)
+!! width 8 -> 7 (polite, idle 9382s, foreign 219%)
+!! width 7 -> 8 (polite, idle 9402s, foreign 139%)
+!! width 8 -> 6 (polite, idle 9862s, foreign 344%)
+!! width 6 -> 8 (polite, idle 9882s, foreign 118%)
+!! width 8 -> 7 (polite, idle 9962s, foreign 215%)
+!! width 7 -> 8 (polite, idle 9982s, foreign 118%)
+!! width 8 -> 7 (polite, idle 10162s, foreign 270%)
+!! width 7 -> 8 (polite, idle 10182s, foreign 113%)
+!! width 8 -> 7 (polite, idle 10482s, foreign 243%)
+!! width 7 -> 8 (polite, idle 10502s, foreign 152%)
+!! width 8 -> 9 (polite, idle 10822s, foreign 78%)
+!! width 9 -> 8 (polite, idle 10842s, foreign 107%)
+!! width 8 -> 7 (polite, idle 11042s, foreign 235%)
+!! width 7 -> 8 (polite, idle 11123s, foreign 113%)
+   ipc2018-sat            verdicts: contended 7, packed 1, rho 57, solved 77, suspect 1, swap 2
+   ipc2018-sat            banked  134   144 -> 10
+   ipc2014-sat            packed: 89 wide x10 (14.5 GB budget), 4 narrow, 75 solo
+!! width 8 -> 4 (polite, idle 11142s, foreign 559%)
+!! width 4 -> 7 (polite, idle 11162s, foreign 248%)
+!! width 7 -> 4 (polite, idle 11182s, foreign 585%)
+!! width 4 -> 5 (polite, idle 11202s, foreign 417%)
+!! width 5 -> 6 (polite, idle 11242s, foreign 307%)
+!! width 6 -> 4 (polite, idle 11262s, foreign 508%)
+!! width 4 -> 7 (polite, idle 11282s, foreign 246%)
+!! width 7 -> 4 (polite, idle 11302s, foreign 540%)
+!! width 4 -> 5 (polite, idle 11322s, foreign 430%)
+!! width 5 -> 7 (polite, idle 11342s, foreign 244%)
+!! width 7 -> 8 (polite, idle 11362s, foreign 108%)
+!! width 8 -> 7 (polite, idle 11402s, foreign 246%)
+!! width 7 -> 8 (polite, idle 11422s, foreign 115%)
+!! width 8 -> 7 (polite, idle 11702s, foreign 209%)
+!! width 7 -> 8 (polite, idle 11742s, foreign 112%)
+!! width 8 -> 7 (polite, idle 11962s, foreign 283%)
+!! width 7 -> 8 (polite, idle 12002s, foreign 137%)
+!! width 8 -> 6 (polite, idle 12242s, foreign 338%)
+!! width 6 -> 8 (polite, idle 12262s, foreign 108%)
+!! width 8 -> 9 (polite, idle 12682s, foreign 37%)
+!! width 9 -> 8 (polite, idle 12702s, foreign 113%)
+!! width 8 -> 7 (polite, idle 12782s, foreign 229%)
+!! width 7 -> 8 (polite, idle 12802s, foreign 198%)
+!! width 8 -> 7 (polite, idle 12842s, foreign 236%)
+!! width 7 -> 8 (polite, idle 12862s, foreign 126%)
+!! width 8 -> 7 (polite, idle 12942s, foreign 278%)
+!! width 7 -> 8 (polite, idle 12962s, foreign 175%)
+!! width 8 -> 7 (polite, idle 13082s, foreign 254%)
+!! width 7 -> 8 (polite, idle 13102s, foreign 113%)
+!! width 8 -> 7 (polite, idle 13462s, foreign 217%)
+!! width 7 -> 8 (polite, idle 13482s, foreign 135%)
+!! width 8 -> 7 (polite, idle 13562s, foreign 299%)
+!! width 7 -> 8 (polite, idle 13582s, foreign 117%)
+!! width 8 -> 6 (polite, idle 14582s, foreign 343%)
+!! width 6 -> 8 (polite, idle 14602s, foreign 126%)
+!! width 8 -> 7 (polite, idle 14742s, foreign 211%)
+!! width 7 -> 8 (polite, idle 14762s, foreign 149%)
+!! width 8 -> 7 (polite, idle 14922s, foreign 286%)
+!! width 7 -> 8 (polite, idle 14942s, foreign 151%)
+!! width 8 -> 7 (polite, idle 15522s, foreign 269%)
+!! width 7 -> 8 (polite, idle 15542s, foreign 138%)
+!! width 8 -> 7 (polite, idle 15642s, foreign 206%)
+   ipc2014-sat            verdicts: packed 1, rho 45, solved 120, suspect 3
+   ipc2014-sat            banked  165   168 -> 3
+   ipc2014-agile          packed: 90 wide x10 (14.5 GB budget), 6 narrow, 72 solo
+!! width 7 -> 4 (polite, idle 15762s, foreign 535%)
+!! width 4 -> 6 (polite, idle 15782s, foreign 334%)
+!! width 6 -> 4 (polite, idle 15802s, foreign 598%)
+!! width 4 -> 5 (polite, idle 15822s, foreign 410%)
+!! width 5 -> 6 (polite, idle 15842s, foreign 327%)
+!! width 6 -> 5 (polite, idle 15882s, foreign 401%)
+!! width 5 -> 7 (polite, idle 15922s, foreign 207%)
+!! width 7 -> 5 (polite, idle 16002s, foreign 496%)
+!! width 5 -> 6 (polite, idle 16022s, foreign 352%)
+!! width 6 -> 7 (polite, idle 16042s, foreign 213%)
+!! width 7 -> 8 (polite, idle 16062s, foreign 108%)
+!! width 8 -> 7 (polite, idle 16202s, foreign 246%)
+!! width 7 -> 9 (polite, idle 16242s, foreign 61%)
+!! width 9 -> 8 (polite, idle 16262s, foreign 154%)
+!! width 8 -> 7 (polite, idle 16502s, foreign 208%)
+!! width 7 -> 8 (polite, idle 16522s, foreign 106%)
+!! width 8 -> 9 (polite, idle 16543s, foreign 14%)
+!! width 9 -> 8 (polite, idle 16562s, foreign 143%)
+!! width 8 -> 7 (polite, idle 17082s, foreign 280%)
+!! width 7 -> 8 (polite, idle 17102s, foreign 147%)
+!! width 8 -> 5 (polite, operator active 0s ago, foreign 255%)
+!! width 5 -> 6 (polite, operator active 0s ago, foreign 135%)
+!! width 6 -> 1 (polite, operator active 1s ago, foreign 795%)
+!! width 1 -> 3 (polite, operator active 1s ago, foreign 457%)
+!! width 3 -> 4 (polite, operator active 5s ago, foreign 347%)
+!! width 4 -> 6 (polite, operator active 5s ago, foreign 182%)
+!! width 6 -> 5 (polite, operator active 2s ago, foreign 204%)
+!! width 5 -> 6 (polite, operator active 12s ago, foreign 176%)
+!! width 6 -> 2 (polite, operator active 1s ago, foreign 539%)
+!! width 2 -> 6 (polite, operator active 0s ago, foreign 171%)
+!! width 6 -> 5 (polite, operator active 0s ago, foreign 220%)
+!! width 5 -> 6 (polite, operator active 0s ago, foreign 173%)
+!! width 6 -> 5 (polite, operator active 0s ago, foreign 231%)
+!! width 5 -> 6 (polite, operator active 0s ago, foreign 180%)
+!! width 6 -> 5 (polite, operator active 29s ago, foreign 236%)
+!! width 5 -> 6 (polite, operator active 48s ago, foreign 172%)
+!! width 6 -> 7 (polite, idle 308s, foreign 232%)
+!! width 7 -> 8 (polite, idle 329s, foreign 170%)
+!! width 8 -> 6 (polite, idle 388s, foreign 323%)
+!! width 6 -> 7 (polite, idle 428s, foreign 240%)
+!! width 7 -> 8 (polite, idle 448s, foreign 169%)
+!! width 8 -> 6 (polite, operator active 0s ago, foreign 176%)
+!! width 6 -> 5 (polite, operator active 0s ago, foreign 269%)
+!! width 5 -> 6 (polite, operator active 0s ago, foreign 198%)
+!! width 6 -> 4 (polite, operator active 0s ago, foreign 361%)
+!! width 4 -> 6 (polite, operator active 0s ago, foreign 173%)
+!! width 6 -> 3 (polite, operator active 0s ago, foreign 419%)
+!! width 3 -> 6 (polite, operator active 0s ago, foreign 200%)
+   interrupted mid-instance (ipc-2014transport-sequential-agile11); the row is not written
+   ipc2014-agile          verdicts: demoted 4, packed 3, rho 18, solved 99, suspect 14
+   ipc2014-agile          banked  117   168 -> 51
+stopped after 1 pass(es); 439 still owed -- the next run picks them up
+439 instance(s) still owed -- rows are written, nothing is lost
+=== ladder32-typed exit 0 2026-12-11 14:52:36
+=== ladder32-plain start 2026-12-11 14:52:36 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-de7e3a72801b
+engine  ff 0.31.0 [8a5618f2b26c]
+reap    43 child(ren) recorded by an earlier run
+        22347 already gone
+        25952 already gone
+        29527 already gone
+        33077 already gone
+        36587 already gone
+        40181 already gone
+        43723 already gone
+        47279 already gone
+        50845 already gone
+        54510 already gone
+        58123 already gone
+        61715 already gone
+        65268 already gone
+        68819 already gone
+        72354 already gone
+        75932 already gone
+        79446 already gone
+        83011 already gone
+Failed to create PreventUserIdleSystemSleep assertion
+        86734 already gone
+        91040 already gone
+        96480 already gone
+        148 already gone
+        3929 already gone
+        7539 already gone
+        11123 already gone
+        14702 already gone
+        18321 already gone
+        21895 already gone
+        25468 already gone
+        29045 already gone
+        32558 already gone
+        36070 already gone
+        39593 already gone
+        43125 already gone
+        46690 already gone
+        50273 already gone
+        53826 already gone
+        57415 already gone
+        61031 already gone
+        67702 already gone
+        72277 already gone
+        75721 already gone
+        79280 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  foreign load 259% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.527 s (p25 of the last 100 readings is 0.527 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 6 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+!! width - -> 6 (full, operator active 0s ago, foreign 103%)
+subset  boards ipc2014-agile,ipc2014-sat,ipc2018-sat,ipc2023-sat,ipc5-prop,ipc67-results; 936 listed row(s); env FF_LADDER_AB=plain -- 1008 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ladder32-plain/0.31.0-8a5618f2b26c
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 6 board(s) outstanding
+   ipc5-prop              packed: 134 wide x10 (13.0 GB budget), 8 narrow, 14 solo
+=== relaunch after reboot 2026-12-11 14:55:04
+=== ladder32-typed start 2026-12-11 14:55:04 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-de7e3a72801b
+engine  ff 0.31.0 [8a5618f2b26c]
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  foreign load 368% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.527 s (p25 of the last 100 readings is 0.527 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 6 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+resume  ipc5-prop              156 row(s) read back, 153 banked -- 3 still owed
+resume  ipc2018-sat            144 row(s) read back, 134 banked -- 10 still owed
+resume  ipc2014-sat            168 row(s) read back, 165 banked -- 3 still owed
+resume  ipc2014-agile          135 row(s) read back, 117 banked -- 51 still owed
+subset  boards ipc2014-agile,ipc2014-sat,ipc2018-sat,ipc2023-sat,ipc5-prop,ipc67-results; 936 listed row(s); env FF_LAMA_TYPE=16 -- 1008 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ladder32-typed/0.31.0-8a5618f2b26c
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 6 board(s) outstanding
+!! width - -> 4 (full, operator active 79s ago, foreign 368%)
+!! throttle full -> polite (Foreign(167.7))
+!! width 4 -> 6 (polite, operator active 99s ago, foreign 168%)
+!! width 6 -> 4 (polite, operator active 0s ago, foreign 316%)
+!! width 4 -> 5 (polite, operator active 14s ago, foreign 212%)
+!! width 5 -> 4 (polite, operator active 34s ago, foreign 301%)
+!! width 4 -> 6 (polite, operator active 54s ago, foreign 197%)
+   ipc5-prop              verdicts: demoted 3
+   ipc5-prop              banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+   hold: 9 predecessor-failed row(s) wait for the keyboard to go idle (a demoted timeout is owed, not banked)
+!! throttle polite -> suspended (Game { name: "Timberborn", cpu: 100.0 })
+!! width 6 -> 0 (suspended, operator active 0s ago, foreign 194%)
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 4.00x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 3.40x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 4.83x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 4.51x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 3.64x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.16x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.18x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 2.42x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 4.48x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 3.67x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.17x its baseline -- the box is slow
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 2.72x its baseline -- the box is slow
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 5 (polite, idle 5591s, foreign 448%)
+!! throttle polite -> suspended (MemoryPressure(9837.19))
+!! width 5 -> 0 (suspended, idle 5611s, foreign 277%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 7 (polite, idle 5691s, foreign 206%)
+!! width 7 -> 6 (polite, idle 5711s, foreign 318%)
+!! width 6 -> 7 (polite, idle 5731s, foreign 278%)
+!! throttle polite -> suspended (MemoryPressure(9154.38))
+!! width 7 -> 0 (suspended, idle 5751s, foreign 80%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 5831s, foreign 34%)
+!! width 9 -> 8 (polite, idle 5871s, foreign 108%)
+!! width 8 -> 9 (polite, idle 5891s, foreign 100%)
+!! throttle polite -> suspended (MemoryPressure(11646.62))
+!! width 9 -> 0 (suspended, idle 5911s, foreign 34%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 6011s, foreign 5%)
+   ipc2018-sat            verdicts: contended 6, demoted 1, starved 2, swap 1
+   ipc2018-sat            banked    0   10 -> 10   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, idle 6051s, foreign 173%)
+!! width 8 -> 9 (polite, idle 6071s, foreign 100%)
+   ipc2014-sat            verdicts: rho 3
+   ipc2014-sat            banked    3   3 -> 0
+!! width 9 -> 10 (polite, idle 6231s, foreign -0%)
+!! width 10 -> 9 (polite, idle 6251s, foreign 100%)
+!! width 9 -> 8 (polite, idle 6331s, foreign 180%)
+!! width 8 -> 9 (polite, idle 6371s, foreign 99%)
+!! width 9 -> 7 (polite, idle 6391s, foreign 279%)
+!! width 7 -> 6 (polite, idle 6411s, foreign 316%)
+!! width 6 -> 9 (polite, idle 6451s, foreign 100%)
+!! width 9 -> 8 (polite, idle 6491s, foreign 105%)
+!! width 8 -> 9 (polite, idle 6511s, foreign 99%)
+!! width 9 -> 8 (polite, idle 6531s, foreign 106%)
+!! width 8 -> 9 (polite, idle 6571s, foreign 100%)
+!! width 9 -> 8 (polite, idle 6631s, foreign 139%)
+!! width 8 -> 7 (polite, idle 6651s, foreign 237%)
+!! width 7 -> 6 (polite, idle 6671s, foreign 385%)
+!! width 6 -> 7 (polite, idle 6691s, foreign 271%)
+!! width 7 -> 6 (polite, idle 6711s, foreign 369%)
+!! width 6 -> 2 (polite, idle 6751s, foreign 774%)
+!! width 2 -> 1 (polite, idle 6771s, foreign 897%)
+!! width 1 -> 4 (polite, idle 6791s, foreign 529%)
+!! width 4 -> 7 (polite, idle 6811s, foreign 214%)
+!! width 7 -> 8 (polite, idle 6831s, foreign 127%)
+!! width 8 -> 9 (polite, idle 6851s, foreign 100%)
+!! width 9 -> 8 (polite, idle 6891s, foreign 119%)
+!! width 8 -> 9 (polite, idle 6951s, foreign 100%)
+!! width 9 -> 8 (polite, idle 6971s, foreign 106%)
+!! width 8 -> 7 (polite, idle 6991s, foreign 230%)
+!! width 7 -> 8 (polite, idle 7031s, foreign 124%)
+!! width 8 -> 9 (polite, idle 7051s, foreign 100%)
+!! width 9 -> 7 (polite, idle 7071s, foreign 300%)
+!! width 7 -> 9 (polite, idle 7091s, foreign 97%)
+!! width 9 -> 8 (polite, idle 7271s, foreign 106%)
+!! width 8 -> 9 (polite, idle 7291s, foreign 100%)
+!! width 9 -> 8 (polite, idle 7311s, foreign 108%)
+!! width 8 -> 9 (polite, idle 7331s, foreign 99%)
+!! width 9 -> 7 (polite, idle 7371s, foreign 266%)
+!! width 7 -> 9 (polite, idle 7391s, foreign 100%)
+!! width 9 -> 8 (polite, idle 7451s, foreign 111%)
+!! width 8 -> 9 (polite, idle 7491s, foreign 100%)
+!! width 9 -> 8 (polite, idle 7511s, foreign 109%)
+!! width 8 -> 9 (polite, idle 7551s, foreign 99%)
+!! width 9 -> 7 (polite, idle 7671s, foreign 279%)
+!! width 7 -> 9 (polite, idle 7691s, foreign 99%)
+!! width 9 -> 8 (polite, idle 7791s, foreign 115%)
+!! width 8 -> 9 (polite, idle 7811s, foreign 100%)
+!! width 9 -> 8 (polite, idle 7851s, foreign 116%)
+!! width 8 -> 9 (polite, idle 7871s, foreign 99%)
+!! width 9 -> 8 (polite, idle 7891s, foreign 108%)
+!! width 8 -> 9 (polite, idle 7911s, foreign 99%)
+!! width 9 -> 8 (polite, idle 7951s, foreign 116%)
+!! width 8 -> 9 (polite, idle 7971s, foreign 99%)
+!! width 9 -> 8 (polite, idle 8051s, foreign 140%)
+!! width 8 -> 7 (polite, idle 8071s, foreign 277%)
+!! width 7 -> 8 (polite, idle 8091s, foreign 104%)
+!! width 8 -> 6 (polite, idle 8131s, foreign 366%)
+!! width 6 -> 8 (polite, idle 8171s, foreign 106%)
+!! width 8 -> 7 (polite, idle 8211s, foreign 210%)
+!! width 7 -> 8 (polite, idle 8231s, foreign 124%)
+!! width 8 -> 9 (polite, idle 8251s, foreign 99%)
+!! width 9 -> 8 (polite, idle 8291s, foreign 123%)
+!! width 8 -> 9 (polite, idle 8311s, foreign 100%)
+!! width 9 -> 8 (polite, idle 8371s, foreign 124%)
+!! width 8 -> 9 (polite, idle 8431s, foreign 100%)
+!! width 9 -> 8 (polite, idle 8471s, foreign 142%)
+!! width 8 -> 9 (polite, idle 8571s, foreign 99%)
+!! width 9 -> 8 (polite, idle 8631s, foreign 107%)
+!! width 8 -> 9 (polite, idle 8691s, foreign 99%)
+!! width 9 -> 8 (polite, idle 8711s, foreign 106%)
+!! width 8 -> 9 (polite, idle 8751s, foreign 99%)
+!! width 9 -> 8 (polite, idle 8791s, foreign 111%)
+!! width 8 -> 9 (polite, idle 8811s, foreign 99%)
+!! width 9 -> 8 (polite, idle 8971s, foreign 156%)
+!! width 8 -> 9 (polite, idle 8991s, foreign 100%)
+!! width 9 -> 8 (polite, idle 9011s, foreign 121%)
+!! width 8 -> 9 (polite, idle 9031s, foreign 100%)
+!! width 9 -> 7 (polite, idle 9091s, foreign 203%)
+!! width 7 -> 9 (polite, idle 9111s, foreign 100%)
+   ipc2014-agile          verdicts: rho 31, solved 20
+   ipc2014-agile          banked   51   51 -> 0
+   ipc67-results          packed: 236 wide x10 (14.5 GB budget), 11 narrow, 41 solo
+!! width 9 -> 7 (polite, idle 9151s, foreign 298%)
+!! width 7 -> 5 (polite, idle 9191s, foreign 490%)
+!! width 5 -> 6 (polite, idle 9251s, foreign 359%)
+!! width 6 -> 5 (polite, idle 9291s, foreign 412%)
+!! width 5 -> 8 (polite, idle 9311s, foreign 198%)
+!! width 8 -> 7 (polite, idle 9371s, foreign 214%)
+!! width 7 -> 9 (polite, idle 9411s, foreign 99%)
+!! width 9 -> 8 (polite, idle 9451s, foreign 200%)
+!! width 8 -> 6 (polite, idle 9491s, foreign 315%)
+!! width 6 -> 7 (polite, idle 9511s, foreign 213%)
+!! width 7 -> 8 (polite, idle 9531s, foreign 105%)
+!! width 8 -> 9 (polite, idle 9651s, foreign 99%)
+!! width 9 -> 8 (polite, idle 9671s, foreign 110%)
+!! width 8 -> 6 (polite, idle 9691s, foreign 305%)
+!! width 6 -> 8 (polite, idle 9711s, foreign 162%)
+!! width 8 -> 7 (polite, idle 9751s, foreign 204%)
+!! width 7 -> 8 (polite, idle 9771s, foreign 200%)
+!! width 8 -> 7 (polite, idle 9791s, foreign 218%)
+!! width 7 -> 8 (polite, idle 9831s, foreign 200%)
+!! width 8 -> 7 (polite, idle 9851s, foreign 215%)
+!! width 7 -> 9 (polite, idle 9891s, foreign 100%)
+!! width 9 -> 8 (polite, idle 9911s, foreign 200%)
+!! width 8 -> 7 (polite, idle 9931s, foreign 264%)
+!! width 7 -> 8 (polite, idle 9951s, foreign 162%)
+!! width 8 -> 9 (polite, idle 9971s, foreign 100%)
+!! width 9 -> 6 (polite, idle 9991s, foreign 361%)
+!! width 6 -> 9 (polite, idle 10011s, foreign 100%)
+!! width 9 -> 8 (polite, idle 10191s, foreign 114%)
+!! width 8 -> 9 (polite, idle 10271s, foreign 100%)
+!! width 9 -> 6 (polite, idle 10291s, foreign 341%)
+!! width 6 -> 9 (polite, idle 10311s, foreign 100%)
+!! width 9 -> 8 (polite, idle 10391s, foreign 105%)
+!! width 8 -> 9 (polite, idle 10411s, foreign 99%)
+!! width 9 -> 8 (polite, idle 10551s, foreign 122%)
+!! width 8 -> 9 (polite, idle 10571s, foreign 100%)
+!! width 9 -> 6 (polite, idle 10591s, foreign 312%)
+!! width 6 -> 9 (polite, idle 10611s, foreign 100%)
+!! width 9 -> 8 (polite, idle 10691s, foreign 110%)
+!! width 8 -> 3 (polite, idle 10731s, foreign 656%)
+!! width 3 -> 1 (polite, idle 10751s, foreign 912%)
+!! width 1 -> 4 (polite, idle 10771s, foreign 563%)
+!! width 4 -> 1 (polite, idle 10791s, foreign 960%)
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 2.13x its baseline -- the box is slow
+!! width 1 -> 5 (polite, idle 10951s, foreign 496%)
+!! width 5 -> 7 (polite, idle 10971s, foreign 260%)
+!! width 7 -> 6 (polite, idle 10991s, foreign 309%)
+!! width 6 -> 5 (polite, idle 11011s, foreign 401%)
+!! width 5 -> 7 (polite, idle 11031s, foreign 294%)
+!! width 7 -> 6 (polite, idle 11051s, foreign 379%)
+!! width 6 -> 8 (polite, idle 11111s, foreign 124%)
+!! width 8 -> 6 (polite, idle 11151s, foreign 339%)
+!! width 6 -> 7 (polite, idle 11171s, foreign 235%)
+!! width 7 -> 6 (polite, idle 11191s, foreign 310%)
+!! canary trucks-propositional/8@49280cb92c9e+r2 at 1.27x its baseline -- the box is slow
+!! width 6 -> 7 (polite, idle 11211s, foreign 274%)
+!! width 7 -> 8 (polite, idle 11231s, foreign 106%)
+!! width 8 -> 9 (polite, idle 11251s, foreign 99%)
+!! width 9 -> 8 (polite, idle 11271s, foreign 158%)
+!! width 8 -> 9 (polite, idle 11291s, foreign 100%)
+!! width 9 -> 8 (polite, idle 11331s, foreign 106%)
+!! width 8 -> 9 (polite, idle 11351s, foreign 100%)
+!! width 9 -> 8 (polite, idle 11411s, foreign 110%)
+!! width 8 -> 9 (polite, idle 11431s, foreign 99%)
+!! width 9 -> 6 (polite, idle 11511s, foreign 311%)
+!! width 6 -> 9 (polite, idle 11531s, foreign 99%)
+!! width 9 -> 7 (polite, idle 11631s, foreign 234%)
+!! width 7 -> 9 (polite, idle 11651s, foreign 100%)
+!! width 9 -> 8 (polite, idle 11691s, foreign 105%)
+!! width 8 -> 9 (polite, idle 11731s, foreign 100%)
+!! width 9 -> 7 (polite, idle 11751s, foreign 216%)
+!! width 7 -> 9 (polite, idle 11771s, foreign 99%)
+!! width 9 -> 8 (polite, idle 11791s, foreign 106%)
+!! width 8 -> 6 (polite, idle 11811s, foreign 337%)
+!! width 6 -> 9 (polite, idle 11831s, foreign 99%)
+!! width 9 -> 8 (polite, idle 11871s, foreign 105%)
+!! width 8 -> 9 (polite, idle 11891s, foreign 100%)
+!! width 9 -> 7 (polite, idle 11911s, foreign 282%)
+!! width 7 -> 6 (polite, idle 11931s, foreign 302%)
+!! width 6 -> 9 (polite, idle 11951s, foreign 99%)
+!! width 9 -> 8 (polite, idle 12011s, foreign 128%)
+!! width 8 -> 9 (polite, idle 12051s, foreign 99%)
+!! width 9 -> 8 (polite, idle 12091s, foreign 113%)
+!! width 8 -> 7 (polite, idle 12111s, foreign 218%)
+!! width 7 -> 9 (polite, idle 12131s, foreign 100%)
+!! width 9 -> 8 (polite, idle 12191s, foreign 106%)
+!! width 8 -> 9 (polite, idle 12211s, foreign 99%)
+!! width 9 -> 8 (polite, idle 12311s, foreign 112%)
+   ipc67-results          verdicts: hot 2, rho 14, solved 263, thermal 9
+   ipc67-results          banked  279   288 -> 9
+   ipc2023-sat            packed: 20 wide x10 (14.5 GB budget), 0 narrow, 64 solo
+!! width 8 -> 7 (polite, idle 12331s, foreign 300%)
+!! width 7 -> 9 (polite, idle 12351s, foreign 99%)
+!! width 9 -> 8 (polite, idle 12471s, foreign 106%)
+!! width 8 -> 9 (polite, idle 12491s, foreign 100%)
+!! width 9 -> 8 (polite, idle 12791s, foreign 129%)
+!! width 8 -> 9 (polite, idle 12811s, foreign 100%)
+!! width 9 -> 8 (polite, idle 12891s, foreign 119%)
+!! width 8 -> 9 (polite, idle 12911s, foreign 100%)
+!! width 9 -> 8 (polite, idle 12951s, foreign 116%)
+!! width 8 -> 9 (polite, idle 12971s, foreign 100%)
+!! width 9 -> 6 (polite, idle 13091s, foreign 317%)
+!! width 6 -> 9 (polite, idle 13111s, foreign 99%)
+!! width 9 -> 8 (polite, idle 13191s, foreign 130%)
+!! width 8 -> 9 (polite, idle 13211s, foreign 100%)
+!! width 9 -> 8 (polite, idle 13251s, foreign 182%)
+!! width 8 -> 9 (polite, idle 13291s, foreign 99%)
+!! width 9 -> 7 (polite, idle 13311s, foreign 211%)
+!! width 7 -> 9 (polite, idle 13331s, foreign 100%)
+!! width 9 -> 7 (polite, idle 13391s, foreign 263%)
+!! width 7 -> 9 (polite, idle 13411s, foreign 100%)
+!! width 9 -> 8 (polite, idle 13431s, foreign 116%)
+!! width 8 -> 9 (polite, idle 13451s, foreign 100%)
+!! width 9 -> 8 (polite, idle 13531s, foreign 109%)
+!! width 8 -> 9 (polite, idle 13551s, foreign 100%)
+!! width 9 -> 8 (polite, idle 13611s, foreign 106%)
+!! width 8 -> 9 (polite, idle 13651s, foreign 100%)
+!! width 9 -> 7 (polite, idle 13691s, foreign 282%)
+!! width 7 -> 9 (polite, idle 13711s, foreign 100%)
+!! width 9 -> 8 (polite, idle 13771s, foreign 119%)
+!! width 8 -> 9 (polite, idle 13811s, foreign 99%)
+!! width 9 -> 8 (polite, idle 13891s, foreign 122%)
+!! width 8 -> 9 (polite, idle 13911s, foreign 99%)
+!! width 9 -> 7 (polite, idle 13931s, foreign 263%)
+!! width 7 -> 9 (polite, idle 13951s, foreign 99%)
+!! width 9 -> 8 (polite, idle 13971s, foreign 106%)
+!! width 8 -> 9 (polite, idle 13991s, foreign 99%)
+!! width 9 -> 8 (polite, idle 14071s, foreign 116%)
+!! width 8 -> 9 (polite, idle 14111s, foreign 100%)
+!! width 9 -> 7 (polite, idle 14231s, foreign 211%)
+!! width 7 -> 9 (polite, idle 14251s, foreign 100%)
+!! width 9 -> 8 (polite, idle 14371s, foreign 111%)
+!! width 8 -> 9 (polite, idle 14391s, foreign 100%)
+!! width 9 -> 8 (polite, idle 14451s, foreign 116%)
+!! width 8 -> 9 (polite, idle 14471s, foreign 100%)
+!! width 9 -> 8 (polite, idle 14631s, foreign 106%)
+!! width 8 -> 9 (polite, idle 14671s, foreign 100%)
+!! width 9 -> 8 (polite, idle 14691s, foreign 106%)
+!! width 8 -> 9 (polite, idle 14711s, foreign 100%)
+!! width 9 -> 8 (polite, idle 14751s, foreign 110%)
+!! width 8 -> 9 (polite, idle 14831s, foreign 99%)
+!! width 9 -> 8 (polite, idle 14871s, foreign 109%)
+!! width 8 -> 9 (polite, idle 14891s, foreign 98%)
+!! width 9 -> 8 (polite, idle 14931s, foreign 109%)
+!! width 8 -> 7 (polite, idle 14951s, foreign 205%)
+!! width 7 -> 9 (polite, idle 14971s, foreign 100%)
+!! width 9 -> 8 (polite, idle 15111s, foreign 155%)
+!! width 8 -> 9 (polite, idle 15151s, foreign 99%)
+!! width 9 -> 8 (polite, idle 15191s, foreign 121%)
+!! width 8 -> 9 (polite, idle 15211s, foreign 100%)
+!! width 9 -> 8 (polite, idle 15231s, foreign 106%)
+!! width 8 -> 9 (polite, idle 15291s, foreign 100%)
+!! width 9 -> 8 (polite, idle 15411s, foreign 158%)
+!! width 8 -> 9 (polite, idle 15431s, foreign 100%)
+!! width 9 -> 8 (polite, idle 15531s, foreign 157%)
+!! width 8 -> 9 (polite, idle 15571s, foreign 100%)
+!! width 9 -> 8 (polite, idle 15691s, foreign 107%)
+!! width 8 -> 9 (polite, idle 15711s, foreign 99%)
+!! width 9 -> 8 (polite, idle 15751s, foreign 106%)
+!! width 8 -> 7 (polite, idle 15791s, foreign 290%)
+!! width 7 -> 9 (polite, idle 15811s, foreign 99%)
+!! width 9 -> 8 (polite, idle 15831s, foreign 126%)
+!! width 8 -> 9 (polite, idle 15851s, foreign 100%)
+!! width 9 -> 8 (polite, idle 16071s, foreign 120%)
+!! width 8 -> 6 (polite, idle 16091s, foreign 326%)
+   ipc2023-sat            verdicts: rho 50, solved 34
+   ipc2023-sat            banked   84   84 -> 0
+== pass 2 -- 3 board(s) outstanding
+!! width 6 -> 9 (polite, idle 16111s, foreign 100%)
+!! width 9 -> 8 (polite, idle 16231s, foreign 104%)
+!! width 8 -> 9 (polite, idle 16251s, foreign 100%)
+   ipc5-prop              verdicts: rho 3
+   ipc5-prop              banked    3   3 -> 0
+!! width 9 -> 6 (polite, idle 16391s, foreign 304%)
+!! width 6 -> 8 (polite, idle 16411s, foreign 111%)
+!! width 8 -> 9 (polite, idle 16431s, foreign 99%)
+!! width 9 -> 8 (polite, idle 16551s, foreign 150%)
+!! width 8 -> 9 (polite, idle 16571s, foreign 100%)
+!! width 9 -> 7 (polite, idle 16691s, foreign 264%)
+!! width 7 -> 8 (polite, idle 16711s, foreign 124%)
+!! width 8 -> 9 (polite, idle 16731s, foreign 100%)
+   ipc67-results          verdicts: solved 9
+   ipc67-results          banked    9   9 -> 0
+!! throttle polite -> suspended (MemoryPressure(20257.19))
+!! width 9 -> 0 (suspended, idle 16791s, foreign 80%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 10 (polite, idle 16891s, foreign -0%)
+!! width 10 -> 9 (polite, idle 16911s, foreign 27%)
+!! width 9 -> 8 (polite, idle 16931s, foreign 159%)
+!! width 8 -> 9 (polite, idle 16951s, foreign 96%)
+!! width 9 -> 8 (polite, idle 16971s, foreign 119%)
+!! width 8 -> 6 (polite, idle 16991s, foreign 318%)
+!! width 6 -> 9 (polite, idle 17011s, foreign 99%)
+!! throttle polite -> suspended (MemoryPressure(17900.75))
+!! width 9 -> 0 (suspended, idle 17031s, foreign 138%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 8 (polite, idle 17131s, foreign 123%)
+!! width 8 -> 6 (polite, idle 17231s, foreign 374%)
+   ipc2018-sat            verdicts: contended 5, rho 2, starved 1, swap 2
+   ipc2018-sat            banked    2   10 -> 8
+== pass 3 -- 1 board(s) outstanding
+!! width 6 -> 8 (polite, idle 17251s, foreign 188%)
+!! throttle polite -> suspended (MemoryPressure(26933.69))
+!! width 8 -> 0 (suspended, idle 17271s, foreign 131%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 10 (polite, idle 17371s, foreign -0%)
+!! width 10 -> 9 (polite, idle 17391s, foreign 24%)
+!! width 9 -> 8 (polite, idle 17411s, foreign 105%)
+   ipc2018-sat            verdicts: contended 5, swap 1, window 2
+   ipc2018-sat            banked    2   8 -> 6
+== pass 4 -- 1 board(s) outstanding
+!! width 8 -> 9 (polite, idle 17431s, foreign 100%)
+   ipc2018-sat            verdicts: contended 6
+   ipc2018-sat            banked    0   6 -> 6   [DEGRADED -- not banked, work owed]
+!! width 9 -> 10 (polite, idle 17471s, foreign -0%)
+!! width 10 -> 9 (polite, idle 17491s, foreign 18%)
+== pass 5 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: contended 4, window 2
+   ipc2018-sat            banked    2   6 -> 4
+== pass 6 -- 1 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(18727.44))
+!! width 9 -> 0 (suspended, idle 17551s, foreign 32%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 9 (polite, idle 17651s, foreign 28%)
+   ipc2018-sat            verdicts: contended 3, starved 1
+   ipc2018-sat            banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 9 -> 10 (polite, idle 17731s, foreign -0%)
+!! width 10 -> 8 (polite, idle 17751s, foreign 130%)
+== pass 7 -- 1 board(s) outstanding
+!! throttle polite -> suspended (MemoryPressure(18648.44))
+!! width 8 -> 0 (suspended, idle 17771s, foreign 100%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 10 (polite, idle 17871s, foreign -0%)
+!! width 10 -> 9 (polite, idle 17891s, foreign 87%)
+   ipc2018-sat            verdicts: starved 1, window 3
+   ipc2018-sat            banked    3   4 -> 1
+== pass 8 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: contended 1
+   ipc2018-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 10 (polite, idle 17991s, foreign -0%)
+== pass 9 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: window 1
+   ipc2018-sat            banked    1   1 -> 0
+SWEEP COMPLETE -- 439 banked in 9 pass(es)
+=== ladder32-typed exit 0 2026-12-11 20:59:27
+=== ladder32-plain start 2026-12-11 20:59:27 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-de7e3a72801b
+engine  ff 0.31.0 [8a5618f2b26c]
+reap    69 child(ren) recorded by an earlier run
+        14072 already gone
+        16971 already gone
+        19845 already gone
+        22642 already gone
+        25506 already gone
+        28306 already gone
+        31162 already gone
+        34028 already gone
+        36900 already gone
+        39789 already gone
+        42685 already gone
+        45541 already gone
+        48393 already gone
+        51249 already gone
+        54133 already gone
+        57034 already gone
+        59943 already gone
+        62835 already gone
+        65731 already gone
+        68653 already gone
+        71559 already gone
+        74464 already gone
+        77264 already gone
+        80071 already gone
+        82928 already gone
+        85824 already gone
+        88760 already gone
+        91537 already gone
+        94458 already gone
+        97402 already gone
+        1010 already gone
+        4183 already gone
+        7039 already gone
+        9959 already gone
+        12839 already gone
+        15709 already gone
+        18585 already gone
+        21477 already gone
+        24331 already gone
+        27197 already gone
+        30385 already gone
+        33407 already gone
+        36305 already gone
+        39174 already gone
+        42057 already gone
+        44621 already gone
+        47267 already gone
+        49923 already gone
+        52686 already gone
+        55328 already gone
+        58025 already gone
+        60673 already gone
+        63335 already gone
+        65995 already gone
+        68714 already gone
+        71367 already gone
+        74028 already gone
+        76690 already gone
+        79336 already gone
+        81989 already gone
+        84654 already gone
+        87313 already gone
+        89970 already gone
+        92626 already gone
+        95325 already gone
+        98015 already gone
+        1231 already gone
+        4133 already gone
+        6933 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.518 s (p25 of the last 100 readings is 0.518 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 6 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc2014-agile,ipc2014-sat,ipc2018-sat,ipc2023-sat,ipc5-prop,ipc67-results; 936 listed row(s); env FF_LADDER_AB=plain -- 1008 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/ladder32-plain/0.31.0-8a5618f2b26c
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 6 board(s) outstanding
+   ipc5-prop              packed: 134 wide x10 (14.5 GB budget), 8 narrow, 14 solo
+!! width - -> 9 (full, idle 17996s, foreign 6%)
+!! width 9 -> 8 (full, idle 18016s, foreign 179%)
+!! throttle full -> polite (Foreign(299.0))
+!! width 8 -> 7 (polite, quiet hours, idle 18036s, foreign 299%)
+!! width 7 -> 8 (polite, quiet hours, idle 18056s, foreign 198%)
+!! width 8 -> 9 (polite, quiet hours, idle 18116s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 18136s, foreign 209%)
+!! width 7 -> 8 (polite, quiet hours, idle 18156s, foreign 125%)
+!! width 8 -> 9 (polite, quiet hours, idle 18176s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 18196s, foreign 266%)
+!! width 7 -> 8 (polite, quiet hours, idle 18216s, foreign 199%)
+!! width 8 -> 7 (polite, quiet hours, idle 18276s, foreign 212%)
+!! width 7 -> 8 (polite, quiet hours, idle 18316s, foreign 196%)
+!! width 8 -> 9 (polite, quiet hours, idle 18336s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 18416s, foreign 106%)
+!! width 8 -> 7 (polite, quiet hours, idle 18436s, foreign 253%)
+!! width 7 -> 9 (polite, quiet hours, idle 18456s, foreign 100%)
+!! width 9 -> 6 (polite, quiet hours, idle 18496s, foreign 304%)
+!! width 6 -> 9 (polite, quiet hours, idle 18516s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 18616s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 18636s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 18656s, foreign 157%)
+!! width 8 -> 9 (polite, quiet hours, idle 18696s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 18736s, foreign 149%)
+!! width 8 -> 7 (polite, quiet hours, idle 18796s, foreign 287%)
+!! width 7 -> 9 (polite, quiet hours, idle 18816s, foreign 99%)
+!! width 9 -> 6 (polite, quiet hours, idle 18956s, foreign 322%)
+!! width 6 -> 8 (polite, quiet hours, idle 18976s, foreign 199%)
+!! width 8 -> 7 (polite, quiet hours, idle 18996s, foreign 290%)
+!! width 7 -> 8 (polite, quiet hours, idle 19016s, foreign 130%)
+!! width 8 -> 9 (polite, quiet hours, idle 19036s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 19056s, foreign 201%)
+!! width 7 -> 9 (polite, quiet hours, idle 19076s, foreign 98%)
+!! width 9 -> 6 (polite, quiet hours, idle 19096s, foreign 346%)
+!! width 6 -> 9 (polite, quiet hours, idle 19116s, foreign 99%)
+   ipc5-prop              verdicts: rho 13, solved 143
+   ipc5-prop              banked  156   156 -> 0
+   ipc2018-sat            packed: 47 wide x10 (14.5 GB budget), 3 narrow, 94 solo
+!! width 9 -> 6 (polite, quiet hours, idle 19136s, foreign 333%)
+!! width 6 -> 7 (polite, quiet hours, idle 19156s, foreign 285%)
+!! width 7 -> 8 (polite, quiet hours, idle 19197s, foreign 111%)
+!! width 8 -> 6 (polite, quiet hours, idle 19216s, foreign 399%)
+!! width 6 -> 5 (polite, quiet hours, idle 19256s, foreign 498%)
+!! width 5 -> 8 (polite, quiet hours, idle 19296s, foreign 200%)
+!! width 8 -> 9 (polite, quiet hours, idle 19336s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 19416s, foreign 196%)
+!! width 8 -> 9 (polite, quiet hours, idle 19456s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 19476s, foreign 126%)
+!! width 8 -> 9 (polite, quiet hours, idle 19496s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 19616s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 19636s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 19656s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 19696s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 19796s, foreign 140%)
+!! width 8 -> 9 (polite, quiet hours, idle 19816s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 19916s, foreign 127%)
+!! width 8 -> 9 (polite, quiet hours, idle 19936s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 20016s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 20036s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 20096s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 20116s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20136s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 20176s, foreign 77%)
+!! width 9 -> 8 (polite, quiet hours, idle 20216s, foreign 159%)
+!! width 8 -> 9 (polite, quiet hours, idle 20236s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20276s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 20296s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20376s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 20396s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 20456s, foreign 165%)
+!! width 8 -> 9 (polite, quiet hours, idle 20496s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20516s, foreign 163%)
+!! width 8 -> 9 (polite, quiet hours, idle 20556s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20616s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 20656s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 20696s, foreign 149%)
+!! width 8 -> 9 (polite, quiet hours, idle 20736s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20796s, foreign 165%)
+!! width 8 -> 9 (polite, quiet hours, idle 20836s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 20856s, foreign 146%)
+!! width 8 -> 9 (polite, quiet hours, idle 20876s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 20996s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 21016s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 21036s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 21056s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 21096s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 21116s, foreign 25%)
+!! width 9 -> 8 (polite, quiet hours, idle 21196s, foreign 111%)
+!! width 8 -> 7 (polite, quiet hours, idle 21216s, foreign 270%)
+!! width 7 -> 9 (polite, quiet hours, idle 21236s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 21256s, foreign 109%)
+!! width 8 -> 9 (polite, quiet hours, idle 21276s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 21296s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 21316s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 21336s, foreign 117%)
+!! width 8 -> 9 (polite, quiet hours, idle 21356s, foreign 100%)
+!! throttle polite -> suspended (MemoryPressure(16010.56))
+!! width 9 -> 0 (suspended, quiet hours, idle 21376s, foreign 70%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 10 (polite, quiet hours, idle 21476s, foreign -0%)
+!! width 10 -> 9 (polite, quiet hours, idle 21496s, foreign 31%)
+!! width 9 -> 7 (polite, quiet hours, idle 21516s, foreign 204%)
+!! width 7 -> 9 (polite, quiet hours, idle 21536s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 21576s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 21596s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 21816s, foreign 279%)
+!! width 7 -> 9 (polite, quiet hours, idle 21836s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 21856s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 21896s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 21916s, foreign 134%)
+!! width 8 -> 9 (polite, quiet hours, idle 21956s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 22176s, foreign 146%)
+!! width 8 -> 9 (polite, quiet hours, idle 22196s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 22216s, foreign 143%)
+!! width 8 -> 9 (polite, quiet hours, idle 22236s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 22256s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 22296s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 22336s, foreign 122%)
+!! width 8 -> 9 (polite, quiet hours, idle 22356s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 22396s, foreign 130%)
+!! width 8 -> 9 (polite, quiet hours, idle 22416s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 22436s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 22456s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 22516s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 22556s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 22816s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 22876s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 22916s, foreign 148%)
+!! width 8 -> 9 (polite, quiet hours, idle 22936s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 23016s, foreign 124%)
+!! width 8 -> 9 (polite, quiet hours, idle 23036s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23196s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 23236s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 23256s, foreign 207%)
+!! width 7 -> 9 (polite, quiet hours, idle 23276s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23316s, foreign 128%)
+!! width 8 -> 9 (polite, quiet hours, idle 23336s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23376s, foreign 115%)
+!! width 8 -> 9 (polite, quiet hours, idle 23396s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23416s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 23436s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 23516s, foreign 104%)
+!! width 8 -> 6 (polite, quiet hours, idle 23556s, foreign 319%)
+!! width 6 -> 9 (polite, quiet hours, idle 23576s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 23616s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 23636s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23656s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 23676s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23736s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 23756s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 23776s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 23796s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 23856s, foreign 116%)
+!! width 8 -> 9 (polite, quiet hours, idle 23876s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 23956s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 23976s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 24036s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 24056s, foreign 100%)
+   ipc2018-sat            verdicts: contended 7, packed 1, rho 59, solved 77, starved 1
+   ipc2018-sat            banked  136   144 -> 8
+   ipc2014-sat            packed: 89 wide x10 (14.5 GB budget), 4 narrow, 75 solo
+!! width 9 -> 6 (polite, quiet hours, idle 24116s, foreign 400%)
+!! width 6 -> 7 (polite, quiet hours, idle 24176s, foreign 298%)
+!! width 7 -> 8 (polite, quiet hours, idle 24196s, foreign 199%)
+!! width 8 -> 6 (polite, quiet hours, idle 24216s, foreign 387%)
+!! width 6 -> 8 (polite, quiet hours, idle 24256s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 24276s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 24296s, foreign 198%)
+!! width 8 -> 9 (polite, quiet hours, idle 24316s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 24336s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 24356s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 24516s, foreign 114%)
+!! width 8 -> 7 (polite, quiet hours, idle 24536s, foreign 202%)
+!! width 7 -> 8 (polite, quiet hours, idle 24556s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 24596s, foreign 100%)
+!! width 9 -> 10 (polite, quiet hours, idle 24616s, foreign -0%)
+!! width 10 -> 8 (polite, quiet hours, idle 24636s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 24656s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 24696s, foreign 128%)
+!! width 8 -> 9 (polite, quiet hours, idle 24716s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 24836s, foreign 119%)
+!! width 8 -> 9 (polite, quiet hours, idle 24876s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 24956s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 24976s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 24996s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 25016s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25076s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 25096s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 25176s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 25196s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25356s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 25376s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25416s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 25436s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25536s, foreign 109%)
+!! width 8 -> 9 (polite, quiet hours, idle 25556s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 25576s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 25596s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 25616s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 25636s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25656s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 25676s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 25756s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 25776s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 25816s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 25836s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25876s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 25936s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 25956s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 25976s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 26016s, foreign 120%)
+!! width 8 -> 9 (polite, quiet hours, idle 26056s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 26076s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 26096s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 26116s, foreign 109%)
+!! width 8 -> 9 (polite, quiet hours, idle 26156s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 26196s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 26236s, foreign 100%)
+!! width 9 -> 6 (polite, quiet hours, idle 26336s, foreign 354%)
+!! width 6 -> 9 (polite, quiet hours, idle 26356s, foreign 98%)
+!! width 9 -> 8 (polite, quiet hours, idle 26436s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 26456s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 26616s, foreign 124%)
+!! width 8 -> 7 (polite, quiet hours, idle 26636s, foreign 298%)
+!! width 7 -> 8 (polite, quiet hours, idle 26656s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 26716s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 26916s, foreign 105%)
+!! width 8 -> 7 (polite, quiet hours, idle 26936s, foreign 279%)
+!! width 7 -> 9 (polite, quiet hours, idle 26956s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 27036s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 27056s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 27236s, foreign 277%)
+!! width 7 -> 9 (polite, quiet hours, idle 27256s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 27276s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 27296s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 27376s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 27396s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 27496s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 27516s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 27536s, foreign 216%)
+!! width 7 -> 9 (polite, quiet hours, idle 27556s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 27596s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 27616s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 27736s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 27776s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 27796s, foreign 131%)
+!! width 8 -> 9 (polite, quiet hours, idle 27816s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 27836s, foreign 283%)
+!! width 7 -> 8 (polite, quiet hours, idle 27856s, foreign 109%)
+!! width 8 -> 9 (polite, quiet hours, idle 27896s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 28036s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 28056s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 28096s, foreign 116%)
+!! width 8 -> 6 (polite, quiet hours, idle 28136s, foreign 308%)
+!! width 6 -> 9 (polite, quiet hours, idle 28156s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 28316s, foreign 198%)
+!! width 8 -> 9 (polite, quiet hours, idle 28336s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 28376s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 28396s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 28436s, foreign 282%)
+!! width 7 -> 8 (polite, quiet hours, idle 28456s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 28476s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 28516s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 28536s, foreign 100%)
+   ipc2014-sat            verdicts: rho 51, solved 115, suspect 2
+   ipc2014-sat            banked  166   168 -> 2
+   ipc2014-agile          packed: 90 wide x10 (14.5 GB budget), 6 narrow, 72 solo
+!! width 9 -> 5 (polite, quiet hours, idle 28596s, foreign 466%)
+!! width 5 -> 7 (polite, quiet hours, idle 28616s, foreign 203%)
+!! width 7 -> 5 (polite, quiet hours, idle 28636s, foreign 404%)
+!! width 5 -> 7 (polite, quiet hours, idle 28656s, foreign 299%)
+!! width 7 -> 8 (polite, quiet hours, idle 28696s, foreign 200%)
+!! width 8 -> 7 (polite, quiet hours, idle 28716s, foreign 226%)
+!! width 7 -> 6 (polite, quiet hours, idle 28736s, foreign 390%)
+!! width 6 -> 4 (polite, quiet hours, idle 28756s, foreign 575%)
+!! width 4 -> 9 (polite, quiet hours, idle 28776s, foreign 100%)
+!! width 9 -> 10 (polite, quiet hours, idle 28796s, foreign -0%)
+!! width 10 -> 7 (polite, quiet hours, idle 28816s, foreign 210%)
+!! width 7 -> 8 (polite, quiet hours, idle 28836s, foreign 124%)
+!! width 8 -> 9 (polite, quiet hours, idle 28856s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 28956s, foreign 180%)
+!! width 8 -> 7 (polite, quiet hours, idle 28976s, foreign 242%)
+!! width 7 -> 9 (polite, quiet hours, idle 28996s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 29036s, foreign 272%)
+!! width 7 -> 9 (polite, quiet hours, idle 29076s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 29096s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 29116s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 29236s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 29296s, foreign 99%)
+!! width 9 -> 6 (polite, quiet hours, idle 29356s, foreign 304%)
+!! width 6 -> 9 (polite, quiet hours, idle 29376s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 29476s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 29536s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 29556s, foreign 162%)
+!! width 8 -> 9 (polite, quiet hours, idle 29576s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 29616s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 29636s, foreign 99%)
+!! width 9 -> 6 (polite, quiet hours, idle 29656s, foreign 305%)
+!! width 6 -> 9 (polite, quiet hours, idle 29676s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 29696s, foreign 120%)
+!! width 8 -> 9 (polite, quiet hours, idle 29716s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 29736s, foreign 208%)
+!! width 7 -> 9 (polite, quiet hours, idle 29756s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 29856s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 29876s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 29916s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 29936s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 29956s, foreign 288%)
+!! width 7 -> 9 (polite, quiet hours, idle 29976s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 30136s, foreign 164%)
+!! width 8 -> 9 (polite, quiet hours, idle 30176s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 30276s, foreign 295%)
+!! width 7 -> 9 (polite, quiet hours, idle 30296s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 30436s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 30476s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 30516s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 30536s, foreign 100%)
+!! width 9 -> 10 (polite, quiet hours, idle 30576s, foreign -0%)
+!! width 10 -> 8 (polite, quiet hours, idle 30596s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 30636s, foreign 80%)
+!! width 9 -> 8 (polite, quiet hours, idle 30696s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 30716s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 30736s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 30756s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 30816s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 30856s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 30916s, foreign 280%)
+!! width 7 -> 9 (polite, quiet hours, idle 30936s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 30996s, foreign 111%)
+!! width 8 -> 9 (polite, quiet hours, idle 31016s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 31036s, foreign 116%)
+!! width 8 -> 9 (polite, quiet hours, idle 31076s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 31116s, foreign 116%)
+!! width 8 -> 9 (polite, quiet hours, idle 31136s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 31176s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 31196s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 31336s, foreign 126%)
+!! width 8 -> 9 (polite, quiet hours, idle 31376s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 31416s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 31436s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 31696s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 31736s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 31816s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 31836s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 31896s, foreign 291%)
+!! width 7 -> 9 (polite, quiet hours, idle 31916s, foreign 98%)
+!! width 9 -> 8 (polite, quiet hours, idle 32056s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 32096s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 32216s, foreign 119%)
+!! width 8 -> 9 (polite, quiet hours, idle 32236s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 32276s, foreign 116%)
+!! width 8 -> 9 (polite, quiet hours, idle 32296s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 32336s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 32356s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 32376s, foreign 138%)
+!! width 8 -> 9 (polite, quiet hours, idle 32396s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 32436s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 32476s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 32516s, foreign 138%)
+!! width 8 -> 9 (polite, quiet hours, idle 32536s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 32616s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 32636s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 32736s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 32756s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 32836s, foreign 296%)
+!! width 7 -> 8 (polite, quiet hours, idle 32856s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 32876s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 32936s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 32956s, foreign 100%)
+!! width 9 -> 10 (polite, quiet hours, idle 32996s, foreign -0%)
+!! width 10 -> 8 (polite, quiet hours, idle 33016s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 33036s, foreign 99%)
+   ipc2014-agile          verdicts: rho 53, solved 114, suspect 1
+   ipc2014-agile          banked  167   168 -> 1
+   ipc67-results          packed: 236 wide x10 (14.5 GB budget), 11 narrow, 41 solo
+!! width 9 -> 10 (polite, quiet hours, idle 33056s, foreign -0%)
+!! width 10 -> 5 (polite, quiet hours, idle 33076s, foreign 409%)
+!! width 5 -> 3 (polite, quiet hours, idle 33096s, foreign 664%)
+!! width 3 -> 6 (polite, quiet hours, idle 33116s, foreign 308%)
+!! width 6 -> 4 (polite, quiet hours, idle 33136s, foreign 594%)
+!! width 4 -> 8 (polite, quiet hours, idle 33156s, foreign 199%)
+!! width 8 -> 6 (polite, quiet hours, idle 33176s, foreign 397%)
+!! width 6 -> 7 (polite, quiet hours, idle 33196s, foreign 298%)
+!! width 7 -> 8 (polite, quiet hours, idle 33236s, foreign 198%)
+!! width 8 -> 7 (polite, quiet hours, idle 33296s, foreign 297%)
+!! width 7 -> 9 (polite, quiet hours, idle 33336s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 33416s, foreign 200%)
+!! width 8 -> 6 (polite, quiet hours, idle 33456s, foreign 308%)
+!! width 6 -> 7 (polite, quiet hours, idle 33476s, foreign 284%)
+!! width 7 -> 8 (polite, quiet hours, idle 33536s, foreign 112%)
+!! width 8 -> 7 (polite, quiet hours, idle 33576s, foreign 210%)
+!! width 7 -> 9 (polite, quiet hours, idle 33596s, foreign 76%)
+!! width 9 -> 8 (polite, quiet hours, idle 33656s, foreign 160%)
+!! width 8 -> 7 (polite, quiet hours, idle 33696s, foreign 204%)
+!! width 7 -> 8 (polite, quiet hours, idle 33736s, foreign 198%)
+!! width 8 -> 9 (polite, quiet hours, idle 33796s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 33816s, foreign 199%)
+!! width 8 -> 9 (polite, quiet hours, idle 33896s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 33936s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 33976s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 34056s, foreign 118%)
+!! width 8 -> 9 (polite, quiet hours, idle 34076s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 34096s, foreign 241%)
+!! width 7 -> 8 (polite, quiet hours, idle 34116s, foreign 136%)
+!! width 8 -> 9 (polite, quiet hours, idle 34136s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 34176s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 34196s, foreign 98%)
+!! width 9 -> 8 (polite, quiet hours, idle 34236s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 34256s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 34276s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 34316s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 34356s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 34376s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 34396s, foreign 155%)
+!! width 8 -> 9 (polite, quiet hours, idle 34416s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 34456s, foreign 182%)
+!! width 8 -> 9 (polite, quiet hours, idle 34476s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 34536s, foreign 141%)
+!! width 8 -> 9 (polite, quiet hours, idle 34556s, foreign 79%)
+!! width 9 -> 8 (polite, quiet hours, idle 34696s, foreign 117%)
+!! width 8 -> 9 (polite, quiet hours, idle 34716s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 34756s, foreign 273%)
+!! width 7 -> 6 (polite, quiet hours, idle 34776s, foreign 350%)
+!! width 6 -> 9 (polite, quiet hours, idle 34796s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 34816s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 34876s, foreign 98%)
+!! width 9 -> 8 (polite, quiet hours, idle 34956s, foreign 120%)
+!! width 8 -> 9 (polite, quiet hours, idle 34976s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 35056s, foreign 274%)
+!! width 7 -> 9 (polite, quiet hours, idle 35096s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 35196s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 35216s, foreign 100%)
+!! width 9 -> 6 (polite, quiet hours, idle 35376s, foreign 309%)
+!! width 6 -> 9 (polite, quiet hours, idle 35396s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 35436s, foreign 117%)
+!! width 8 -> 9 (polite, quiet hours, idle 35476s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 35536s, foreign 116%)
+!! width 8 -> 9 (polite, quiet hours, idle 35556s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 35656s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 35736s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 35816s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 35836s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 35856s, foreign 178%)
+!! width 8 -> 9 (polite, quiet hours, idle 35876s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 35916s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 35936s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36016s, foreign 154%)
+!! width 8 -> 9 (polite, quiet hours, idle 36036s, foreign 100%)
+!! width 9 -> 10 (polite, quiet hours, idle 36057s, foreign -0%)
+!! width 10 -> 9 (polite, quiet hours, idle 36076s, foreign 100%)
+   ipc67-results          verdicts: rho 15, solved 273
+   ipc67-results          banked  288   288 -> 0
+   ipc2023-sat            packed: 20 wide x10 (14.5 GB budget), 0 narrow, 64 solo
+!! width 9 -> 6 (polite, quiet hours, idle 36136s, foreign 396%)
+!! width 6 -> 9 (polite, quiet hours, idle 36156s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36176s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 36216s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36236s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 36256s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 36276s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 36296s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36376s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 36416s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36496s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 36516s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36556s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 36636s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36676s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 36716s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36736s, foreign 125%)
+!! width 8 -> 9 (polite, quiet hours, idle 36756s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 36816s, foreign 295%)
+!! width 7 -> 9 (polite, quiet hours, idle 36856s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 36876s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 36896s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 36976s, foreign 173%)
+!! width 8 -> 9 (polite, quiet hours, idle 36996s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 37076s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 37096s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 37116s, foreign 113%)
+!! width 8 -> 9 (polite, quiet hours, idle 37136s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 37176s, foreign 123%)
+!! width 8 -> 9 (polite, quiet hours, idle 37216s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 37236s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 37256s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 37276s, foreign 298%)
+!! width 7 -> 9 (polite, quiet hours, idle 37296s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 37416s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 37436s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 37516s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 37556s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 37576s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 37596s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 37616s, foreign 109%)
+!! width 8 -> 9 (polite, quiet hours, idle 37636s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 37656s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 37676s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 37696s, foreign 150%)
+!! width 8 -> 9 (polite, quiet hours, idle 37716s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 37756s, foreign 147%)
+!! width 8 -> 9 (polite, quiet hours, idle 37776s, foreign 100%)
+!! width 9 -> 7 (polite, quiet hours, idle 37896s, foreign 237%)
+!! width 7 -> 8 (polite, quiet hours, idle 37936s, foreign 192%)
+!! width 8 -> 7 (polite, quiet hours, idle 37996s, foreign 204%)
+!! width 7 -> 8 (polite, quiet hours, idle 38016s, foreign 188%)
+!! width 8 -> 9 (polite, quiet hours, idle 38136s, foreign 98%)
+!! width 9 -> 8 (polite, quiet hours, idle 38176s, foreign 117%)
+!! width 8 -> 9 (polite, quiet hours, idle 38196s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 38216s, foreign 104%)
+!! width 8 -> 9 (polite, quiet hours, idle 38236s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38256s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 38316s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38336s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 38356s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38376s, foreign 110%)
+!! width 8 -> 9 (polite, quiet hours, idle 38416s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38496s, foreign 115%)
+!! width 8 -> 9 (polite, quiet hours, idle 38516s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38596s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 38616s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 38636s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 38656s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38676s, foreign 105%)
+!! width 8 -> 9 (polite, quiet hours, idle 38696s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38716s, foreign 124%)
+!! width 8 -> 9 (polite, quiet hours, idle 38756s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38776s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 38796s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 38876s, foreign 105%)
+!! width 8 -> 7 (polite, quiet hours, idle 38896s, foreign 290%)
+!! width 7 -> 8 (polite, quiet hours, idle 38916s, foreign 114%)
+!! width 8 -> 9 (polite, quiet hours, idle 38956s, foreign 97%)
+!! width 9 -> 8 (polite, quiet hours, idle 38976s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 38996s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 39036s, foreign 112%)
+!! width 8 -> 9 (polite, quiet hours, idle 39056s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 39096s, foreign 107%)
+!! width 8 -> 9 (polite, quiet hours, idle 39116s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 39216s, foreign 197%)
+!! width 8 -> 7 (polite, quiet hours, idle 39256s, foreign 295%)
+!! width 7 -> 6 (polite, quiet hours, idle 39276s, foreign 323%)
+!! width 6 -> 5 (polite, quiet hours, idle 39316s, foreign 449%)
+!! width 5 -> 6 (polite, quiet hours, idle 39336s, foreign 364%)
+!! width 6 -> 8 (polite, quiet hours, idle 39416s, foreign 198%)
+!! width 8 -> 7 (polite, quiet hours, idle 39516s, foreign 280%)
+!! width 7 -> 9 (polite, quiet hours, idle 39536s, foreign 100%)
+!! width 9 -> 6 (polite, quiet hours, idle 39596s, foreign 305%)
+!! width 6 -> 8 (polite, quiet hours, idle 39616s, foreign 117%)
+!! width 8 -> 9 (polite, quiet hours, idle 39656s, foreign 99%)
+!! width 9 -> 8 (polite, quiet hours, idle 39736s, foreign 118%)
+!! width 8 -> 9 (polite, quiet hours, idle 39756s, foreign 99%)
+!! width 9 -> 7 (polite, quiet hours, idle 39816s, foreign 278%)
+!! width 7 -> 8 (polite, quiet hours, idle 39836s, foreign 108%)
+!! width 8 -> 9 (polite, quiet hours, idle 39876s, foreign 99%)
+   ipc2023-sat            verdicts: rho 49, solved 34, swap 1
+   ipc2023-sat            banked   83   84 -> 1
+== pass 2 -- 4 board(s) outstanding
+!! width 9 -> 7 (polite, quiet hours, idle 39916s, foreign 280%)
+!! width 7 -> 9 (polite, quiet hours, idle 39936s, foreign 100%)
+   ipc2014-agile          verdicts: rho 1
+   ipc2014-agile          banked    1   1 -> 0
+!! width 9 -> 8 (polite, quiet hours, idle 39996s, foreign 181%)
+!! width 8 -> 9 (polite, quiet hours, idle 40016s, foreign 99%)
+   ipc2023-sat            verdicts: swap 1
+   ipc2023-sat            banked    0   1 -> 1   [DEGRADED -- not banked, work owed]
+!! width 9 -> 8 (polite, quiet hours, idle 40036s, foreign 106%)
+!! width 8 -> 9 (polite, quiet hours, idle 40076s, foreign 100%)
+!! width 9 -> 8 (polite, quiet hours, idle 40116s, foreign 112%)
+   ipc2014-sat            verdicts: rho 2
+   ipc2014-sat            banked    2   2 -> 0
+!! throttle polite -> suspended (MemoryPressure(18706.5))
+!! width 8 -> 0 (suspended, quiet hours, idle 40176s, foreign 135%)
+!! throttle suspended -> polite (Clear)
+!! width 0 -> 10 (polite, quiet hours, idle 40276s, foreign -0%)
+!! width 10 -> 9 (polite, quiet hours, idle 40296s, foreign 26%)
+   ipc2018-sat            verdicts: contended 7, swap 1
+   ipc2018-sat            banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+== pass 3 -- 2 board(s) outstanding
+   ipc2023-sat            verdicts: rho 1
+   ipc2023-sat            banked    1   1 -> 0
+!! width 9 -> 8 (polite, quiet hours, idle 40356s, foreign 106%)
+!! width 8 -> 10 (polite, quiet hours, idle 40376s, foreign -0%)
+   ipc2018-sat            verdicts: contended 8
+   ipc2018-sat            banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+== pass 4 -- 1 board(s) outstanding
+!! width 10 -> 8 (polite, quiet hours, idle 40396s, foreign 120%)
+   ipc2018-sat            verdicts: contended 2, window 6
+   ipc2018-sat            banked    6   8 -> 2
+== pass 5 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: contended 2
+   ipc2018-sat            banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, quiet hours, idle 40416s, foreign 14%)
+!! width 9 -> 10 (polite, quiet hours, idle 40436s, foreign -0%)
+== pass 6 -- 1 board(s) outstanding
+!! width 10 -> 8 (polite, quiet hours, idle 40476s, foreign 115%)
+   ipc2018-sat            verdicts: contended 2
+   ipc2018-sat            banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 8 -> 10 (polite, quiet hours, idle 40496s, foreign -0%)
+!! width 10 -> 9 (polite, quiet hours, idle 40536s, foreign 17%)
+== pass 7 -- 1 board(s) outstanding
+   ipc2018-sat            verdicts: window 2
+   ipc2018-sat            banked    2   2 -> 0
+SWEEP COMPLETE -- 1008 banked in 7 pass(es)
+=== ladder32-plain exit 0 2026-12-12 03:15:23
+=== LADDER-TYPED COMPLETE 2026-12-12 03:15:23
