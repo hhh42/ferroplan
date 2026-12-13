@@ -206,6 +206,21 @@ pub fn search_typed(
     slice: Option<(crate::clock::Clock, f64)>,
     type_batch: usize,
 ) -> Option<(Vec<usize>, usize)> {
+    search_typed_cfg(task, threads, max_eval, forbidden, slice, type_batch, false)
+}
+
+/// [`search_typed`] with the key chosen: `novelty = true` puts the queue
+/// beside the NOVELTY-FIRST key ([`search_cfg`]'s), the form the ladder's
+/// LAMA slot runs -- the ladder's own typed rung (0.32 Lane S).
+pub fn search_typed_cfg(
+    task: &PackedTask,
+    threads: usize,
+    max_eval: usize,
+    forbidden: &[bool],
+    slice: Option<(crate::clock::Clock, f64)>,
+    type_batch: usize,
+    novelty: bool,
+) -> Option<(Vec<usize>, usize)> {
     let init = task.initial();
     let len_anytime = std::env::var("FF_LEN_ANYTIME").is_ok();
     search_subgoal_inner(
@@ -218,7 +233,7 @@ pub fn search_typed(
         forbidden,
         len_anytime,
         slice,
-        false,
+        novelty,
         type_batch,
     )
 }

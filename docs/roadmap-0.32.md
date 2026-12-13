@@ -1198,6 +1198,17 @@ none promised:
   a rung of its own after the slot (plain's cells kept by construction;
   the price is wall taken from the rungs after it), which needs its own
   ladder A/B.
+  **The rung, built 2026-12-13** (`FF_LAMATYPE_RUNG=1`, opt-in): after
+  the LAMA slot and before the driver, a quarter of the remaining wall
+  (`FF_LAMATYPE_WALL_FRAC`), the queue at 16 a round beside the
+  NOVELTY-FIRST key (`lama::search_typed_cfg`; `FF_LAMATYPE_NOV=0` for
+  plain LAMA's key, the matrix's `lamatype`). The key matters:
+  cave-diving-agile 1 is solved by the rung in 164,956 evaluations with
+  the novelty key (the slot's typed arm's count) and not at all with
+  plain LAMA's (1.48 M evaluations, wall). Owed, when the box is free: the
+  25 moved cells by hand (`lane-s/rung-check.py`), then the ladder A/B
+  on the 1,008 rows (`lane-s/run-ladder-rung.sh`, rung vs plain2, one
+  engine).
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.

@@ -2233,6 +2233,43 @@ pub(crate) fn ladder(
                 };
             }
         }
+        // THE TYPE-BASED QUEUE AS A RUNG OF ITS OWN (0.32 Lane S): LAMA
+        // with the type-based queue (`lama::search_typed`, 16 pops a
+        // round -- the matrix's `lamatype`), after the LAMA slot and
+        // before the driver. In the slot itself the queue cost solved
+        // cells at every pop count (child-snack 11 lost even at 4); here
+        // the slot runs as before and the rung only spends wall. Opt-in
+        // (`FF_LAMATYPE_RUNG=1`) until the ladder A/B reads it;
+        // `FF_LAMATYPE_WALL_FRAC` is its share of the remaining wall.
+        if std::env::var("FF_LAMATYPE_RUNG").is_ok_and(|v| v.trim() == "1")
+            && std::env::var("FF_NO_LAMA").is_err()
+            && rungs_affordable("LAMA-typed")
+        {
+            const LAMA_CAP: usize = 400_000;
+            // The key: novelty-first like the slot (`FF_LAMATYPE_NOV=0`
+            // for plain LAMA's, the matrix's `lamatype`).
+            let nov = !std::env::var("FF_LAMATYPE_NOV").is_ok_and(|v| v.trim() == "0");
+            if let Some((ops, evaluated)) = crate::lama::search_typed_cfg(
+                task,
+                threads,
+                LAMA_CAP.min(cfg.max_eval),
+                forbidden,
+                sooner_deadline(
+                    rung_slice("lamatype", "FF_LAMATYPE_WALL_FRAC", 0.25),
+                    cfg.deadline,
+                ),
+                16,
+                nov,
+            ) {
+                narrate_rung("LAMA-typed");
+                return PlanOutcome {
+                    ops: Some(ops),
+                    evaluated,
+                    ehc_fell_back: true,
+                    capped: false,
+                };
+            }
+        }
         // Novelty rung (0.17 Phase 3): width-1 novelty-first exploration
         // for where the relaxed gradient is flat or wrong. The 0.17
         // referee flipped it off-by-default (+7/−51: the rung's wall-time
