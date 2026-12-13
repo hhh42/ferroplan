@@ -9,7 +9,9 @@
 //! tripped in seconds and the process exited with most of a minute unspent.
 //!
 //! The fixture: a chain of N durative steps under a hard `always`
-//! constraint (so the compression rung declines it), with the node cap
+//! constraint (with the compression rung held to its old decline,
+//! `FF_TCOMPRESS_TRAJ=0`: since 0.32 Lane K it takes hard constraints and
+//! would solve the chain before the ladder is asked), with the node cap
 //! forced tiny through `FF_TEMPORAL_NODE_CAP` in a child process. Without
 //! the refill the ladder exhausts its cap and reports wall left; with it the
 //! plan is found on a later round.
@@ -73,7 +75,8 @@ fn the_ladder_refills_its_node_cap_while_wall_remains() {
         .env("FF_WALL_DEBUG", "1")
         // Six nodes: the twelve-step chain cannot be searched under it.
         .env("FF_TEMPORAL_NODE_CAP", "6")
-        .env("FF_NO_ESCALATE", "1");
+        .env("FF_NO_ESCALATE", "1")
+        .env("FF_TCOMPRESS_TRAJ", "0");
         if hatch {
             cmd.env("FF_NO_TNODE_REFILL", "1");
         }

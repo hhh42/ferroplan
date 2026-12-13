@@ -1,0 +1,553 @@
+=== traj32-on start 2026-12-13 06:33:51 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-b39f304c5e44
+engine  ff 0.31.0 [5ab544991129]
+reap    71 child(ren) recorded by an earlier run
+        19151 already gone
+        21786 already gone
+        24336 already gone
+        26881 already gone
+        29441 already gone
+        32001 already gone
+        34576 already gone
+        37125 already gone
+        39722 already gone
+        42281 already gone
+        44836 already gone
+        47423 already gone
+        49968 already gone
+        52529 already gone
+        55071 already gone
+        57627 already gone
+        60172 already gone
+        62899 already gone
+        65445 already gone
+        68009 already gone
+        70596 already gone
+        73136 already gone
+        75686 already gone
+        78257 already gone
+        80793 already gone
+        83349 already gone
+        85893 already gone
+        88491 already gone
+        91051 already gone
+        93608 already gone
+        96161 already gone
+        98708 already gone
+        1889 already gone
+        4496 already gone
+        7052 already gone
+        9652 already gone
+        12202 already gone
+        14755 already gone
+        17340 already gone
+        19885 already gone
+        22428 already gone
+        24981 already gone
+        27524 already gone
+        30085 already gone
+        32642 already gone
+        35204 already gone
+        37755 already gone
+        40687 already gone
+        43368 already gone
+        45957 already gone
+        48532 already gone
+        51076 already gone
+        53638 already gone
+        56202 already gone
+        58743 already gone
+        61300 already gone
+        63852 already gone
+        66520 already gone
+        69068 already gone
+        71666 already gone
+        74220 already gone
+        76771 already gone
+        79321 already gone
+        81881 already gone
+        84421 already gone
+        87031 already gone
+        89581 already gone
+        92199 already gone
+        94792 already gone
+        97337 already gone
+        99843 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  foreign load 543% now; adopting the clean history instead of waiting
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.492 s (p25 of the last 100 readings is 0.492 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 6 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc5-constraints; env FF_TCOMPRESS_TRAJ=1 -- 120 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/traj32-on/0.31.0-5ab544991129
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+   ipc5-constraints       packed: 28 wide x10 (14.5 GB budget), 0 narrow, 92 solo
+!! width - -> 4 (full, idle 34819s, foreign 547%)
+!! throttle full -> polite (Foreign(599.2))
+!! width 4 -> 6 (polite, idle 34859s, foreign 328%)
+!! width 6 -> 7 (polite, idle 34879s, foreign 294%)
+!! width 7 -> 8 (polite, idle 34919s, foreign 199%)
+!! width 8 -> 9 (polite, idle 34959s, foreign 100%)
+!! width 9 -> 8 (polite, idle 34979s, foreign 108%)
+!! width 8 -> 7 (polite, idle 35019s, foreign 209%)
+!! width 7 -> 8 (polite, idle 35039s, foreign 183%)
+!! width 8 -> 9 (polite, idle 35079s, foreign 100%)
+!! width 9 -> 7 (polite, idle 35119s, foreign 274%)
+!! width 7 -> 9 (polite, idle 35139s, foreign 100%)
+!! width 9 -> 8 (polite, idle 35159s, foreign 120%)
+!! width 8 -> 9 (polite, idle 35179s, foreign 99%)
+!! width 9 -> 8 (polite, idle 35239s, foreign 110%)
+!! width 8 -> 9 (polite, idle 35259s, foreign 100%)
+!! width 9 -> 8 (polite, idle 35299s, foreign 139%)
+!! width 8 -> 9 (polite, idle 35319s, foreign 100%)
+!! width 9 -> 7 (polite, idle 35379s, foreign 209%)
+!! width 7 -> 8 (polite, idle 35399s, foreign 114%)
+!! width 8 -> 7 (polite, idle 35419s, foreign 288%)
+!! width 7 -> 1 (polite, idle 35459s, foreign 972%)
+!! width 1 -> 3 (polite, idle 35479s, foreign 682%)
+!! width 3 -> 7 (polite, idle 35519s, foreign 226%)
+!! width 7 -> 8 (polite, idle 35539s, foreign 107%)
+!! width 8 -> 9 (polite, idle 35559s, foreign 99%)
+!! width 9 -> 8 (polite, idle 35579s, foreign 114%)
+!! width 8 -> 9 (polite, idle 35619s, foreign 100%)
+!! width 9 -> 8 (polite, idle 35639s, foreign 177%)
+!! width 8 -> 9 (polite, idle 35659s, foreign 100%)
+!! width 9 -> 8 (polite, idle 35699s, foreign 114%)
+!! width 8 -> 7 (polite, idle 35719s, foreign 259%)
+!! width 7 -> 9 (polite, idle 35739s, foreign 99%)
+!! width 9 -> 8 (polite, idle 35759s, foreign 108%)
+!! width 8 -> 7 (polite, idle 35859s, foreign 250%)
+!! width 7 -> 8 (polite, idle 35879s, foreign 107%)
+!! width 8 -> 9 (polite, idle 35899s, foreign 99%)
+!! width 9 -> 8 (polite, idle 35939s, foreign 107%)
+!! width 8 -> 9 (polite, idle 35959s, foreign 99%)
+!! width 9 -> 8 (polite, idle 35999s, foreign 105%)
+!! width 8 -> 9 (polite, idle 36039s, foreign 99%)
+!! width 9 -> 8 (polite, idle 36059s, foreign 154%)
+!! width 8 -> 9 (polite, idle 36099s, foreign 95%)
+!! width 9 -> 8 (polite, idle 36119s, foreign 114%)
+!! width 8 -> 9 (polite, idle 36199s, foreign 99%)
+!! width 9 -> 8 (polite, idle 36219s, foreign 126%)
+!! width 8 -> 9 (polite, idle 36279s, foreign 99%)
+!! width 9 -> 8 (polite, idle 36299s, foreign 120%)
+!! width 8 -> 7 (polite, idle 36319s, foreign 222%)
+!! width 7 -> 9 (polite, idle 36339s, foreign 100%)
+!! width 9 -> 8 (polite, idle 36359s, foreign 108%)
+!! width 8 -> 9 (polite, idle 36379s, foreign 100%)
+!! width 9 -> 8 (polite, idle 36419s, foreign 141%)
+!! width 8 -> 9 (polite, idle 36459s, foreign 100%)
+!! width 9 -> 8 (polite, idle 36479s, foreign 115%)
+!! width 8 -> 9 (polite, idle 36579s, foreign 100%)
+!! width 9 -> 8 (polite, idle 36599s, foreign 126%)
+!! width 8 -> 9 (polite, idle 36619s, foreign 99%)
+!! width 9 -> 8 (polite, idle 36659s, foreign 107%)
+!! width 8 -> 9 (polite, idle 36699s, foreign 98%)
+!! width 9 -> 8 (polite, idle 36719s, foreign 121%)
+!! width 8 -> 9 (polite, idle 36759s, foreign 100%)
+!! width 9 -> 8 (polite, idle 36779s, foreign 108%)
+!! width 8 -> 9 (polite, idle 36819s, foreign 100%)
+!! width 9 -> 8 (polite, idle 36899s, foreign 108%)
+!! width 8 -> 9 (polite, idle 36919s, foreign 99%)
+!! width 9 -> 8 (polite, idle 36939s, foreign 111%)
+!! width 8 -> 9 (polite, idle 36979s, foreign 100%)
+!! width 9 -> 8 (polite, idle 37019s, foreign 117%)
+!! width 8 -> 9 (polite, idle 37099s, foreign 99%)
+!! width 9 -> 8 (polite, idle 37139s, foreign 138%)
+!! width 8 -> 9 (polite, idle 37179s, foreign 99%)
+!! width 9 -> 8 (polite, idle 37199s, foreign 109%)
+!! width 8 -> 9 (polite, idle 37299s, foreign 100%)
+!! width 9 -> 8 (polite, idle 37319s, foreign 119%)
+!! width 8 -> 9 (polite, idle 37339s, foreign 99%)
+!! width 9 -> 8 (polite, idle 37379s, foreign 113%)
+!! width 8 -> 9 (polite, idle 37399s, foreign 100%)
+!! width 9 -> 8 (polite, idle 37439s, foreign 133%)
+!! width 8 -> 9 (polite, idle 37459s, foreign 99%)
+!! width 9 -> 8 (polite, idle 37479s, foreign 152%)
+!! width 8 -> 7 (polite, idle 37539s, foreign 239%)
+!! width 7 -> 8 (polite, idle 37559s, foreign 111%)
+!! width 8 -> 9 (polite, idle 37579s, foreign 99%)
+!! width 9 -> 8 (polite, idle 37599s, foreign 195%)
+!! width 8 -> 9 (polite, idle 37659s, foreign 99%)
+!! width 9 -> 8 (polite, idle 37679s, foreign 110%)
+!! width 8 -> 9 (polite, idle 37759s, foreign 100%)
+!! width 9 -> 8 (polite, idle 37799s, foreign 110%)
+!! width 8 -> 9 (polite, idle 37819s, foreign 100%)
+!! width 9 -> 7 (polite, idle 37839s, foreign 223%)
+!! width 7 -> 8 (polite, idle 37859s, foreign 115%)
+!! width 8 -> 9 (polite, idle 37939s, foreign 100%)
+!! width 9 -> 8 (polite, idle 37959s, foreign 104%)
+!! width 8 -> 9 (polite, idle 38019s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38039s, foreign 142%)
+!! width 8 -> 9 (polite, idle 38079s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38099s, foreign 108%)
+!! width 8 -> 9 (polite, idle 38119s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38139s, foreign 147%)
+!! width 8 -> 9 (polite, idle 38179s, foreign 100%)
+!! width 9 -> 6 (polite, idle 38219s, foreign 321%)
+!! width 6 -> 8 (polite, idle 38239s, foreign 112%)
+!! width 8 -> 9 (polite, idle 38259s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38279s, foreign 109%)
+!! width 8 -> 9 (polite, idle 38299s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38339s, foreign 114%)
+!! width 8 -> 9 (polite, idle 38379s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38399s, foreign 114%)
+!! width 8 -> 9 (polite, idle 38419s, foreign 100%)
+!! width 9 -> 8 (polite, idle 38459s, foreign 130%)
+!! width 8 -> 9 (polite, idle 38479s, foreign 99%)
+!! width 9 -> 7 (polite, idle 38519s, foreign 296%)
+!! width 7 -> 8 (polite, idle 38539s, foreign 107%)
+!! width 8 -> 9 (polite, idle 38619s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38639s, foreign 104%)
+!! width 8 -> 9 (polite, idle 38659s, foreign 100%)
+!! width 9 -> 8 (polite, idle 38679s, foreign 122%)
+!! width 8 -> 9 (polite, idle 38799s, foreign 100%)
+!! width 9 -> 7 (polite, idle 38819s, foreign 281%)
+!! width 7 -> 8 (polite, idle 38839s, foreign 106%)
+!! width 8 -> 9 (polite, idle 38919s, foreign 99%)
+!! width 9 -> 8 (polite, idle 38939s, foreign 118%)
+!! width 8 -> 9 (polite, idle 39039s, foreign 98%)
+!! width 9 -> 8 (polite, idle 39059s, foreign 116%)
+!! width 8 -> 9 (polite, idle 39079s, foreign 100%)
+!! width 9 -> 7 (polite, idle 39119s, foreign 261%)
+!! width 7 -> 8 (polite, idle 39139s, foreign 111%)
+!! width 8 -> 9 (polite, idle 39199s, foreign 99%)
+!! width 9 -> 8 (polite, idle 39239s, foreign 109%)
+!! width 8 -> 9 (polite, idle 39259s, foreign 100%)
+!! width 9 -> 8 (polite, idle 39279s, foreign 107%)
+!! width 8 -> 9 (polite, idle 39319s, foreign 100%)
+!! width 9 -> 8 (polite, idle 39359s, foreign 156%)
+!! width 8 -> 9 (polite, idle 39399s, foreign 99%)
+!! width 9 -> 8 (polite, idle 39419s, foreign 113%)
+!! width 8 -> 9 (polite, idle 39439s, foreign 99%)
+!! width 9 -> 8 (polite, idle 39459s, foreign 107%)
+   ipc5-constraints       verdicts: contended 4, rho 83, solved 33
+   ipc5-constraints       banked  116   120 -> 4
+== pass 2 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 4
+   ipc5-constraints       banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 39479s, foreign 50%)
+!! width 9 -> 8 (polite, idle 39499s, foreign 120%)
+!! width 8 -> 10 (polite, idle 39519s, foreign -0%)
+== pass 3 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: window 4
+   ipc5-constraints       banked    4   4 -> 0
+SWEEP COMPLETE -- 120 banked in 3 pass(es)
+=== traj32-on exit 0 2026-12-13 07:52:22
+=== traj32-plain start 2026-12-13 07:52:22 ff=/Volumes/Data/Projects/ferroplan-0.32/target/engines/ff-b39f304c5e44
+engine  ff 0.31.0 [5ab544991129]
+reap    12 child(ren) recorded by an earlier run
+        81446 already gone
+        84283 already gone
+        87127 already gone
+        89927 already gone
+        92733 already gone
+        95524 already gone
+        98377 already gone
+        1543 already gone
+        4427 already gone
+        7239 already gone
+        10071 already gone
+        12876 already gone
+canary  pinned to /Volumes/Data/Projects/ferroplan-0.31/target/engines/ff-294959ac4415 [49280cb92c9e]
+canary  trucks-propositional/8@49280cb92c9e+r2 baseline 0.492 s (p25 of the last 100 readings is 0.492 s, against 5 runs now); read every 1200 s, slow above 1.15x
+canary  the box has its own line at 6 width(s); a reading is held to the line at its width
+db      /Users/harold/.crucible/db/crucible.db
+subset  boards ipc5-constraints; env FF_K_AB=plain -- 120 instance(s) of set cut31, staged at /Volumes/Data/Projects/ferroplan/benchmarks/probes/traj32-plain/0.31.0-5ab544991129
+        no board is marked done and no pass is recorded: the rows are the record
+== pass 1 -- 1 board(s) outstanding
+   ipc5-constraints       packed: 28 wide x10 (14.5 GB budget), 0 narrow, 92 solo
+!! width - -> 9 (full, idle 39533s, foreign 14%)
+!! throttle full -> polite (Foreign(107.2))
+!! width 9 -> 8 (polite, idle 39593s, foreign 107%)
+!! width 8 -> 10 (polite, idle 39613s, foreign -0%)
+!! width 10 -> 6 (polite, idle 39633s, foreign 361%)
+!! width 6 -> 8 (polite, idle 39653s, foreign 105%)
+!! width 8 -> 9 (polite, idle 39733s, foreign 100%)
+!! width 9 -> 8 (polite, idle 39773s, foreign 122%)
+!! width 8 -> 9 (polite, idle 39813s, foreign 100%)
+!! width 9 -> 8 (polite, idle 39833s, foreign 121%)
+!! width 8 -> 9 (polite, idle 39853s, foreign 100%)
+!! width 9 -> 8 (polite, idle 39873s, foreign 108%)
+!! width 8 -> 9 (polite, idle 39913s, foreign 99%)
+!! width 9 -> 7 (polite, idle 39933s, foreign 282%)
+!! width 7 -> 8 (polite, idle 39953s, foreign 114%)
+!! width 8 -> 9 (polite, idle 39973s, foreign 99%)
+!! width 9 -> 8 (polite, idle 39993s, foreign 146%)
+!! width 8 -> 9 (polite, idle 40033s, foreign 100%)
+!! width 9 -> 8 (polite, idle 40073s, foreign 187%)
+!! width 8 -> 9 (polite, idle 40113s, foreign 100%)
+!! width 9 -> 8 (polite, idle 40133s, foreign 126%)
+!! width 8 -> 9 (polite, idle 40153s, foreign 99%)
+!! width 9 -> 8 (polite, idle 40193s, foreign 105%)
+!! width 8 -> 9 (polite, idle 40213s, foreign 100%)
+!! width 9 -> 7 (polite, idle 40233s, foreign 284%)
+!! width 7 -> 8 (polite, idle 40253s, foreign 125%)
+!! width 8 -> 9 (polite, idle 40273s, foreign 99%)
+!! width 9 -> 8 (polite, idle 40313s, foreign 107%)
+!! width 8 -> 9 (polite, idle 40353s, foreign 100%)
+!! width 9 -> 8 (polite, idle 40373s, foreign 116%)
+!! width 8 -> 9 (polite, idle 40413s, foreign 99%)
+!! width 9 -> 8 (polite, idle 40433s, foreign 114%)
+!! width 8 -> 9 (polite, idle 40453s, foreign 99%)
+!! width 9 -> 8 (polite, idle 40493s, foreign 113%)
+!! width 8 -> 7 (polite, idle 40533s, foreign 268%)
+!! width 7 -> 9 (polite, idle 40553s, foreign 100%)
+!! width 9 -> 8 (polite, idle 40613s, foreign 121%)
+!! width 8 -> 9 (polite, idle 40633s, foreign 100%)
+!! width 9 -> 8 (polite, idle 40673s, foreign 109%)
+!! width 8 -> 9 (polite, idle 40693s, foreign 100%)
+!! width 9 -> 10 (polite, idle 40734s, foreign -0%)
+!! width 10 -> 8 (polite, idle 40753s, foreign 120%)
+!! width 8 -> 9 (polite, idle 40773s, foreign 99%)
+!! width 9 -> 7 (polite, idle 40833s, foreign 277%)
+!! width 7 -> 8 (polite, idle 40853s, foreign 119%)
+!! width 8 -> 9 (polite, idle 40873s, foreign 100%)
+!! width 9 -> 8 (polite, idle 40913s, foreign 103%)
+!! width 8 -> 9 (polite, idle 40953s, foreign 99%)
+!! width 9 -> 8 (polite, idle 40973s, foreign 105%)
+!! width 8 -> 9 (polite, idle 40993s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41013s, foreign 132%)
+!! width 8 -> 9 (polite, idle 41053s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41093s, foreign 106%)
+!! width 8 -> 9 (polite, idle 41113s, foreign 100%)
+!! width 9 -> 7 (polite, idle 41133s, foreign 279%)
+!! width 7 -> 8 (polite, idle 41153s, foreign 108%)
+!! width 8 -> 9 (polite, idle 41193s, foreign 99%)
+!! width 9 -> 8 (polite, idle 41213s, foreign 108%)
+!! width 8 -> 9 (polite, idle 41233s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41253s, foreign 110%)
+!! width 8 -> 9 (polite, idle 41293s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41333s, foreign 110%)
+!! width 8 -> 9 (polite, idle 41373s, foreign 99%)
+!! width 9 -> 8 (polite, idle 41393s, foreign 105%)
+!! width 8 -> 7 (polite, idle 41433s, foreign 268%)
+!! width 7 -> 8 (polite, idle 41453s, foreign 117%)
+!! width 8 -> 9 (polite, idle 41473s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41513s, foreign 128%)
+!! width 8 -> 9 (polite, idle 41533s, foreign 99%)
+!! width 9 -> 8 (polite, idle 41573s, foreign 114%)
+!! width 8 -> 9 (polite, idle 41593s, foreign 99%)
+!! width 9 -> 8 (polite, idle 41633s, foreign 111%)
+!! width 8 -> 9 (polite, idle 41653s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41673s, foreign 197%)
+!! width 8 -> 9 (polite, idle 41713s, foreign 99%)
+!! width 9 -> 8 (polite, idle 41753s, foreign 130%)
+!! width 8 -> 9 (polite, idle 41773s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41793s, foreign 147%)
+!! width 8 -> 9 (polite, idle 41833s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41873s, foreign 112%)
+!! width 8 -> 9 (polite, idle 41913s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41933s, foreign 112%)
+!! width 8 -> 9 (polite, idle 41953s, foreign 100%)
+!! width 9 -> 8 (polite, idle 41973s, foreign 114%)
+!! width 8 -> 9 (polite, idle 42033s, foreign 100%)
+!! width 9 -> 8 (polite, idle 42053s, foreign 109%)
+!! width 8 -> 9 (polite, idle 42073s, foreign 100%)
+!! width 9 -> 8 (polite, idle 42113s, foreign 109%)
+!! width 8 -> 9 (polite, idle 42153s, foreign 100%)
+!! width 9 -> 8 (polite, idle 42173s, foreign 108%)
+!! width 8 -> 9 (polite, idle 42193s, foreign 99%)
+!! width 9 -> 8 (polite, idle 42233s, foreign 108%)
+!! width 8 -> 9 (polite, idle 42313s, foreign 99%)
+!! width 9 -> 7 (polite, idle 42353s, foreign 272%)
+!! width 7 -> 9 (polite, idle 42373s, foreign 98%)
+!! width 9 -> 8 (polite, idle 42413s, foreign 113%)
+!! width 8 -> 6 (polite, idle 42433s, foreign 318%)
+!! width 6 -> 9 (polite, idle 42453s, foreign 100%)
+!! width 9 -> 7 (polite, idle 42473s, foreign 204%)
+!! width 7 -> 8 (polite, idle 42493s, foreign 176%)
+!! width 8 -> 7 (polite, idle 42513s, foreign 297%)
+!! width 7 -> 8 (polite, idle 42533s, foreign 114%)
+!! width 8 -> 9 (polite, idle 42553s, foreign 100%)
+!! width 9 -> 8 (polite, idle 42573s, foreign 108%)
+!! width 8 -> 9 (polite, idle 42593s, foreign 100%)
+!! width 9 -> 7 (polite, idle 42653s, foreign 204%)
+!! width 7 -> 8 (polite, idle 42673s, foreign 120%)
+!! width 8 -> 9 (polite, idle 42693s, foreign 99%)
+!! width 9 -> 8 (polite, idle 42713s, foreign 107%)
+!! width 8 -> 7 (polite, idle 42733s, foreign 287%)
+!! width 7 -> 9 (polite, idle 42753s, foreign 99%)
+!! width 9 -> 8 (polite, idle 42773s, foreign 105%)
+!! width 8 -> 9 (polite, idle 42813s, foreign 100%)
+!! width 9 -> 8 (polite, idle 42833s, foreign 106%)
+!! width 8 -> 9 (polite, idle 42853s, foreign 99%)
+!! width 9 -> 8 (polite, idle 42893s, foreign 111%)
+!! width 8 -> 9 (polite, idle 42913s, foreign 99%)
+!! width 9 -> 8 (polite, idle 42953s, foreign 113%)
+!! width 8 -> 7 (polite, idle 43033s, foreign 285%)
+!! width 7 -> 9 (polite, idle 43053s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43073s, foreign 114%)
+!! width 8 -> 9 (polite, idle 43113s, foreign 99%)
+!! width 9 -> 8 (polite, idle 43133s, foreign 114%)
+!! width 8 -> 9 (polite, idle 43153s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43173s, foreign 151%)
+!! width 8 -> 9 (polite, idle 43193s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43213s, foreign 117%)
+!! width 8 -> 9 (polite, idle 43233s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43253s, foreign 114%)
+!! width 8 -> 9 (polite, idle 43273s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43313s, foreign 126%)
+!! width 8 -> 7 (polite, idle 43333s, foreign 234%)
+!! width 7 -> 9 (polite, idle 43353s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43373s, foreign 125%)
+!! width 8 -> 9 (polite, idle 43393s, foreign 99%)
+!! width 9 -> 8 (polite, idle 43433s, foreign 108%)
+!! width 8 -> 9 (polite, idle 43533s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43553s, foreign 104%)
+!! width 8 -> 9 (polite, idle 43573s, foreign 99%)
+!! width 9 -> 8 (polite, idle 43613s, foreign 108%)
+!! width 8 -> 9 (polite, idle 43653s, foreign 100%)
+!! width 9 -> 8 (polite, idle 43673s, foreign 107%)
+!! width 8 -> 9 (polite, idle 43693s, foreign 99%)
+!! width 9 -> 8 (polite, idle 43733s, foreign 108%)
+!! width 8 -> 9 (polite, idle 43753s, foreign 100%)
+   ipc5-constraints       verdicts: contended 15, rho 71, solved 28, window 6
+   ipc5-constraints       banked  105   120 -> 15
+== pass 2 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 43793s, foreign 105%)
+!! width 8 -> 9 (polite, idle 43813s, foreign 100%)
+   ipc5-constraints       verdicts: contended 15
+   ipc5-constraints       banked    0   15 -> 15   [DEGRADED -- not banked, work owed]
+!! width 9 -> 10 (polite, idle 43833s, foreign -0%)
+!! width 10 -> 9 (polite, idle 43853s, foreign 14%)
+!! width 9 -> 10 (polite, idle 43873s, foreign -0%)
+== pass 3 -- 1 board(s) outstanding
+!! width 10 -> 9 (polite, idle 43893s, foreign 99%)
+!! width 9 -> 8 (polite, idle 43913s, foreign 110%)
+!! width 8 -> 9 (polite, idle 43933s, foreign 99%)
+   ipc5-constraints       verdicts: contended 8, window 7
+   ipc5-constraints       banked    7   15 -> 8
+== pass 4 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 43953s, foreign 105%)
+   ipc5-constraints       verdicts: contended 8
+   ipc5-constraints       banked    0   8 -> 8   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 43993s, foreign 56%)
+!! width 9 -> 10 (polite, idle 44013s, foreign -0%)
+!! width 10 -> 9 (polite, idle 44033s, foreign 11%)
+== pass 5 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 44053s, foreign 103%)
+!! width 8 -> 9 (polite, idle 44073s, foreign 97%)
+   ipc5-constraints       verdicts: contended 7, window 1
+   ipc5-constraints       banked    1   8 -> 7
+== pass 6 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 44093s, foreign 113%)
+!! width 8 -> 9 (polite, idle 44113s, foreign 99%)
+   ipc5-constraints       verdicts: contended 7
+   ipc5-constraints       banked    0   7 -> 7   [DEGRADED -- not banked, work owed]
+!! width 9 -> 10 (polite, idle 44133s, foreign -0%)
+!! width 10 -> 9 (polite, idle 44153s, foreign 18%)
+!! width 9 -> 10 (polite, idle 44173s, foreign -0%)
+== pass 7 -- 1 board(s) outstanding
+!! width 10 -> 9 (polite, idle 44193s, foreign 94%)
+!! width 9 -> 8 (polite, idle 44213s, foreign 116%)
+!! width 8 -> 9 (polite, idle 44233s, foreign 96%)
+   ipc5-constraints       verdicts: contended 7
+   ipc5-constraints       banked    0   7 -> 7   [DEGRADED -- not banked, work owed]
+!! width 9 -> 10 (polite, idle 44253s, foreign -0%)
+!! width 10 -> 9 (polite, idle 44273s, foreign 9%)
+!! width 9 -> 10 (polite, idle 44293s, foreign -0%)
+== pass 8 -- 1 board(s) outstanding
+!! width 10 -> 9 (polite, idle 44313s, foreign 96%)
+   ipc5-constraints       verdicts: contended 4, window 3
+   ipc5-constraints       banked    3   7 -> 4
+== pass 9 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 44353s, foreign 112%)
+   ipc5-constraints       verdicts: contended 4
+   ipc5-constraints       banked    0   4 -> 4   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 44373s, foreign 7%)
+!! width 9 -> 10 (polite, idle 44413s, foreign -0%)
+== pass 10 -- 1 board(s) outstanding
+!! width 10 -> 9 (polite, idle 44433s, foreign 97%)
+   ipc5-constraints       verdicts: contended 3, window 1
+   ipc5-constraints       banked    1   4 -> 3
+== pass 11 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 44453s, foreign 105%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 44473s, foreign 9%)
+!! width 9 -> 10 (polite, idle 44493s, foreign -0%)
+!! width 10 -> 9 (polite, idle 44513s, foreign 16%)
+== pass 12 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 44533s, foreign 118%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! width 8 -> 10 (polite, idle 44553s, foreign -0%)
+!! width 10 -> 9 (polite, idle 44573s, foreign 17%)
+== pass 13 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 3 passes; backing off 60s, 3 owed
+!! width 9 -> 10 (polite, idle 44673s, foreign -0%)
+== pass 14 -- 1 board(s) outstanding
+!! width 10 -> 8 (polite, idle 44693s, foreign 112%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 4 passes; backing off 120s, 3 owed
+!! width 8 -> 9 (polite, idle 44713s, foreign 26%)
+== pass 15 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 5 passes; backing off 240s, 3 owed
+!! width 9 -> 10 (polite, idle 44833s, foreign -0%)
+== pass 16 -- 1 board(s) outstanding
+!! width 10 -> 9 (polite, idle 44853s, foreign 96%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 6 passes; backing off 480s, 3 owed
+!! width 9 -> 10 (polite, idle 44893s, foreign -0%)
+== pass 17 -- 1 board(s) outstanding
+!! width 10 -> 8 (polite, idle 44933s, foreign 119%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 7 passes; backing off 960s, 3 owed
+!! width 8 -> 10 (polite, idle 44953s, foreign -0%)
+!! width 10 -> 9 (polite, idle 44973s, foreign 5%)
+== pass 18 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 8 passes; backing off 1920s, 3 owed
+!! width 9 -> 10 (polite, idle 45033s, foreign -0%)
+== pass 19 -- 1 board(s) outstanding
+!! width 10 -> 9 (polite, idle 45093s, foreign 100%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 9 passes; backing off 3600s, 3 owed
+!! width 9 -> 8 (polite, idle 45153s, foreign 154%)
+== pass 20 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 10 passes; backing off 3600s, 3 owed
+!! width 8 -> 9 (polite, idle 45193s, foreign 8%)
+== pass 21 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 45253s, foreign 121%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 11 passes; backing off 3600s, 3 owed
+!! width 8 -> 10 (polite, idle 45273s, foreign -0%)
+!! width 10 -> 9 (polite, idle 45293s, foreign 10%)
+== pass 22 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 12 passes; backing off 3600s, 3 owed
+== pass 23 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 45413s, foreign 115%)
+   ipc5-constraints       verdicts: contended 3
+   ipc5-constraints       banked    0   3 -> 3   [DEGRADED -- not banked, work owed]
+!! stalled after 13 passes; backing off 3600s, 3 owed
+!! width 8 -> 9 (polite, idle 45433s, foreign 21%)
+!! width 9 -> 10 (polite, idle 45453s, foreign -0%)
+!! width 10 -> 9 (polite, idle 45473s, foreign 7%)
+== pass 24 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: contended 2, window 1
+   ipc5-constraints       banked    1   3 -> 2
+== pass 25 -- 1 board(s) outstanding
+!! width 9 -> 8 (polite, idle 45513s, foreign 112%)
+   ipc5-constraints       verdicts: contended 2
+   ipc5-constraints       banked    0   2 -> 2   [DEGRADED -- not banked, work owed]
+!! width 8 -> 9 (polite, idle 45533s, foreign 14%)
+!! width 9 -> 10 (polite, idle 45573s, foreign -0%)
+== pass 26 -- 1 board(s) outstanding
+   ipc5-constraints       verdicts: window 2
+   ipc5-constraints       banked    2   2 -> 0
+SWEEP COMPLETE -- 120 banked in 26 pass(es)
+=== traj32-plain exit 0 2026-12-13 09:33:24
+=== TRAJ-AB COMPLETE 2026-12-13 09:33:24

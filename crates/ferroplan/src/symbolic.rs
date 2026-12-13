@@ -74,7 +74,7 @@ pub struct Config {
     pub direction: Direction,
     /// A merged relation stops growing past this many nodes.
     pub relation_cap: usize,
-    /// Place the variables by [`order_of`] (false: as the variable layer
+    /// Place the variables by `order_of` (false: as the variable layer
     /// lists them).
     pub reorder: bool,
     /// Join relations across written-variable sets, under `relation_cap`.

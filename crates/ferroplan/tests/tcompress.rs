@@ -119,12 +119,23 @@ fn the_rung_declines_what_it_cannot_promise() {
     let p = parse_problem(&til).unwrap();
     assert_eq!(tcompress::declines(&d, &p), Some("timed initial literals"));
 
-    // A trajectory constraint: a compressed action has no inside for an
-    // `always` to look at.
-    let con = shop(&[("j1", "m1")], &["m1"])
-        .replace("(:goal", "(:constraints (always (free m1))) (:goal");
+    // A trajectory constraint with no untimed shadow: `hold-during` names
+    // a window on the clock the classical search does not have. (Hard
+    // constraints that HAVE a shadow ride the compressed task since 0.32
+    // Lane K -- tests/tcompress_traj.rs.)
+    let con = shop(&[("j1", "m1")], &["m1"]).replace(
+        "(:goal",
+        "(:constraints (hold-during 1 5 (free m1))) (:goal",
+    );
     let p = parse_problem(&con).unwrap();
-    assert_eq!(tcompress::declines(&d, &p), Some("trajectory constraints"));
+    if std::env::var("FF_TCOMPRESS_TRAJ").is_ok_and(|v| v.trim() == "0") {
+        assert_eq!(tcompress::declines(&d, &p), Some("trajectory constraints"));
+    } else {
+        assert_eq!(
+            tcompress::declines(&d, &p),
+            Some("hold-during / hold-after")
+        );
+    }
 
     // Required concurrency (the fire-kiln shape): `bake` needs heat that
     // only exists WHILE `fire` runs. No sequential plan exists.

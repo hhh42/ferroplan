@@ -1293,6 +1293,20 @@ doing its job; tpp i5 is not reached under the shadow in 20 s. **The
 read** (`lane-k/run-traj-ab.sh`): the `ipc5-constraints` board whole,
 `traj32-on` with `FF_TCOMPRESS_TRAJ=1` then `traj32-plain`, one frozen
 engine, under the supervisor.
+**The read, 2026-12-13** (`lane-k/read-traj.py` -> `traj-read.txt`;
+both arms banked all 120 rows on engine `5ab544991129`, timed dirty, the
+user's VM at load 15 to 35): **on 33, plain 28 (+5), none lost** --
+tpp-metric-time-constraints 0 -> 5 (i1, i2, i11, i12, i21); pipesworld
+3, storage 15, trucks 5, trucks-TIL 5 unchanged. Inside the band (+5 to
++15), clear of the kill: **DEFAULT ON** (`FF_TCOMPRESS_TRAJ=0` is the
+hatch back to the decline). **The price:** on the 28 rows both solve the
+wall is 103 s against 40 s, all storage; by hand on a quiet box storage
+16 11 -> 26 s, 7 5 -> 14 s, 6 7 -> 12 s -- the rung bets first and its
+search under the compiled monitor runs at ~400 evaluations a second (16:
+5,852 in 15 s, no plan), and where it does find one the ladder's
+makespan beats it (7: 45 against 24). Owed: the rung after the ladder,
+or a shorter bet, on constrained tasks; and why the monitor-compiled
+compressed task evaluates so slowly.
 
 ## Lane P — preference points (opens after Lane G)
 

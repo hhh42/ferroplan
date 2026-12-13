@@ -1,5 +1,5 @@
 //! The compression rung under hard trajectory constraints (0.32 Lane K,
-//! `FF_TCOMPRESS_TRAJ=1`; `tcompress::relax_timed`).
+//! default on, `FF_TCOMPRESS_TRAJ=0` off; `tcompress::relax_timed`).
 //!
 //! The probe's finding (docs/roadmap-0.32.md, Lane K): `tpp-metric-time-
 //! constraints` i1 is solved by the rung in a hundredth of a second with
@@ -71,8 +71,8 @@ fn hard_constraints_ride_the_compressed_task() {
     .unwrap();
     let p = parse_problem(PROBLEM).unwrap();
 
-    // (1) off: declined, by the old name.
-    std::env::remove_var("FF_TCOMPRESS_TRAJ");
+    // (1) the hatch: declined, by the old name.
+    std::env::set_var("FF_TCOMPRESS_TRAJ", "0");
     assert_eq!(tcompress::declines(&d, &p), Some("trajectory constraints"));
 
     std::env::set_var("FF_TCOMPRESS_TRAJ", "1");

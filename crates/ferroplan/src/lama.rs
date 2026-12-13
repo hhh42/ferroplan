@@ -195,7 +195,7 @@ fn type_batch_env() -> usize {
         .map_or(0, |n| if n == 1 { 16 } else { n })
 }
 
-/// [`search`] with the TYPE-BASED QUEUE ([`TypeQueue`]) popping
+/// [`search`] with the TYPE-BASED QUEUE (`TypeQueue`) popping
 /// `type_batch` entries a round -- the matrix hatch's `lamatype` rung
 /// (0.32 Lane S), whatever `FF_LAMA_TYPE` says.
 pub fn search_typed(

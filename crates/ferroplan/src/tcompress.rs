@@ -53,7 +53,7 @@ pub fn declines(domain: &Domain, problem: &Problem) -> Option<&'static str> {
         return Some("no durative actions");
     }
     if !domain.constraints.is_empty() || !problem.constraints.is_empty() {
-        // 0.32 Lane K (`FF_TCOMPRESS_TRAJ=1`): HARD constraints ride the
+        // 0.32 Lane K (default on; `FF_TCOMPRESS_TRAJ=0` off): HARD constraints ride the
         // compressed task -- see [`relax_timed`] and [`solve`]. Soft ones
         // belong to the temporal router's preference tiers, `hold-*` to
         // nobody yet.
@@ -94,10 +94,11 @@ pub fn declines(domain: &Domain, problem: &Problem) -> Option<&'static str> {
 }
 
 /// 0.32 Lane K: the compression rung takes tasks with hard trajectory
-/// constraints (`FF_TCOMPRESS_TRAJ=1`; off, the rung declines them as it
-/// always has).
+/// constraints. Default on since the board read of 2026-12-13
+/// (`ipc5-constraints` 28 -> 33, tpp-metric-time-constraints 0 -> 5, none
+/// lost); `FF_TCOMPRESS_TRAJ=0` is the hatch back to the old decline.
 pub fn traj_on() -> bool {
-    std::env::var("FF_TCOMPRESS_TRAJ").is_ok_and(|v| v != "0")
+    !std::env::var("FF_TCOMPRESS_TRAJ").is_ok_and(|v| v.trim() == "0")
 }
 
 /// The constraints the CLASSICAL search can be held to: the untimed
