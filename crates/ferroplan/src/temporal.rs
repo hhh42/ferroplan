@@ -875,6 +875,29 @@ fn solve_prefless(domain: &Domain, problem: &Problem, threads: usize) -> Option<
         // declined. See `refill_ladder`.
         return refill_ladder(domain, problem, threads);
     }
+    // 0.32 Lane K, the order under constraints: the rung's search under the
+    // monitor-compiled shadow is slow (storage-time-constraints: ~400
+    // evaluations a second) and on the rows the ladder solves its plan
+    // loses on makespan anyway, so on a CONSTRAINED task the ladder goes
+    // first and the rung gets what the ladder left (`Bet::Rest`).
+    // `FF_TCOMPRESS_TRAJ_FIRST=1` keeps the bet-first order.
+    let constrained = !domain.constraints.is_empty() || !problem.constraints.is_empty();
+    if constrained && std::env::var("FF_TCOMPRESS_TRAJ_FIRST").is_err() {
+        if let Some(plan) = solve_decision_epoch(domain, problem, threads) {
+            return Some(plan);
+        }
+        if crate::search::wall_remaining_secs().map_or(true, |s| s > 1.0) {
+            if dbg {
+                eprintln!("wall: compression rung (constrained) on what the ladder left");
+            }
+            if let Some(plan) =
+                crate::tcompress::solve(domain, problem, threads, crate::tcompress::Bet::Rest)
+            {
+                return Some(plan);
+            }
+        }
+        return refill_ladder(domain, problem, threads);
+    }
     match crate::tcompress::solve(domain, problem, threads, crate::tcompress::Bet::First) {
         Some(banked) => {
             // The chase is optional work on a banked row: a quarter of what
