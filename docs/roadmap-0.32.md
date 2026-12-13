@@ -1285,6 +1285,14 @@ residue" for the rung beyond the small instances, so +5 to +15 rows on
 `ipc5-constraints` (28 of 120). **Kill:** fewer than +3, or one row of
 the 28 lost. An empty `(:constraints (and))` should not be a constraint
 to anyone; that is fixed by the same switch and read with it.
+**Compiled 2026-12-13**: the fixture passes; by hand (20 s, one
+thread, loaded box) tpp i1 goes unsolved -> solved, pipesworld i1 solved
+either way; pipesworld i5's shadow plan is found in 0.6 s and both
+layouts are refused by the validator (`within` missed) -- the referee
+doing its job; tpp i5 is not reached under the shadow in 20 s. **The
+read** (`lane-k/run-traj-ab.sh`): the `ipc5-constraints` board whole,
+`traj32-on` with `FF_TCOMPRESS_TRAJ=1` then `traj32-plain`, one frozen
+engine, under the supervisor.
 
 ## Lane P — preference points (opens after Lane G)
 

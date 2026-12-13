@@ -31,7 +31,8 @@
 use crate::packed::{PackedTask, State};
 use crate::temporal::{TimedPlan, TimedStep, EPS};
 use crate::types::{
-    Action, Domain, DurativeAction, Effect, Expr, Formula, NExpr, Problem, Sym, Term, TimeSpec,
+    Action, Constraint, Domain, DurativeAction, Effect, Expr, Formula, NExpr, Problem, Sym, Term,
+    TimeSpec,
 };
 use std::collections::HashMap;
 
@@ -52,7 +53,20 @@ pub fn declines(domain: &Domain, problem: &Problem) -> Option<&'static str> {
         return Some("no durative actions");
     }
     if !domain.constraints.is_empty() || !problem.constraints.is_empty() {
-        return Some("trajectory constraints");
+        // 0.32 Lane K (`FF_TCOMPRESS_TRAJ=1`): HARD constraints ride the
+        // compressed task -- see [`relax_timed`] and [`solve`]. Soft ones
+        // belong to the temporal router's preference tiers, `hold-*` to
+        // nobody yet.
+        if !traj_on() {
+            return Some("trajectory constraints");
+        }
+        if crate::constraints::has_soft_constraints(domain, problem) {
+            return Some("soft trajectory constraints");
+        }
+        if relax_timed(&domain.constraints).is_none() || relax_timed(&problem.constraints).is_none()
+        {
+            return Some("hold-during / hold-after");
+        }
     }
     if !problem.til.is_empty() {
         return Some("timed initial literals");
@@ -77,6 +91,35 @@ pub fn declines(domain: &Domain, problem: &Problem) -> Option<&'static str> {
         return Some("FF_TCONC: the actor scheduler owns the layout");
     }
     None
+}
+
+/// 0.32 Lane K: the compression rung takes tasks with hard trajectory
+/// constraints (`FF_TCOMPRESS_TRAJ=1`; off, the rung declines them as it
+/// always has).
+pub fn traj_on() -> bool {
+    std::env::var("FF_TCOMPRESS_TRAJ").is_ok_and(|v| v != "0")
+}
+
+/// The constraints the CLASSICAL search can be held to: the untimed
+/// operators as they are, and each timed one's untimed shadow -- `within t
+/// f` is at least `sometime f`, `always-within t f g` at least
+/// `sometime-after f g`. The shadow is necessary, not sufficient: the
+/// deadline is refereed by [`crate::temporal::validate`] on the laid-out
+/// plan against the ORIGINAL block, like everything else this rung
+/// returns. `None` for `hold-during` / `hold-after`, which have no shadow.
+pub(crate) fn relax_timed(cs: &[Constraint]) -> Option<Vec<Constraint>> {
+    fn one(c: &Constraint) -> Option<Constraint> {
+        Some(match c {
+            Constraint::And(v) => Constraint::And(relax_timed(v)?),
+            Constraint::Forall(vars, b) => Constraint::Forall(vars.clone(), Box::new(one(b)?)),
+            Constraint::Pref(n, b) => Constraint::Pref(n.clone(), Box::new(one(b)?)),
+            Constraint::Within(_, f) => Constraint::Sometime(f.clone()),
+            Constraint::AlwaysWithin(_, f, g) => Constraint::SometimeAfter(f.clone(), g.clone()),
+            Constraint::HoldDuring(..) | Constraint::HoldAfter(..) => return None,
+            other => other.clone(),
+        })
+    }
+    cs.iter().map(one).collect()
 }
 
 fn flatten<'a>(e: &'a Effect, out: &mut Vec<&'a Effect>) {
@@ -560,7 +603,29 @@ pub const UNWALLED_EVALS: usize = 2_000;
 pub fn solve(domain: &Domain, problem: &Problem, threads: usize, bet: Bet) -> Option<TimedPlan> {
     let dbg = std::env::var("FF_WALL_DEBUG").is_ok();
     let t0 = crate::clock::Clock::now();
-    let (cd, cp) = compile(domain, problem);
+    let (mut cd, mut cp) = compile(domain, problem);
+    // 0.32 Lane K: a constrained task's compressed pair carries the
+    // constraints' untimed shadow ([`relax_timed`]) through the classical
+    // monitor compile, so the ladder plans under them; `TRAJ-END` is
+    // stripped before the layout, and the validator below referees the
+    // ORIGINAL block, deadlines included, on the clock.
+    let constrained = !cd.constraints.is_empty() || !cp.constraints.is_empty();
+    if constrained {
+        cd.constraints = relax_timed(&cd.constraints)?;
+        cp.constraints = relax_timed(&cp.constraints)?;
+        match crate::constraints::compile(&cd, &cp) {
+            Ok((d, p)) => {
+                cd = d;
+                cp = p;
+            }
+            Err(why) => {
+                if dbg {
+                    eprintln!("wall: compression rung: the constraints did not compile: {why}");
+                }
+                return None;
+            }
+        }
+    }
     // The bound covers the BET -- grounding and searching the compressed
     // task -- and ends there: validating a plan already found is not
     // optional work, and must not be cut by the rung's own deadline.
@@ -590,7 +655,12 @@ pub fn solve(domain: &Domain, problem: &Problem, threads: usize, bet: Bet) -> Op
                     t0.elapsed_secs()
                 );
             }
-            o.ops.map(|ops| (task, ops))
+            o.ops.map(|mut ops| {
+                if constrained {
+                    crate::constraints::strip_end(&task, &mut ops);
+                }
+                (task, ops)
+            })
         }
         crate::ground::Outcome::GoalTrue => {
             return Some(TimedPlan {
