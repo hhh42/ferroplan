@@ -1184,10 +1184,20 @@ none promised:
   six in its LAMA slot, which is LAMA-novelty; the queue's 16 pops a round
   spend the slot's quarter of the wall before novelty reaches the plan.
   **Net +7 with six solved cells lost: NOT the default** (`FF_LAMA_TYPE`
-  stays opt-in). Next: fewer pops a round in the slot (4, 8; a hand run
-  of the 25 cells, `batch-sweep.py`, was spoiled by a foreign load of
-  135 % CPU and is owed again on a quiet box), else the queue as a rung
-  of its own after the slot.
+  stays opt-in). **Fewer pops a round, READ 2026-12-13**
+  (`batch-sweep.py --arms 0,4,8,16` -> `batch-sweep.tsv`, the 25 cells,
+  whole ladder, one thread, 60 s, load 1.5; the plain arm matches the
+  recheck cell for cell): solved of 25 -- plain 9, 4 a round 12, 8 a
+  round 13, 16 a round 17. Fewer pops give back trucks 19, pathways 19,
+  rovers 40 and settlers 20, but keep fewer gains (8 a round: city-car 11
+  both tracks, 6, 8, parking-agile 4, settlers 17; cave-diving 1 and
+  pipesworld 28 are 16's alone) and **child-snack 11 is lost at every
+  count, 4 included** -- the queue does not only take the slot's time, it
+  changes the novelty search's course. **Negative: no pop count in the
+  slot keeps the gains without losing solved cells.** Left: the queue as
+  a rung of its own after the slot (plain's cells kept by construction;
+  the price is wall taken from the rungs after it), which needs its own
+  ladder A/B.
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
