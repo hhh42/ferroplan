@@ -1209,6 +1209,16 @@ none promised:
   25 moved cells by hand (`lane-s/rung-check.py`), then the ladder A/B
   on the 1,008 rows (`lane-s/run-ladder-rung.sh`, rung vs plain2, one
   engine).
+  **The 25 by hand, 2026-12-13** (`rung-check.tsv`, 60 s, load ~2):
+  **plain 10, rung 18** (the slot at 16 had 17). The rung keeps 10 of
+  the slot's 13 real gains -- cave-diving 1 and city-car 10, 11, 18 on
+  both tracks, parking-agile 4, pipesworld 28 -- and none of the slot's
+  real losses: child-snack 11 both tracks, pathways 19, trucks 19 and
+  rovers 40 are solved as plain solves them. It loses settlers 20 and
+  data-network 8, both solved by plain at 59.6 s and 58.6 s against the
+  60 s wall: the time the rung takes from the driver. City-car 8 and
+  caldera 11 are the slot's alone. The ladder A/B is launched
+  (`ladder32-rung` then `ladder32-plain2`, engine `ff-3a648ae826de`).
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
