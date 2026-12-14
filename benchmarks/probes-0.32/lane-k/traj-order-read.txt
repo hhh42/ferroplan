@@ -1,0 +1,18 @@
+engines: {'on': ['74c6e1af5b08'], 'plain': ['74c6e1af5b08']}
+rows in both: 120; solved on 34, plain 28
+gained 6, lost 0
+  gained tpp-metric-time-constraints 1  3.4s
+  gained tpp-metric-time-constraints 11  3.25s
+  gained tpp-metric-time-constraints 12  41.23s
+  gained tpp-metric-time-constraints 2  6.67s
+  gained tpp-metric-time-constraints 21  9.3s
+  gained tpp-metric-time-constraints 22  51.45s
+
+by variant (on / plain of n):
+  pipesworld-metric-time-constraints                   3 /   3  of 20
+  storage-time-constraints                            15 /  15  of 30
+  tpp-metric-time-constraints                          6 /   0  of 30
+  trucks-time-constraints                              5 /   5  of 20
+  trucks-time-constraints-timed-initial-literals       5 /   5  of 20
+
+wall on the 28 rows both solve: on 42 s, plain 43 s

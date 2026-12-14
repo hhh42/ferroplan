@@ -1318,6 +1318,18 @@ search under the compiled monitor runs at ~400 evaluations a second (16:
 makespan beats it (7: 45 against 24). Owed: the rung after the ladder,
 or a shorter bet, on constrained tasks; and why the monitor-compiled
 compressed task evaluates so slowly.
+**The order, paid, 2026-12-13** (`b96f199`): on a constrained task the
+decision-epoch ladder runs first and the rung (`Bet::Rest`) gets what it
+leaves; `FF_TCOMPRESS_TRAJ_FIRST=1` keeps the old bet-first order. By
+hand, storage 16/7/6 back to 13/5/8 s and the five tpp gains kept. **The
+read** (`lane-k/run-traj-order.sh`, `read-traj-order.py` ->
+`traj-order-read.txt`; `traj32-order` against `traj32-off`, the board
+whole, one engine `74c6e1af5b08`, both arms all 120 banked): **order 34,
+off 28 (+6), none lost** -- tpp 0 -> 6 (i1, i2, i11, i12, i21 and now
+i22, 51 s), every other variant unchanged; **wall on the 28 both solve
+42 s against 43 s** -- the price is gone. The order STANDS as the
+default. Still owed: why the monitor-compiled compressed task evaluates
+slowly (tpp past i22 is that wall), and pipesworld's deadlines.
 
 ## Lane P — preference points (opens after Lane G)
 
