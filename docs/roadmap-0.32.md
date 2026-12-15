@@ -1232,7 +1232,8 @@ none promised:
   not explained. By board: 2014 +5 on each track, 2018 -4, 2023 -1,
   ipc67 -1, ipc5 level. **The default is NOT decided:** the rung stays
   opt-in. Owed: the 18 moved cells by hand on a quiet box, and a smaller
-  `FF_LAMATYPE_WALL_FRAC` (cave-diving needs 4 s of it, city-car most).
+  `FF_LAMATYPE_WALL_FRAC` (what city-car,
+  solved at 58 s, needs of it is not measured).
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
