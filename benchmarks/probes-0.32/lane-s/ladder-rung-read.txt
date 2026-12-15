@@ -1,0 +1,36 @@
+cells in both arms: 1008 (typed only 0, plain only 0)
+solved: typed 759, plain 755
+gained 11, lost 7
+  gained ipc2014-agile  cave-diving-sequential-agile 1  11.8s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 10  58.3s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 11  57.8s (dirty)
+  gained ipc2014-agile  city-car-sequential-agile 18  58.4s (dirty)
+  gained ipc2014-agile  parking-sequential-agile 4  59.6s (dirty)
+  gained ipc2014-sat    cave-diving-sequential-satisficing 1  11.8s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 10  58.3s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 11  58.5s (dirty)
+  gained ipc2014-sat    city-car-sequential-satisficing 18  59.0s (dirty)
+  gained ipc2014-sat    parking-sequential-satisficing 4  59.6s (dirty)
+  gained ipc5-prop      pipesworld-propositional-strips 28  27.1s (dirty)
+  lost   ipc2018-sat    data-network-sequential-satisficing 17  39.9s (dirty)
+  lost   ipc2018-sat    data-network-sequential-satisficing 8  58.6s (dirty)
+  lost   ipc2018-sat    settlers-sequential-satisficing 18  59.6s (dirty)
+  lost   ipc2018-sat    settlers-sequential-satisficing 20  59.6s (dirty)
+  lost   ipc2023-sat    recharging-robots-satisficing 11  60.0s (dirty)
+  lost   ipc5-prop      rovers-propositional 40  29.8s (dirty)
+  lost   ipc67-results  transport-sequential-satisficing 15  59.9s (dirty)
+gained by variant: city-car-sequential-agile 3, city-car-sequential-satisficing 3, cave-diving-sequential-agile 1, parking-sequential-agile 1, cave-diving-sequential-satisficing 1, parking-sequential-satisficing 1, pipesworld-propositional-strips 1
+lost by variant:   data-network-sequential-satisficing 2, settlers-sequential-satisficing 2, recharging-robots-satisficing 1, rovers-propositional 1, transport-sequential-satisficing 1
+
+wall on the 748 cells both solve: typed 9986 s, plain 9500 s
+  of them both clean-timed: 2; typed 8 s, plain 8 s
+  biggest typed speedups: floor-tile-sequential-satisficing 8 32->8, floor-tile-sequential-satisficing 4 25->3, trucks-propositional 12 39->27, thoughtful-sequential-agile 13 17->12, parking-sequential-satisficing 13 41->36
+  biggest typed slowdowns: rovers-propositional 36 6->30, tpp-propositional 25 5->26, caldera-sequential-satisficing 15 30->51, pipesworld-propositional 37 11->29, storage-propositional 27 10->27
+
+by board (typed / plain):
+  ipc2014-agile   119 /  114  of 168
+  ipc2014-sat     119 /  114  of 168
+  ipc2018-sat      73 /   77  of 144
+  ipc2023-sat      33 /   34  of 84
+  ipc5-prop       143 /  143  of 156
+  ipc67-results   272 /  273  of 288

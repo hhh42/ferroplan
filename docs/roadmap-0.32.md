@@ -1219,6 +1219,20 @@ none promised:
   60 s wall: the time the rung takes from the driver. City-car 8 and
   caldera 11 are the slot's alone. The ladder A/B is launched
   (`ladder32-rung` then `ladder32-plain2`, engine `ff-3a648ae826de`).
+  **The ladder A/B, finished 2026-12-14, read 2026-12-15**
+  (`lane-s/read-ladder-rung.py` -> `ladder-rung-read.txt`; both arms all
+  1,008 banked, engine blake3 `2afad41f6fd7`): **rung 759, plain 755 --
+  11 gained, 7 lost**, and the wall on the 748 both solve 9,986 s
+  against 9,500 s (+5%). Gained: cave-diving 1 and city-car 10, 11, 18
+  on both tracks, parking 4 on both (the sat one is noise: plain solves
+  it in 22 s by hand), pipesworld 28. Lost: data-network 8 and 17,
+  settlers 18 and 20, recharging-robots 11, rovers 40, transport-sat 15;
+  five of the seven are plain's at 58 s or later. Rovers 40 was kept by
+  hand (42.7 s), so it is suspect; data-network 17 (plain 39.9 s) is
+  not explained. By board: 2014 +5 on each track, 2018 -4, 2023 -1,
+  ipc67 -1, ipc5 level. **The default is NOT decided:** the rung stays
+  opt-in. Owed: the 18 moved cells by hand on a quiet box, and a smaller
+  `FF_LAMATYPE_WALL_FRAC` (cave-diving needs 4 s of it, city-car most).
 - **Per-instance rung selection** on cheap features (0.31's "probes
   only") — opens only if the matrix shows the fastest rung predictable
   from ops / facts / goals / variables on held-out domains.
